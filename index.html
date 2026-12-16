@@ -293,23 +293,32 @@ const GROUPS = [
 ];
 let group = "전체", deal = "전체", query = "", shown = 30;
 
-const won = v => Number(v).toLocaleString("ko-KR");
+const num = v => Number(String(v == null ? "" : v).replace(/[,\s]/g, ""));
+const won = v => {
+  const n = num(v);
+  return isNaN(n) ? String(v).trim() : n.toLocaleString("ko-KR");
+};
 function priceHTML(p, d){
-  if(!p) return '가격 문의';
-  if(p.indexOf("/") > -1){
-    const [dep, mon] = p.split("/");
-    if(!mon || mon === "0") return won(dep) + ' <small>보증금</small>';
-    return won(dep) + " / " + won(mon) + ' <small>만원</small>';
+  if(p == null) return '가격 문의';
+  const s = String(p).trim();
+  if(!s) return '가격 문의';
+  if(s.indexOf("/") > -1){
+    const [dep, monRaw] = s.split("/");
+    const mon = (monRaw || "").trim();
+    const depN = num(dep), monN = mon === "" ? 0 : num(mon);
+    if(isNaN(depN) || isNaN(monN)) return s;
+    if(!monN) return won(depN) + ' <small>보증금</small>';
+    return won(depN) + " / " + won(monN) + ' <small>만원</small>';
   }
-  const n = Number(p.replace(/,/g,""));
-  if(isNaN(n)) return p;
+  const n = num(s);
+  if(isNaN(n)) return s;
   if(n >= 10000){
     const eok = Math.floor(n/10000), rest = n % 10000;
-    return eok + "억" + (rest ? " " + won(rest) : "") + (d==="매매" ? "" : "") + ' <small>만원</small>';
+    return eok + "억" + (rest ? " " + won(rest) : "") + ' <small>만원</small>';
   }
   return won(n) + ' <small>만원</small>';
 }
-const pyung = a => a ? Math.round(Number(a)/3.3058) : 0;
+const pyung = a => a && !isNaN(num(a)) ? Math.round(num(a)/3.3058) : 0;
 const shortRegion = r => r.replace(/^경상북도\s*/,"").replace(/^경상남도\s*/,"");
 
 function matches(d){
