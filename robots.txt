@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+
+# AI 검색·생성엔진 크롤러 허용 (ChatGPT, Gemini, Perplexity, Claude 등)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://xn--2q1b16p6rcca554m.com/sitemap.xml
