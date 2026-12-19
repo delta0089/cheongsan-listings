@@ -358,8 +358,9 @@
     border-radius:12px; font-weight:800; font-size:15px; padding:12px 10px; margin-top:8px; text-align:center;
   }
   .cta a.site{background:var(--forest); color:#F6F1E4}
-  .cta a.tel2{background:var(--brass); color:#20180A}
-  .cta a.yt{background:#C4302B; color:#fff}
+  .cta a.tel2{background:var(--card); color:var(--ink); border:1.5px solid var(--forest)}
+  .cta a.land{background:var(--emerald); color:#08120D}
+  .cta a.yt{background:#C4302B; color:#fff; min-height:56px; font-size:16px}
   @media (prefers-color-scheme: dark){ .cta a.site{background:var(--emerald); color:#08120D} }
 
   /* ---------- FAQ ---------- */
@@ -409,6 +410,25 @@
   .bar a small{font-weight:600; font-size:11px; opacity:.8; display:block; letter-spacing:0}
   .bar a span{display:block; text-align:left}
 
+  /* ---------- 유튜브 최우선 CTA (첫 화면·하단 고정바) ---------- */
+  .ytfirst{
+    display:flex; align-items:center; justify-content:center; width:100%;
+    margin:14px 0 0; min-height:56px; padding:12px 14px; border-radius:12px;
+    background:#C4302B; color:#fff; font-weight:800; font-size:16.5px; line-height:1.3;
+    text-align:center; box-shadow:0 6px 16px -8px rgba(196,48,43,.75);
+  }
+  .ytfirst:active{transform:scale(.99)}
+  .ytfirst:focus-visible{outline:3px solid var(--emerald); outline-offset:2px}
+  .ytfirst span{display:block; text-align:center; min-width:0}
+  .ytfirst small{display:block; font-size:11.5px; font-weight:600; opacity:.92; margin-top:2px; letter-spacing:0}
+  .bar a{font-size:13px; padding:12px 4px; gap:5px}
+  .bar a small{font-size:10.5px}
+  .bar a.ytb{background:#C4302B; color:#fff}
+  @media (max-width:360px){
+    .bar a{font-size:12px}
+    .bar a small{font-size:10px}
+  }
+
   @media (prefers-reduced-motion: reduce){
     .opt, .btn, .prog i{transition:none}
   }
@@ -441,6 +461,7 @@
     <h2>집·땅 살 때,<br>총 얼마나 나올까요?</h2>
     <p class="lead">물건 종류와 조건을 고르고 매매가를 넣으면 <b>취득세</b>·<b>중개보수</b>·<b>법무사 비용·공과금</b>을 한 번에 보여 드립니다. 2026년 현행 법령·요율 기준입니다.</p>
     <p class="meta"><b>3단계</b> · 약 1분 · 무료 · 결과는 참고용 추정치입니다</p>
+    <a class="ytfirst" href="https://www.youtube.com/@good-house1" target="_blank" rel="noopener"><span>▶ 유튜브 청산공인 (@good-house1)<small>문경 매물·부동산 정보 영상</small></span></a>
   </section>
 
   <!-- ===== [Google AdSense 광고 자리 1] 첫 화면 · 질문 위 =====
@@ -518,6 +539,7 @@
 
 <div class="bar">
   <a class="tel" href="tel:054-554-0089"><span><small>사무소 전화</small>054-554-0089</span></a>
+  <a class="ytb" href="https://www.youtube.com/@good-house1"><span><small>▶ @good-house1</small>유튜브 청산공인</span></a>
   <a class="home" href="https://xn--2q1b16p6rcca554m.com/"><span><small>매물 찾기</small>청산부동산.com</span></a>
 </div>
 
@@ -861,9 +883,10 @@
     '<div class="cta">' +
       '<h3>매물과 상담은 청산공인중개사사무소에서</h3>' +
       '<p>경북 문경시 중앙로 276(본점) · 문경시 당교3길 17(시청점) · 월~토 09:00~18:00 (일요일 휴무)</p>' +
+      '<a class="yt" href="https://www.youtube.com/@good-house1" target="_blank" rel="noopener">▶ 유튜브 청산공인 (@good-house1) 채널 바로가기</a>' +
       '<a class="site" href="https://xn--2q1b16p6rcca554m.com/">🏠 청산부동산.com 매물 보러가기</a>' +
+      '<a class="land" href="https://xn--2q1b16p6rcca554m.com/land-check.html">🌾 내 땅(농지·임야) 건축 가능성 1분 진단기</a>' +
       '<a class="tel2" href="tel:054-554-0089">📞 사무소 전화 문의 054-554-0089</a>' +
-      '<a class="yt" href="https://www.youtube.com/@good-house1" target="_blank" rel="noopener">▶ 유튜브 청산공인 (@good-house1) 매물 영상</a>' +
     '</div>';
 
   function ownedText(v){ return v === "none" ? "무주택" : v === "1" ? "1주택" : v === "2" ? "2주택" : "3주택 이상"; }
