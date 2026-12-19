@@ -989,9 +989,9 @@
       '</button>';
     }).join("");
     var pos = 1 + STATE.sub;
-    var total = 1 + list.length + 1;
-    $("step").textContent = (pos + 1) + " / " + total;
-    $("progbar").style.width = Math.round(pos / total * 100) + "%";
+    var pi = progressInfo();
+    $("step").textContent = (pi.pos + 1) + " / " + pi.total;
+    $("progbar").style.width = Math.round(pi.pos / pi.total * 100) + "%";
     $("qview").innerHTML =
       '<div class="qcard">' +
         '<div class="qhead"><span class="qnum">STEP 2</span><h3 id="qtitle">' + esc(q.title) + '</h3></div>' +
@@ -1002,10 +1002,9 @@
 
   function renderPrice(){
     var list = step2Questions();
-    var pos = 1 + list.length;
-    var total = 1 + list.length + 1;
-    $("step").textContent = (pos + 1) + " / " + total;
-    $("progbar").style.width = Math.round(pos / total * 100) + "%";
+    var pi = progressInfo();
+    $("step").textContent = (pi.pos + 1) + " / " + pi.total;
+    $("progbar").style.width = Math.round(pi.pos / pi.total * 100) + "%";
     var chips = condChipsShort().map(function(c){ return '<span>' + esc(c) + '</span>'; }).join("");
     var p = priceValue();
     var extraNote = "";
@@ -1239,15 +1238,24 @@
   }
 
   /* ---------------- 이벤트 ---------------- */
+  function progressInfo(){
+    var list = step2Questions();
+    var total = Math.max(3, 1 + list.length + 1);
+    var pos = 0;
+    if(STATE.screen === "kind") pos = 0;
+    else if(STATE.screen === "q") pos = 1 + STATE.sub;
+    else pos = total - 1;
+    return { total: total, pos: pos };
+  }
+
   function render(){
     if(STATE.screen === "result") return;
     $("quiz").hidden = false;
     $("result").hidden = true;
     var list = step2Questions();
-    var total = 1 + list.length + 1;
-    var pos = STATE.screen === "kind" ? 0 : (STATE.screen === "q" ? 1 + STATE.sub : 1 + list.length);
-    $("step").textContent = (pos + 1) + " / " + total;
-    $("progbar").style.width = Math.round(pos / total * 100) + "%";
+    var pi = progressInfo();
+    $("step").textContent = (pi.pos + 1) + " / " + pi.total;
+    $("progbar").style.width = Math.round(pi.pos / pi.total * 100) + "%";
     $("back").hidden = (STATE.screen === "kind");
     if(STATE.screen === "kind") renderKind();
     else if(STATE.screen === "q"){
