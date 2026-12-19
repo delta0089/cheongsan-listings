@@ -301,9 +301,9 @@
     border:1px solid var(--line);border-radius:6px;padding:4px 8px;white-space:nowrap}
   .trust b{color:var(--ink);font-weight:700}
 
-  /* ---------- tools grid (계산기·진단기 바로가기) ---------- */
+  /* ---------- tools grid (가이드·계산기·진단기 바로가기) ---------- */
   .tools{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0 0}
-  @media(min-width:620px){ .tools{grid-template-columns:1fr 1fr} }
+  @media(min-width:620px){ .tools{grid-template-columns:1fr 1fr} .tools .calcbanner.feat{grid-column:1 / -1} }
   .calcbanner{
     display:flex;align-items:center;gap:11px;padding:11px 12px;
     background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--brass);
@@ -503,7 +503,15 @@
 </div>
 
 <main class="wrap">
-  <nav class="tools" aria-label="무료 계산기·진단기 바로가기">
+  <nav class="tools" aria-label="무료 가이드·계산기·진단기 바로가기">
+    <a class="calcbanner feat" href="https://xn--2q1b16p6rcca554m.com/guide-return-farm.html" aria-label="문경 귀농귀촌 지원금 총정리 가이드 열기">
+      <span class="ico" aria-hidden="true">🏡</span>
+      <span class="txt">
+        <b>문경 귀농귀촌 지원금 총정리</b>
+        <small>정착지원·빈집수리·창업자금·전입혜택 2026 한눈에</small>
+      </span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
     <a class="calcbanner" href="https://xn--2q1b16p6rcca554m.com/cost-calc.html" aria-label="매매 부대비용 계산기 열기">
       <span class="ico" aria-hidden="true">🧾</span>
       <span class="txt">
