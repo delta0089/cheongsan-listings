@@ -149,7 +149,8 @@
 - `matches()`의 알 수 없는 group 폴백도 `GROUPS[0]`(이제 videos) 대신 `GROUPS.find(x=>x.key==="전체")`로 변경.
 - `verify.py` 13) 항목 6개 추가(GROUPS 순서·1번 전체·2번 유튜브 yt 클래스·3번 원룸·기본 선택 전체·폴백) → **394항목 ALL PASS**.
 - 실브라우저 `work/chips_order_check.py` **ALL PASS**(390 라이트·390 다크·360·1280): 390px에서 앞 세 칸(`전체` 16~88px · `🎬 유튜브 매물영상` 95~243px · `원룸·주택` 250~343px)이 가로 스크롤 없이 온전히 보이고, 첫 화면 결과바 `전체 매물 587건`·카드 30건 표시. 칩 탭 전환(유튜브→원룸·주택 45건→전체 587건), 검색 `자이` 동작, JS 오류 0.
-- 증빙 `receipts/2026-12-20-chips-order/` (`local-chips-390.png`, `local-chips-390-dark.png`, `local-chips-390-videos.png`, `local-chips-390-oneroom.png`, `local-chips-360.png`, `local-chips-1280.png`, 라이브 `live-chips-390.png` 등, `verify.txt`, `playwright-local.txt`, `playwright-live.txt`).
+- 증빙 `receipts/2026-12-20-chips-order/` (`local-chips-390.png`, `local-chips-390-videos.png`, `local-chips-390-oneroom.png`, `live-chips-390.png`, `live-chips-390-videos.png`, `live-chips-390-oneroom.png`, `verify.txt`, `playwright-local.txt`, `playwright-live.txt`, `live-check.txt`, `miniapp-update.txt`, `miniapp-pull.txt`).
+- 라이브: GitHub `delta0089/cheongsan-listings` 커밋 **`a98365c`** (브라우저 Upload files — index·template·verify·README, git push는 403). `https://청산부동산.com/` HTTP 200 + 로컬 SHA-256 `551cf32e…` 일치. 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6` update·pull 바이트 일치.
 - 주의: 이 환경 Playwright는 `LD_LIBRARY_PATH=/workspace/scratch/syslibs/usr/lib/x86_64-linux-gnu` 필요(`libnspr4.so`).
 
 ## 다시 만들기
