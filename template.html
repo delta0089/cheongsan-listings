@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1D4ED8">
+<meta name="color-scheme" content="light">
+<title>청산부동산 매물찾기 | 문경 청산공인중개사사무소</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__SITE__/">
+__VERIFY_META__
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3799187868039901" crossorigin="anonymous"></script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="문경 청산공인중개사사무소">
+<meta name="geo.region" content="KR-47">
+<meta name="geo.placename" content="경상북도 문경시">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="문경 청산공인중개사사무소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="청산부동산 매물찾기 | 문경 청산공인중개사사무소">
+<meta property="og:description" content="__DESC_OG__">
+<meta property="og:url" content="__SITE__/">
+<meta property="og:image" content="__SITE__/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="문경 청산공인중개사사무소 — 청산부동산.com 매물찾기">
+<meta name="twitter:image" content="__SITE__/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="청산부동산 매물찾기 | 문경 청산공인중개사사무소">
+<meta name="twitter:description" content="__DESC_OG__">
+<script type="application/ld+json">
+__JSONLD__
+</script>
+<style>
+  :root{
+    /* 청산부동산.com 블루 & 화이트 고정 톤 (2026-12-20) — 다크모드에서도 밝은 톤 유지 */
+    --forest:#1D4ED8; --forest2:#2563EB; --emerald:#059669; --brass:#2563EB;
+    --paper:#F3F5F8; --card:#FFFFFF; --ink:#111827; --muted:#6B7280;
+    --line:#E5E7EB; --line2:#D1D5DB; --blue:#EA580C; /* --blue = 월세 배지 오렌지 */
+    --shadow:0 2px 4px rgba(17,24,39,.05), 0 10px 24px -16px rgba(17,24,39,.28);
+    --radius:14px;
+  }
+  html{color-scheme:light}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    font-size:15px; line-height:1.5; letter-spacing:-.01em;
+    overflow-wrap:break-word;
+    padding-bottom:calc(78px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+
+  /* ---------- header / letterhead ---------- */
+  header.head{
+    background:
+      radial-gradient(120% 90% at 50% -20%, rgba(255,255,255,.10), transparent 60%),
+      linear-gradient(160deg,var(--forest) 0%, var(--forest2) 100%);
+    color:#FFFFFF; padding:calc(14px + env(safe-area-inset-top)) 0 0;
+    border-bottom:1px solid #1E40AF;
+  }
+  .brand{display:flex;align-items:center;gap:12px;padding:6px 0 12px}
+  .stamp{
+    flex:0 0 auto;width:50px;height:50px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.55); display:grid;place-items:center;
+    background:rgba(255,255,255,.10); position:relative;
+  }
+  .stamp svg{width:46px;height:46px;display:block}
+  .brand h1{
+    font-family:"Do Hyeon","Pretendard",sans-serif; font-weight:400;
+    font-size:19px; line-height:1.2; margin:0; letter-spacing:0;
+  }
+  .brand p{margin:3px 0 0;font-size:11.5px;color:#DBEAFE;letter-spacing:.02em}
+  .brand .biz{margin-left:auto;align-self:flex-start;font-size:10px;color:#E0ECFF;
+    border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 8px;white-space:nowrap}
+
+  /* search */
+  .searchbox{position:sticky;top:env(safe-area-inset-top);z-index:30;background:var(--card);
+    padding:10px 0 10px;transition:box-shadow .2s;border-bottom:1px solid var(--line)}
+  .searchbox.stuck{box-shadow:0 10px 22px -16px rgba(17,24,39,.35)}
+  .search{
+    display:flex;align-items:center;gap:8px;background:#F3F5F8;border-radius:12px;
+    padding:0 12px;height:46px;border:1.5px solid #CBD5E1;
+  }
+  .search:focus-within{background:#FFFFFF;border-color:var(--forest)}
+  .search svg{flex:0 0 auto;width:18px;height:18px;stroke:#64748B}
+  .search input{
+    flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;
+    font-size:16px;color:var(--ink);font-family:inherit;
+  }
+  .search input::placeholder{color:#94A3B8}
+  .search .clr{flex:0 0 auto;border:0;background:#E2E8F0;color:#475569;width:24px;height:24px;
+    border-radius:50%;font-size:14px;line-height:1;display:none;cursor:pointer}
+  .search .clr.on{display:block}
+
+  /* chips */
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:0 0 2px;margin:0 -16px;padding-left:16px;padding-right:16px;
+    scrollbar-width:none;-ms-overflow-style:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid #CBD5E1;background:#FFFFFF;
+    color:#374151;border-radius:99px;padding:7px 13px;font-size:13px;cursor:pointer;white-space:nowrap;
+    font-family:inherit;
+  }
+  .chip .n{opacity:.62;font-size:11px;margin-left:3px}
+  .chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#FFFFFF;font-weight:700}
+  .chip.yt[aria-pressed="true"]{background:#C4302B;border-color:#C4302B;color:#fff}
+
+  /* deals row */
+  .subchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+  .subchips::-webkit-scrollbar{display:none}
+  .subchip{flex:0 0 auto;border:1px solid #CBD5E1;background:#FFFFFF;color:#4B5563;
+    border-radius:99px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .subchip[aria-pressed="true"]{border-color:var(--forest);color:#FFFFFF;font-weight:700;background:var(--forest)}
+
+  /* ---------- trust strip ---------- */
+  .trust{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0 12px}
+  .trust::-webkit-scrollbar{display:none}
+  .trust span{flex:0 0 auto;font-size:11.5px;color:#E0ECFF;background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:4px 10px;white-space:nowrap}
+  .trust b{color:#FFFFFF;font-weight:700}
+
+  /* ---------- in-feed promo (매물 사이 가이드·계산기·진단기·소식지) ---------- */
+  .infeed{grid-column:1 / -1;display:grid;grid-template-columns:1fr;gap:8px;min-width:0;margin:2px 0}
+  @media(min-width:620px){ .infeed.pair{grid-template-columns:1fr 1fr} }
+  .infeed .calcbanner,.infeed .newsbanner{margin:0}
+  .calcbanner{
+    display:flex;align-items:center;gap:11px;padding:11px 12px;
+    background:var(--card);border:1px solid var(--line);border-left:5px solid var(--forest);
+    border-radius:var(--radius);box-shadow:var(--shadow);min-height:52px;
+  }
+  .calcbanner.feat{background:linear-gradient(135deg,#EFF6FF 0%,#FFFFFF 70%);border-color:#BFDBFE;border-left-color:var(--forest)}
+  .calcbanner:active{filter:brightness(.96);transform:scale(.995)}
+  .calcbanner .ico{flex:0 0 auto;font-size:22px;line-height:1}
+  .calcbanner .txt{min-width:0;flex:1 1 auto}
+  .calcbanner b{display:block;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-.02em}
+  .calcbanner small{display:block;margin-top:2px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+  .calcbanner .go{flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;
+    font-size:14px;font-weight:800;line-height:1;border-radius:99px;background:var(--forest);color:#FFFFFF}
+
+  /* ---------- newsletter (스티비 무료 소식지 구독) ---------- */
+  .newsbanner{
+    display:flex;align-items:center;gap:11px;margin:0;padding:13px 13px;
+    background:linear-gradient(135deg,var(--forest) 0%,var(--forest2) 100%);
+    color:#FFFFFF;border:1px solid #1E40AF;border-radius:var(--radius);
+    box-shadow:var(--shadow);min-height:56px;
+  }
+  .newsbanner:active{filter:brightness(.96);transform:scale(.995)}
+  .newsbanner:focus-visible{outline:3px solid #60A5FA;outline-offset:2px}
+  .newsbanner .ico{flex:0 0 auto;font-size:22px;line-height:1}
+  .newsbanner .txt{min-width:0;flex:1 1 auto}
+  .newsbanner b{display:block;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:#FFFFFF;word-break:keep-all}
+  .newsbanner small{display:block;margin-top:2px;font-size:11.5px;line-height:1.45;color:#DBEAFE;word-break:keep-all}
+  .newsbanner .go{flex:0 0 auto;padding:7px 11px;border-radius:99px;background:#FFFFFF;color:var(--forest);
+    font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+
+  /* ---------- listing ---------- */
+  main{padding-top:14px}
+  .resultbar{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin:12px 0 10px;font-size:12.5px;color:var(--muted)}
+  .resultbar strong{color:var(--ink);font-size:13.5px}
+  .resultbar .tot{font-size:11.5px}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:620px){ .grid{grid-template-columns:1fr 1fr} }
+  @media(min-width:960px){ .grid{grid-template-columns:1fr 1fr 1fr} }
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:12px 12px 11px;display:flex;flex-direction:column;gap:8px;
+    position:relative;overflow:hidden;
+  }
+  .card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line2)}
+  .card[data-d="매매"]:before{background:#1D4ED8}
+  .card[data-d="전세"]:before{background:#059669}
+  .card[data-d="월세"]:before{background:#EA580C}
+  .ctop{display:flex;gap:10px;align-items:flex-start;min-width:0}
+  .cleft{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .cright{flex:0 0 auto;width:120px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .crow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .badge{font-size:11.5px;font-weight:700;letter-spacing:.02em;border-radius:5px;padding:2px 8px;color:#fff;background:#6B7280}
+  .card[data-d="매매"] .badge{background:#1D4ED8;color:#FFFFFF}
+  .card[data-d="전세"] .badge{background:#059669;color:#FFFFFF}
+  .card[data-d="월세"] .badge{background:#EA580C;color:#FFFFFF}
+  .ty{font-size:12px;color:var(--muted)}
+  .no{font-size:11.5px;color:var(--muted);letter-spacing:.02em;line-height:1.2;text-align:right}
+  .pthumb{position:relative;width:120px;height:90px;border-radius:10px;overflow:hidden;
+    border:1px solid var(--line);display:grid;place-items:center;
+    background:linear-gradient(140deg,color-mix(in srgb,var(--forest) 12%,var(--card)),var(--card) 75%)}
+  .pthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pthumb .ico{display:none;font-size:32px;line-height:1;opacity:.6}
+  .pthumb.noimg .ico{display:block}
+  .card h3{
+    margin:0;font-size:17px;line-height:1.32;font-weight:800;letter-spacing:-.02em;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12.5px;color:var(--muted)}
+  .meta i{font-style:normal}
+  .price{font-family:"Do Hyeon","Pretendard",sans-serif;font-size:22px;line-height:1.1;letter-spacing:0;margin-top:1px}
+  .price small{font-family:"Pretendard",sans-serif;font-size:12px;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:-.01em}
+  .acts{display:flex;gap:7px;margin-top:2px}
+  .acts a{
+    flex:1 1 0;min-width:0;text-align:center;font-size:13.5px;font-weight:700;
+    border-radius:10px;padding:10px 4px;border:1px solid var(--line2);white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .acts a.call{background:#FFFFFF;border-color:#BFDBFE;color:var(--forest)}
+  .acts a.open{background:var(--forest);border-color:var(--forest);color:#FFFFFF}
+
+  .empty{text-align:center;padding:44px 16px;color:var(--muted)}
+  .empty .big{font-family:"Do Hyeon",sans-serif;font-size:19px;color:var(--ink);margin-bottom:6px}
+  .empty a{display:inline-block;margin-top:14px;background:var(--forest);color:#FFFFFF;
+    border-radius:99px;padding:11px 20px;font-weight:700;font-size:13.5px}
+  .more{grid-column:1 / -1;display:block;width:100%;margin:4px 0 6px;padding:13px;border-radius:12px;
+    border:1px solid var(--forest);background:var(--forest);color:#FFFFFF;font-size:13.5px;font-weight:700;cursor:pointer}
+
+  /* ---------- videos ---------- */
+  .vintro{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:13px;margin:10px 0 12px}
+  .vintro .play{flex:0 0 auto;width:38px;height:27px;border-radius:6px;background:#C4302B;position:relative}
+  .vintro .play:after{content:"";position:absolute;left:15px;top:8px;border-left:10px solid #fff;
+    border-top:6px solid transparent;border-bottom:6px solid transparent}
+  .vintro div{min-width:0}
+  .vintro b{display:block;font-size:15px}
+  .vintro span{font-size:12.5px;color:var(--muted)}
+  .vlist{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:720px){ .vlist{grid-template-columns:1fr 1fr} }
+  @media(min-width:980px){ .vlist{grid-template-columns:1fr 1fr 1fr} }
+  .vitem{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:10px 10px 13px;box-shadow:var(--shadow)}
+  .vitem:active{filter:brightness(.97)}
+  .vthumb{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+    background:linear-gradient(140deg,#1E40AF,#1D4ED8 70%);display:grid;place-items:center}
+  .vthumb:after{content:"▶";color:rgba(255,255,255,.9);font-size:24px;line-height:1;position:relative;z-index:1}
+  .vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+  .vthumb.has-img:after{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.45);
+    color:#fff;font-size:17px;display:grid;place-items:center;padding-left:3px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+  .vinfo{min-width:0;padding:0 4px}
+  .vinfo h4{margin:0 0 5px;font-size:16.5px;line-height:1.36;font-weight:800;letter-spacing:-.02em;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .vinfo p{margin:0;font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+  .vinfo .lnk{font-size:12.5px;color:var(--forest);font-weight:700;margin-top:5px;display:inline-block}
+
+  /* ---------- about / FAQ ---------- */
+  .about{
+    margin:26px 0 0;padding:20px 16px 6px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .about:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,var(--forest) 0%,#60A5FA 55%,var(--forest) 100%)}
+  .about h2{
+    font-family:"Do Hyeon","Pretendard",sans-serif;font-weight:400;
+    font-size:18px;line-height:1.3;margin:0 0 3px;letter-spacing:0;
+  }
+  .about .sub{margin:0 0 12px;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+  .about p.lead{margin:0 0 13px;font-size:13.5px;line-height:1.72;color:var(--ink)}
+  .facts{display:grid;grid-template-columns:1fr;gap:5px 14px;margin:0 0 16px}
+  @media(min-width:620px){ .facts{grid-template-columns:1fr 1fr} }
+  .fact{display:flex;gap:8px;font-size:12.5px;line-height:1.55;min-width:0}
+  .fact .k{flex:0 0 68px;color:var(--muted)}
+  .fact .v{min-width:0;color:var(--ink)}
+  .fact .v b{font-weight:700}
+  .faq-h{
+    font-family:"Do Hyeon","Pretendard",sans-serif;font-weight:400;font-size:15.5px;letter-spacing:0;
+    margin:0 0 9px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;
+  }
+  .faq-h:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--forest);flex:0 0 auto}
+  .faq details{
+    border:1px solid var(--line2);border-radius:10px;background:var(--paper);
+    margin:0 0 7px;overflow:hidden;
+  }
+  .faq summary{
+    list-style:none;cursor:pointer;position:relative;padding:11px 36px 11px 12px;
+    font-size:13.5px;font-weight:700;line-height:1.45;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";position:absolute;right:13px;top:50%;transform:translateY(-50%);
+    color:var(--forest);font-size:17px;font-weight:700;line-height:1}
+  .faq details[open] summary:after{content:"–"}
+  .faq details[open] summary{border-bottom:1px solid var(--line)}
+  .faq .a{padding:11px 12px 13px;font-size:13px;line-height:1.72;color:var(--ink)}
+  .faq .a a{color:var(--forest);font-weight:700}
+
+  /* ---------- footer ---------- */
+  footer{margin:26px -16px 0;border-top:1px solid var(--line);background:var(--card)}
+  .finfo{padding:16px 16px 22px;font-size:12px;color:var(--muted);line-height:1.75}
+  .finfo b{color:var(--ink)}
+  .finfo .row{display:flex;gap:6px;align-items:flex-start}
+  .fininfo-grid{display:grid;grid-template-columns:1fr;gap:2px}
+  @media(min-width:700px){ .fininfo-grid{grid-template-columns:1fr 1fr} }
+  .fnote{margin-top:10px;font-size:10.5px;color:var(--muted);opacity:.85}
+
+  /* ---------- bottom bar ---------- */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:8px;
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    box-shadow:0 -8px 20px -14px rgba(17,24,39,.30);
+  }
+  .bar a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;
+    border-radius:12px;padding:13px 6px;font-weight:800;font-size:14px;white-space:nowrap}
+  .bar a.tel{background:var(--forest);color:#FFFFFF}
+  .bar a.sms{background:#EFF6FF;color:var(--forest);border:1.5px solid #BFDBFE}
+  .bar a small{font-weight:600;font-size:11px;opacity:.8;display:block;letter-spacing:0}
+  .bar a span{display:block;text-align:left}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap">
+    <div class="brand">
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <circle cx="24" cy="24" r="21" fill="none" stroke="#BFDBFE" stroke-width="1.6"/>
+          <circle cx="24" cy="24" r="17.5" fill="none" stroke="#BFDBFE" stroke-width=".7" opacity=".7"/>
+          <text x="24" y="22" text-anchor="middle" font-family="Do Hyeon, sans-serif" font-size="12.5" fill="#FFFFFF">청산</text>
+          <text x="24" y="34" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="5.4" fill="#DBEAFE" letter-spacing=".6">EST. 2010</text>
+        </svg>
+      </div>
+      <div>
+        <h1>문경 청산공인중개사사무소</h1>
+        <p>문경 · 상주 · 예천 매물 안내</p>
+      </div>
+      <div class="biz">등록번호 126</div>
+    </div>
+
+    <div class="trust">
+      <span><b>2010년</b> 개업</span>
+      <span>중개업소 <b>등록번호 126</b></span>
+      <span>문경 <b>504</b> · 상주 <b>50</b> · 예천 <b>26</b>건</span>
+      <span>당근 후기 <b>4.7</b></span>
+      <span>평균 <b>3분</b> 응답</span>
+    </div>
+  </div>
+</header>
+
+<div class="searchbox" id="sbox">
+  <div class="wrap">
+    <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="text" inputmode="search" autocomplete="off" enterkeyhint="search"
+               placeholder="단지명 · 지역 · 매물번호  (예: 코아루, 노블, 모전동, 635386)">
+        <button class="clr" id="clr" aria-label="검색어 지우기">×</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="매물 종류"></div>
+      <div class="subchips" id="subchips" role="group" aria-label="거래 구분"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="resultbar" id="resultbar"></div>
+  <div class="grid" id="grid"></div>
+
+  <!-- 매물 카드 사이사이에 끼워 넣는 무료 가이드·계산기·진단기·소식지.
+       화면 폭에 따라 매물 2건(1·2열) 또는 3건(3열)마다 하나씩 매물 목록 안으로 옮겨 그립니다.
+       검색어나 종류·거래 필터를 쓴 동안에는 매물만 보이도록 이 블록을 쓰지 않습니다. -->
+  <div id="promos" hidden>
+    <nav class="infeed one" data-infeed="guide" aria-label="무료 가이드 바로가기">
+      <a class="calcbanner feat" href="__SITE__/guide-return-farm.html" aria-label="문경 귀농귀촌 지원금 총정리 가이드 열기">
+        <span class="ico" aria-hidden="true">🏡</span>
+        <span class="txt">
+          <b>문경 귀농귀촌 지원금 총정리</b>
+          <small>정착지원·빈집수리·창업자금·전입혜택 2026 한눈에</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </nav>
+    <nav class="infeed pair" data-infeed="calc" aria-label="무료 계산기·진단기 바로가기">
+      <a class="calcbanner" href="__SITE__/cost-calc.html" aria-label="매매 부대비용 계산기 열기">
+        <span class="ico" aria-hidden="true">🧾</span>
+        <span class="txt">
+          <b>매매 부대비용 계산기</b>
+          <small>취득세·중개보수·법무사비용 1분 계산</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="calcbanner" href="__SITE__/land-check.html" aria-label="농지 건축 가능성 진단기 열기">
+        <span class="ico" aria-hidden="true">🌾</span>
+        <span class="txt">
+          <b>농지 건축 가능성 진단기</b>
+          <small>내 땅 건축 가능성·필요 인허가 1분 진단</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </nav>
+    <nav class="infeed pair" data-infeed="tax" aria-label="무료 진단기 바로가기">
+      <a class="calcbanner" href="__SITE__/rural-tax.html" aria-label="농어촌주택 비과세 진단기 열기">
+        <span class="ico" aria-hidden="true">💸</span>
+        <span class="txt">
+          <b>농어촌주택 비과세 진단기</b>
+          <small>양도세 비과세·세컨드홈 특례 1분 진단</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="calcbanner" href="__SITE__/solar-check.html" aria-label="태양광 수익·허가 진단기 열기">
+        <span class="ico" aria-hidden="true">☀️</span>
+        <span class="txt">
+          <b>태양광 수익·허가 진단기</b>
+          <small>예상 용량·발전 매출·인허가 1분 진단</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </nav>
+    <div class="infeed one" data-infeed="news">
+      <a class="newsbanner" href="https://page.stibee.com/subscriptions/537100" target="_blank" rel="noopener" aria-label="문경 시골살이·태양광 무료 소식지 구독하기 (새 창)">
+        <span class="ico" aria-hidden="true">✉️</span>
+        <span class="txt">
+          <b>문경 시골살이·태양광 무료 소식지 구독하기</b>
+          <small>매주 문경 지원금·시골집 매물·태양광 소식을 이메일로 받아보세요</small>
+        </span>
+        <span class="go" aria-hidden="true">구독 →</span>
+      </a>
+    </div>
+  </div>
+
+  <section id="videos" hidden></section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">문경 청산공인중개사사무소 소개</h2>
+    <p class="sub">2010년 개업 · 중개업소 등록번호 126 · 대표 박대용</p>
+    <p class="lead">문경 청산공인중개사사무소는 2010년 문경에서 문을 연 공인중개사사무소로,
+      문경시를 중심으로 상주시·예천군 일대의 아파트, 단독·농가주택(촌집), 토지·임야, 상가·점포 매매와 임대를 중개합니다.
+      청산공인 홈페이지에 등록된 매물과 유튜브 채널 &lsquo;청산공인&rsquo;의 매물 영상을 한곳에서 보실 수 있도록 정리한 페이지입니다.</p>
+    <div class="facts">
+      <div class="fact"><span class="k">상호</span><span class="v"><b>문경 청산공인중개사사무소</b></span></div>
+      <div class="fact"><span class="k">대표</span><span class="v">박대용</span></div>
+      <div class="fact"><span class="k">본점</span><span class="v">경북 문경시 중앙로 276</span></div>
+      <div class="fact"><span class="k">시청점</span><span class="v">문경시 당교3길 17</span></div>
+      <div class="fact"><span class="k">전화</span><span class="v"><a href="tel:054-554-0089"><b>054-554-0089</b></a></span></div>
+      <div class="fact"><span class="k">운영시간</span><span class="v">월~토 09:00~18:00 <span style="color:var(--muted)">(일요일 휴무)</span></span></div>
+      <div class="fact"><span class="k">취급지역</span><span class="v">문경시 · 상주시 · 예천군</span></div>
+      <div class="fact"><span class="k">유튜브</span><span class="v"><a href="https://www.youtube.com/@good-house1" target="_blank" rel="noopener">@good-house1 청산공인</a></span></div>
+    </div>
+    <h3 class="faq-h" id="faq-h">자주 묻는 질문</h3>
+    <div class="faq">
+__FAQ_HTML__
+    </div>
+  </section>
+
+  <footer>
+    <div class="finfo">
+      <div class="fininfo-grid">
+        <div class="row">🏢 <span><b>본점</b> 경북 문경시 중앙로 276</span></div>
+        <div class="row">🏢 <span><b>시청점</b> 문경시 당교3길 17</span></div>
+        <div class="row">📞 <span><b>054-554-0089</b></span></div>
+        <div class="row">📱 <span><b>010-7203-5990</b></span></div>
+      </div>
+      <div class="fnote">
+        문경 청산공인중개사사무소 · 대표 박대용 · 중개업소등록번호 126 · 사업자번호 111-03-12845<br>
+        이 페이지는 청산공인 홈페이지(<a href="https://cjbds.com/r/?mb_id=delta0089">cjbds.com</a>)에 등록된 매물을 보기 쉽게 정리한 안내 페이지입니다.
+        매물 가격과 조건은 임대인 사정에 따라 수시로 변동될 수 있으니, 방문 전 전화로 확인해 주세요.
+        유튜브 <a href="https://www.youtube.com/@good-house1">청산공인</a> 채널에서 매물 영상을 보실 수 있습니다.
+        매주 무료 소식지 <a href="https://page.stibee.com/subscriptions/537100" target="_blank" rel="noopener">문경 시골살이·태양광 구독하기</a>도 받아보세요.
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="bar">
+  <a class="tel" href="tel:054-554-0089"><span><small>대표전화</small>054-554-0089</span></a>
+  <a class="sms" href="tel:010-7203-5990"><span><small>문자·휴대폰</small>010-7203-5990</span></a>
+</div>
+
+<script>
+const DATA = __DATA__;
+const VIDS = __VIDS__;
+const TEL = "054-554-0089", MOB = "010-7203-5990";
+const DETAIL = n => "https://cjbds.com/r/land_view2.php?mamul=102&mb_id=delta0089&wr_id=" + n;
+// 매물 첫 번째 사진(청산공인 홈페이지 cjbds.com 목록 썸네일 163×121). 매물번호→파일명은 data/photos.json에서 빌드 시 d.ph로 넣는다.
+const PHOTO_BASE = "https://cjbds.com/data/file/land/thumb/163x121_90/";
+function typeIco(ty){
+  if(/아파트|분양권|재건축|재개발/.test(ty)) return "🏢";
+  if(/토지/.test(ty)) return "🌾";
+  if(/상가|사무실|빌딩|공장/.test(ty)) return "🏪";
+  if(/숙박/.test(ty)) return "🏨";
+  if(/원룸|다가구|다세대|빌라|오피스텔/.test(ty)) return "🏠";
+  if(/전원|단독주택|기타부동산/.test(ty)) return "🏡";
+  return "🏘️";
+}
+function photoHTML(d){
+  const ico = `<span class="ico" aria-hidden="true">${typeIco(d.ty)}</span>`;
+  if(!d.ph) return `<div class="pthumb noimg">${ico}</div>`;
+  return `<div class="pthumb"><img src="${PHOTO_BASE}${d.ph}" alt="" loading="lazy" decoding="async" width="163" height="121" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${ico}</div>`;
+}
+
+const GROUPS = [
+  {key:"전체",     label:"전체",        test:()=>true},
+  {key:"아파트",   label:"아파트",       test:d=>/아파트|분양권|재건축|재개발/.test(d.ty)},
+  {key:"전원·촌집", label:"전원·촌집",    test:d=>/전원|단독주택|기타부동산|숙박/.test(d.ty)},
+  {key:"토지·임야", label:"토지·임야",    test:d=>/토지/.test(d.ty)},
+  {key:"상가·점포", label:"상가·점포",    test:d=>/상가|사무실|빌딩|공장/.test(d.ty)},
+  {key:"원룸·주택", label:"원룸·주택",    test:d=>/원룸|다가구|다세대|빌라|오피스텔/.test(d.ty)},
+  {key:"videos",   label:"🎬 유튜브 매물영상", test:()=>true}
+];
+let group = "전체", deal = "전체", query = "", shown = 30;
+
+// 매물 사이사이에 끼워 넣는 가이드·계산기·진단기·소식지 (순서: 귀농귀촌 가이드 → 부대비용·농지 → 비과세·태양광 → 소식지)
+const PROMO_BOX = document.getElementById("promos");
+const PROMOS = Array.from(PROMO_BOX.querySelectorAll(":scope > .infeed"));
+const mq3 = window.matchMedia ? window.matchMedia("(min-width:960px)") : null;
+const promoOn = () => group === "전체" && deal === "전체" && !query;
+const promoStep = () => (mq3 && mq3.matches) ? 3 : 2; // 1·2열은 매물 2건마다, 3열은 매물 3건(한 줄)마다
+
+const num = v => Number(String(v == null ? "" : v).replace(/[,\s]/g, ""));
+const won = v => {
+  const n = num(v);
+  return isNaN(n) ? String(v).trim() : n.toLocaleString("ko-KR");
+};
+function priceHTML(p, d){
+  if(p == null) return '가격 문의';
+  const s = String(p).trim();
+  if(!s) return '가격 문의';
+  if(s.indexOf("/") > -1){
+    const [dep, monRaw] = s.split("/");
+    const mon = (monRaw || "").trim();
+    const depN = num(dep), monN = mon === "" ? 0 : num(mon);
+    if(isNaN(depN) || isNaN(monN)) return s;
+    if(!monN) return won(depN) + ' <small>보증금</small>';
+    return won(depN) + " / " + won(monN) + ' <small>만원</small>';
+  }
+  const n = num(s);
+  if(isNaN(n)) return s;
+  if(n >= 10000){
+    const eok = Math.floor(n/10000), rest = n % 10000;
+    return eok + "억" + (rest ? " " + won(rest) : "") + ' <small>만원</small>';
+  }
+  return won(n) + ' <small>만원</small>';
+}
+const pyung = a => a && !isNaN(num(a)) ? Math.round(num(a)/3.3058) : 0;
+const shortRegion = r => r.replace(/^경상북도\s*/,"").replace(/^경상남도\s*/,"");
+
+function matches(d){
+  if(group === "videos") return false;
+  const g = GROUPS.find(x=>x.key===group) || GROUPS[0];
+  if(!g.test(d)) return false;
+  if(deal !== "전체" && d.d !== deal) return false;
+  if(!query) return true;
+  const hay = (d.t + " " + d.r + " " + d.ty + " " + d.n + " " + d.d).replace(/\s+/g,"").toLowerCase();
+  return query.replace(/\s+/g,"").toLowerCase().split(/[ ,]+/).filter(Boolean).every(k=>hay.indexOf(k)>-1);
+}
+
+function card(d){
+  const meta = [];
+  meta.push("📍 " + shortRegion(d.r));
+  if(d.a) meta.push("전용 " + d.a + "㎡" + (pyung(d.a) ? " (" + pyung(d.a) + "평)" : ""));
+  if(d.rm) meta.push("방 " + d.rm + "개");
+  return `<article class="card" data-d="${d.d}">
+    <div class="ctop">
+      <div class="cleft">
+        <div class="crow">
+          <span class="badge">${d.d||"매물"}</span>
+          <span class="ty">${d.ty}</span>
+        </div>
+        <h3>${d.t}</h3>
+        <div class="meta">${meta.map(m=>`<i>${m}</i>`).join("")}</div>
+        <div class="price">${priceHTML(d.p, d.d)}</div>
+      </div>
+      <div class="cright">
+        <span class="no mono">No. ${d.n}</span>
+        ${photoHTML(d)}
+      </div>
+    </div>
+    <div class="acts">
+      <a class="call" href="tel:${TEL}">📞 전화 문의</a>
+      <a class="open" href="${DETAIL(d.n)}" target="_blank" rel="noopener">상세보기 ›</a>
+    </div>
+  </article>`;
+}
+
+function renderChips(){
+  const el = document.getElementById("chips");
+  el.innerHTML = GROUPS.map(g=>{
+    const n = g.key === "videos" ? VIDS.length : DATA.filter(d=>{
+      if(deal !== "전체" && d.d !== deal) return false;
+      return g.test(d);
+    }).length;
+    return `<button class="chip ${g.key==="videos"?"yt":""}" data-g="${g.key}" aria-pressed="${g.key===group}">${g.label}<span class="n">${n}</span></button>`;
+  }).join("");
+  const sub = document.getElementById("subchips");
+  sub.innerHTML = ["전체","매매","전세","월세"].map(x=>
+    `<button class="subchip" data-d="${x}" aria-pressed="${x===deal}">${x}</button>`).join("");
+}
+
+function render(){
+  const grid = document.getElementById("grid");
+  const vsec = document.getElementById("videos");
+  const bar = document.getElementById("resultbar");
+  document.getElementById("clr").classList.toggle("on", !!query);
+  PROMOS.forEach(p=>PROMO_BOX.appendChild(p)); // 매물 목록 밖으로 되돌려 놓고 다시 배치
+
+  if(group === "videos"){
+    grid.innerHTML = ""; grid.hidden = true; vsec.hidden = false;
+    bar.innerHTML = `<div><strong>유튜브 매물영상 ${VIDS.length}편</strong></div><div class="tot">청산공인 채널</div>`;
+    vsec.innerHTML = `<div class="vintro">
+        <div class="play"></div>
+        <div><b>영상으로 보는 청산공인 매물</b><span>유튜브 @good-house1 · 구독자 3.12K · 영상 324편</span></div>
+      </div>
+      <div class="vlist">${VIDS.map(v=>{
+        const m = (v.t||"").match(/매물번호\s*[:：]?\s*(\d{5,7})/);
+        const hit = m ? DATA.find(d=>d.n===m[1]) : null;
+        return `<a class="vitem" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
+          <div class="vthumb"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360" onload="this.naturalWidth<320?this.remove():this.parentNode.classList.add('has-img')" onerror="this.remove()"></div>
+          <div class="vinfo">
+            <h4>${v.t}</h4>
+            <p><span>조회 ${v.v}</span><span>${v.d}</span></p>
+            ${hit ? `<span class="lnk">매물 No.${hit.n} 보기 ›</span>` : ``}
+          </div>
+        </a>`;
+      }).join("")}</div>`;
+    return;
+  }
+
+  vsec.hidden = true; vsec.innerHTML = ""; grid.hidden = false;
+  const list = DATA.filter(matches);
+  bar.innerHTML = `<div><strong>${query? '“'+query+'” ' : ''}${group} 매물 ${list.length}건</strong></div>
+    <div class="tot">문경 ${DATA.filter(d=>/문경/.test(d.r)).length} · 상주 ${DATA.filter(d=>/상주/.test(d.r)).length} · 예천 ${DATA.filter(d=>/예천/.test(d.r)).length}</div>`;
+
+  grid.innerHTML = "";
+  if(!list.length){
+    grid.innerHTML = `<div class="empty">
+      <div class="big">조건에 맞는 매물이 없습니다</div>
+      <div>단지명·지역·매물번호를 다시 확인하시거나,<br>사무소로 전화 주시면 찾아 드립니다.</div>
+      <a href="tel:${TEL}">📞 054-554-0089 전화상담</a>
+    </div>`;
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  const box = document.createElement("div");
+  const step = promoStep(), on = promoOn();
+  list.slice(0, shown).forEach((d, i)=>{
+    box.innerHTML = card(d);
+    frag.appendChild(box.firstElementChild);
+    const n = i + 1;
+    if(on && n % step === 0 && PROMOS[n / step - 1]) frag.appendChild(PROMOS[n / step - 1]);
+  });
+  if(list.length > shown){
+    const mb = document.createElement("button");
+    mb.className = "more"; mb.id = "more";
+    mb.textContent = `매물 더 보기 (${list.length - shown}건 남음)`;
+    mb.onclick = ()=>{ shown += 30; render(); };
+    frag.appendChild(mb);
+  }
+  grid.appendChild(frag);
+}
+
+document.addEventListener("click", e=>{
+  const c = e.target.closest(".chip");
+  if(c){ group = c.dataset.g; shown = 30; renderChips(); render(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  const s = e.target.closest(".subchip");
+  if(s){ deal = s.dataset.d; shown = 30; renderChips(); render(); }
+});
+const q = document.getElementById("q");
+q.addEventListener("input", ()=>{ query = q.value.trim(); shown = 30; if(group==="videos" && query){ group="전체"; renderChips(); } render(); });
+document.getElementById("clr").addEventListener("click", ()=>{ q.value=""; query=""; render(); q.focus(); });
+
+const sbox = document.getElementById("sbox");
+addEventListener("scroll", ()=>sbox.classList.toggle("stuck", window.scrollY > 40), {passive:true});
+if(mq3 && mq3.addEventListener) mq3.addEventListener("change", ()=>{ if(promoOn()) render(); });
+
+renderChips(); render();
+</script>
+</body>
+</html>

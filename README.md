@@ -1,0 +1,176 @@
+# 청산부동산 모바일 매물 페이지 (미니앱 소스)
+
+박대용님 사무소(문경 청산공인중개사사무소) 네이버 파워링크 착지용 / 매물 안내용 단일 HTML 페이지.
+**백엔드 없음** — 보기 전용 공유 링크에서도 그대로 동작하도록 매물·영상 데이터를 파일 안에 넣었습니다.
+
+## 파일
+| 파일 | 설명 |
+|---|---|
+| `index.html` | **배포 대상**. 이 파일 하나로 완결 (외부 CSS/JS/이미지/폰트 없음) |
+| `cost-calc.html` | 부동산 매매 부대비용 1분 계산기 (취득세·중개보수·법무사 비용, 정적 1페이지, 2026-12-19 추가). 원본은 `mini-apps/cheongsan-cost-calc/cost-calc.html`, 미니앱 `69642a4c-a948-4b84-aa46-f1df6a073a7e`·아이콘 🧾 |
+| `land-check.html` | 내 땅(농지·임야) 건축 가능성 1분 진단기 (5단계 질문 → 가능성 등급·필요한 인허가·농지보전부담금/대체산림자원조성비 참고 계산·맞춤 체크포인트, 정적 1페이지, 2026-12-19 추가). 원본은 `mini-apps/cheongsan-land-check/land-check.html`, 미니앱 `78e1097d-78e6-48ae-8c62-f890dc0a4837`·아이콘 🌾 |
+| `rural-tax.html` | 농어촌주택 양도세 비과세 1분 진단기 (조세특례제한법 제99조의4·제71조의2, 정적 1페이지, 2026-12-19 추가). 원본은 `mini-apps/cheongsan-rural-tax/rural-tax.html`, 미니앱 `ae26bd8c-5ca0-4a6f-9803-a82b9bbc2b01`·아이콘 💸 |
+| `solar-check.html` | 내 땅·지붕 태양광 수익·허가 1분 진단기 (설치 위치·면적·주변 거리·한전 선로 4단계 → 예상 용량·발전 매출·문경시 인허가 로드맵, 정적 1페이지, 2026-12-19 추가). 원본은 `mini-apps/cheongsan-solar-check/solar-check.html`, 미니앱 `ab1b8198-3084-4c27-9f07-b0938bd87c06`·아이콘 ☀️ |
+| `guide-return-farm.html` | 문경시 귀농귀촌 지원금 총정리 2026 가이드 (정착지원·맞춤형 주택수리·빈집정비·창업자금·전입혜택·농기계 임대 표 + 조건 체크 + FAQ 10문항, 정적 1페이지, 2026-12-19 라이브 배포). 원본은 `mini-apps/cheongsan-return-farm/guide-return-farm.html`, 테스트용 미니앱 `0436ba98-36aa-4972-abaf-7985a7d77521`·아이콘 🏡 |
+| `template.html` | 화면 템플릿 (`__DATA__`, `__VIDS__`, `__JSONLD__`, `__FAQ_HTML__`, `__DESC__`, `__SITE__` 자리표시자) |
+| `build.py` | `data/*.tsv` + `data/videos.json` → `index.html` + `robots.txt` + `sitemap.xml` 생성 |
+| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 4종·귀농귀촌 가이드·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤 점검 (2026-12-20: 388항목) |
+| `make_og.py` | 공유 미리보기·구조화 데이터용 `og-image.png`(1200×630) 생성 |
+| `robots.txt` | 전체 허용 + AI 크롤러(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended 등) 명시 허용 + sitemap 위치 |
+| `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `solar-check.html` + `guide-return-farm.html` **6개 URL** |
+| `data/*.tsv` | 매물 원본 수집분 (`매물번호\|제목\|유형\|지역\|전용면적\|거래\|가격\|방수`) |
+| `data/videos.json` | 유튜브 @good-house1 최근 29편 (제목·조회수·게시시점, 재생 불가 1편 제외) |
+
+## AI 검색(GEO)·검색엔진 보강 (2026-12-17)
+- `<head>`: `description`, `canonical`, `robots`, `geo.*`, `og:*`(이미지 포함), `twitter:*`
+- JSON-LD `@graph`: **RealEstateAgent**(상호·URL·전화·주소(본점)·`location`(본점/시청점)·영업시간 월~토 09:00~18:00·`areaServed` 문경/상주/예천·`knowsAbout`·`foundingDate` 2010·`employee` 박대용 대표·중개업소 등록번호 126·`sameAs` 유튜브), **WebSite**, **FAQPage**(본문 FAQ 5문항과 동일 텍스트)
+- 본문 하단 `#about` 섹션: 사무소 소개(글자 그대로 읽히는 정적 HTML) + 자주 묻는 질문 아코디언(`<details>`)
+- 확인된 값만 사용: 상호·주소(중앙로 276 / 당교3길 17)·대표·전화·등록번호는 기존 사이트 하단에서, 영업시간은 스마트플레이스 기준(월~토 09:00~18:00, 일요일 휴무). 사업자번호·휴대폰은 구조화 데이터에 넣지 않음.
+- 검증: `validator.schema.org` 오류 0, Google 리치 검색결과 테스트에서 지역 업체·회사 항목 **유효**(선택사항 경고: `priceRange`, `postalCode`만)
+
+## 검색엔진 등록 (Search Console · 네이버 서치어드바이저) — 2026-12-17
+- `data/verification.json` 의 값이 `<head>` 소유권 확인 메타태그로 자동 삽입됩니다(`canonical` 바로 아래).
+  - `google-site-verification`: Google Search Console · 속성 `https://청산부동산.com/`(URL 접두어) · delta0089@gmail.com → **2026-12-17 소유권 확인 완료**, 사이트맵 제출 완료(상태: 성공, 발견된 페이지 1), 메인 URL 색인 생성 재요청 완료.
+  - `naver-site-verification`: 네이버 서치어드바이저 · pitequs 계정 → **미완료.** 네이버가 원격 브라우저 로그인을 "안전하지 않은 환경"으로 차단(영수증 보안 퀴즈→차단, 일회용 번호 거부)해 사용자가 이번 건은 보류. 나중에 할 때: 서치어드바이저 → 웹마스터 도구 → 사이트 등록 → 소유권 확인 → HTML 태그 값를 이 파일에 키 `naver-site-verification`으로 추가 → `python3 build.py && python3 verify.py` → `index.html` 재배포 → 서치어드바이저에서 확인 → 사이트맵 제출.
+- 제출한 사이트맵: `https://xn--2q1b16p6rcca554m.com/sitemap.xml`
+
+## Google AdSense (2026-12-19)
+- 계정: **pitequs@gmail.com**의 기존 YouTube용 애드센스 계정(`pub-3799187868039901`)을 사이트용으로 업그레이드해 사용합니다(게시자 ID `ca-pub-3799187868039901`, delta0089 계정에는 애드센스 없음 — 중복 계정 금지).
+- `<head>`: (index·cost-calc 모두) `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3799187868039901" crossorigin="anonymous"></script>` + 메타 `google-adsense-account`(`data/verification.json`에 넣으면 build.py가 index.html에 자동 주입; cost-calc.html은 직접 기재).
+- `ads.txt`(사이트 루트): `google.com, pub-3799187868039901, DIRECT, f08c47fec0942fa0` — `build.py`가 생성.
+- 2026-12-19: 사이트 등록(검토 필요) → 소유권 확인(애드센스 코드 스니펫) → **검토 요청 완료**(상태 `준비 중`, Google 심사는 보통 며칠~2주). 온보딩 지급 정보(개인, 경북 문경시 중앙로 276 1층, 박대용) 확인 제출 완료.
+- 광고 단위: cost-calc.html의 `Google AdSense 광고 자리` 주석 2곳에 준비된 `<ins class="adsbygoogle" data-ad-client=... data-ad-slot=...>` 코드는 아직 승인 전이라 주석 상태. 승인 후 애드센스에서 광고 단위를 만들어 `data-ad-slot` 값을 채우면 됩니다.
+- verify.py는 애드센스 코드 1개·메타·ads.txt와 그 외 외부 스크립트 없음을 검사합니다.
+
+## 배포
+- 사이트: `https://청산부동산.com` (= `https://xn--2q1b16p6rcca554m.com`, GitHub Pages `main` 루트, CNAME)
+- 저장소 `delta0089/cheongsan-listings`에 `index.html`, `cost-calc.html`, `land-check.html`, `rural-tax.html`, `solar-check.html`, `ads.txt`, `robots.txt`, `sitemap.xml`, `og-image.png`, `CNAME`
+- 2026-12-17 현재 `git push`/Contents API 는 **403**(Pickle의 GitHub 연결 토큰이 contents write 권한 없음). 배포는 브라우저의 로그인된 github.com 업로드 화면(Add file → Upload files)으로 진행함. 이후 자동 배포를 원하면 Pickle GitHub 연결에 쓰기 권한을 주거나, 저장소를 직접 push.
+
+
+## 내린 페이지
+- 농가주택·촌집 매수 전 자가진단기(`house-check.html`, 미니앱 🏡 `76c9cc6a-1202-4a94-8399-cddb78d488a1`)는 2026-12-19 대용님 요청으로 사이트와 앱에서 내렸습니다. 저장소에서 삭제, `sitemap.xml`에서도 제외. 원본 파일은 참고용으로 `mini-apps/cheongsan-house-check/house-check.html`에 남아 있습니다.
+
+## 부동산 매매 부대비용 1분 계산기 (`cost-calc.html`, 2026-12-19)
+- 주소: `https://xn--2q1b16p6rcca554m.com/cost-calc.html` (저장소 루트 `cost-calc.html`)
+- 미니앱: `69642a4c-a948-4b84-aa46-f1df6a073a7e` (아이콘 🧾, 제목 `부동산 매매 부대비용 1분 계산기 (취득세·중개보수·법무사비용) | 문경 청산공인중개사사무소`, `pickle://mini-app?id=69642a4c-a948-4b84-aa46-f1df6a073a7e`)
+- 원본: `mini-apps/cheongsan-cost-calc/cost-calc.html`
+- 3단계(물건 종류 → 조건 → 매매가) → 총 예상 부대비용 + 취득세(본세·지방교육세·농어촌특별세·감면) / 중개보수 상한·부가세 / 법무사 보수·인지대·증지대·국민주택채권 할인 + 결과 요약 복사 + CTA.
+- 2026-12-19 현행 법령 기준: 지방세법 제11조·제13조의2·제151조, 농어촌특별세법, 지방세특례제한법 제36조의3(생애최초)·제6조(자경농민)·제75조의5④(인구감소지역 25% 경감), 공인중개사법 시행규칙 별표1·2, 대한법무사협회 법무사 보수기준(2026.8.20.), 인지세법 제3조·제6조, 주택도시기금법 시행령 별표. 시가표준액을 입력하지 않으면 매매가의 70%로 가정합니다(채권·법무사 보수는 시가표준액 기준).
+- SEO: title/meta description/canonical/OG/Twitter, JSON-LD `WebApplication` + `FAQPage`(본문 `<details>` 6문항과 같은 글), AdSense 자리 HTML 주석 2곳.
+- 수정할 때: `mini-apps/cheongsan-cost-calc/cost-calc.html` 편집 → `mini-apps/cheongsan-listings/cost-calc.html`로 복사 → `python3 build.py && python3 verify.py` → 미니앱 `mini-app update <id> --file mini-apps/cheongsan-cost-calc/cost-calc.html --seen <seen>` → GitHub에 `cost-calc.html`·`sitemap.xml` 업로드(브라우저)
+- `build.py`의 sitemap에 `cost-calc.html` URL을 함께 넣습니다(루트 + 계산기 2개 URL).
+- 첫 화면(`template.html` → `index.html`) 상단 `main` 맨 위에 계산기 바로가기 배너가 있습니다(2026-12-19 추가; 2026-12-19 저녁 도구 카드 그리드 4개로 정리).
+
+## 내 땅(농지·임야) 건축 가능성 1분 진단기 (`land-check.html`, 2026-12-19)
+- 주소(배포 후): `https://xn--2q1b16p6rcca554m.com/land-check.html`
+- 미니앱: `78e1097d-78e6-48ae-8c62-f890dc0a4837` (아이콘 🌾, `pickle://mini-app?id=78e1097d-78e6-48ae-8c62-f890dc0a4837`) — 2026-12-19 등록, 라이브 배포는 대용님 테스트 후
+- 원본: `mini-apps/cheongsan-land-check/land-check.html` (배포 사본과 동일 바이트)
+- 제목: `내 땅(농지·임야) 건축 가능성 1분 진단기 | 문경 청산공인중개사사무소`
+- 5단계 질문: ①지목(전·답·과수원 / 대지·잡종지 / 임야) ②용도지역(계획관리 / 생산·보전관리 / 농림 / 자연환경보전 / 잘 모름) ③도로·접도(4m 이상 / 좁은 농로·현황도로 / 맹지) ④농업진흥지역(일반 / 농업진흥지역 / 잘 모름 — 임야를 고르면 **산지 구분**(준보전/보전/잘 모름)으로 바뀜) ⑤건축 목적(단독주택·농가주택 / 농막·농촌체류형 쉼터 / 창고·근린생활시설)
+- 결과: 🟢 건축 가능성 높음 / 🟡 조건부 가능 (인허가·도로 확인 필요) / 🔴 일반 주택 건축 어려움 (농막·체류형 쉼터 등 대안 검토) + 필요한 인허가 카드 + 부담금 참고 계산(농지보전부담금: 면적·개별공시지가 입력 → 진흥지역 밖 20%·안 30%, ㎡당 50,000원 상한 / 대체산림자원조성비: 2026년 고시 준보전 8,340·보전 10,840원/㎡ + 공시지가 1/1000) + 맞춤 체크포인트 + 결과 요약 복사(클립보드 불가 시 textarea 펼침) + CTA.
+- **CTA 순서(2026-12-19 대용님 요청: 진단기 링크는 유튜브로)**: ① 유튜브 청산공인 `@good-house1` 채널 바로가기(가장 크고 빨간 버튼) ② 청산부동산.com 매물 ③ 매매 부대비용 계산기(`cost-calc.html`) ④ 전화 `tel:054-554-0089`.
+- 2026-12-19 현행 법령 기준: 농지법 시행령 제53조(요율 20/30%, 상한 5만 원)·별표 2(농업인 주택 100% 감면)·제29조 제4항, 농지법 시행규칙 제3조의2(농막 20㎡·쉼터 33㎡, 2025.1.24 시행), 국토계획법 시행령 별표 18~22·제84조, 산지관리법 시행령 별표 3·5, 산림청고시 제2026-16호(2026년 대체산림자원조성비), 건축법 제2조·제14조·제44조·시행령 제3조의3.
+- SEO: title/meta description(111자)/canonical/OG/Twitter, JSON-LD `WebApplication` + `FAQPage`(본문 `<details>` 6문항과 같은 글), AdSense 자리 HTML 주석 2곳.
+- 수정할 때: `mini-apps/cheongsan-land-check/land-check.html` 편집 → 목록 폴더로 복사 → `python3 build.py && python3 verify.py` → 미니앱 `mini-app update <id> --file mini-apps/cheongsan-land-check/land-check.html --seen <seen>` → GitHub에 `land-check.html`·`index.html`·`cost-calc.html`·`sitemap.xml` 업로드(브라우저).
+- 첫 화면(`template.html` → `index.html`) `main` 맨 위 도구 카드 그리드(`nav.tools`)의 2번째 카드 `🌾 농지 건축 가능성 진단기` → `https://xn--2q1b16p6rcca554m.com/land-check.html`. `cost-calc.html` 결과 CTA에도 `land-check.html` 링크가 있고, 계산기 CTA는 유튜브가 맨 위입니다.
+
+## 진단기 공통 — 첫 화면·하단 고정 바 유튜브 버튼 (2026-12-19)
+- 대용님 요청(`"유튜브 링크 없으면 넣어줘"`)으로 `land-check.html`·`cost-calc.html`·`rural-tax.html` 세 페이지 모두 첫 화면(`section.hero` 안, 질문 카드 위)에 빨간 버튼 `<a class="ytfirst">` **▶ 유튜브 청산공인 (@good-house1)** → `https://www.youtube.com/@good-house1` 을 넣었습니다(사본 `mini-apps/cheongsan-listings/` 포함, 동일 바이트).
+- 하단 고정 바(`.bar`)는 세 페이지 모두 3버튼으로 통일: 전화(`tel`) · 유튜브(`ytb`, `▶ @good-house1 / 유튜브 청산공인`, 빨강 `#C4302B`) · 청산부동산.com(`home`). 360px 이하에서는 글자를 줄여 3버튼이 넘치지 않습니다.
+- 결과 화면 CTA 맨 위 유튜브 버튼(`.cta a.yt`)은 그대로 유지합니다.
+- 미니앱 갱신: land-check `78e1097d-78e6-48ae-8c62-f890dc0a4837` · cost-calc `69642a4c-a948-4b84-aa46-f1df6a073a7e` · rural-tax `ae26bd8c-5ca0-4a6f-9803-a82b9bbc2b01`. 실브라우저 점검 `work/yt_link_check.py`, 스크린숏 `receipts/2026-12-19-youtube-link/`.
+
+## 4개 도구 라이브 배포·구글 등록 (2026-12-19)
+- 첫 화면 도구 카드 그리드(`nav.tools`, `template.html`): `🧾 매매 부대비용 계산기`(cost-calc.html) · `🌾 농지 건축 가능성 진단기`(land-check.html) · `💸 농어촌주택 비과세 진단기`(rural-tax.html) · `☀️ 태양광 수익·허가 진단기`(solar-check.html). 각 카드는 `href="https://xn--2q1b16p6rcca554m.com/<파일>"` 절대 URL — 웹사이트에서도, Pickle 미니앱 화면에서도 탭하면 열립니다(상대 링크는 미니앱에서 동작 안 함). 좁은 화면 1열, 620px 이상 2열.
+- AdSense 코드(`ca-pub-3799187868039901` 메타·스크립트)와 유튜브 `@good-house1` 링크는 4개 도구 페이지 + `index.html` 모두 확인(verify.py 11-5).
+- `build.py` 사이트맵 5개 URL: `/` · `/cost-calc.html` · `/land-check.html` · `/rural-tax.html` · `/solar-check.html`.
+- GitHub 커밋: `9542b30`(4개 도구 배포·index·sitemap), `1c2b9fb`(도구 카드 링크 절대 URL). 라이브 6개 파일 HTTP 200 + 로컬 SHA-256 일치 확인. `work/cheongsan-listings`는 `origin/main`으로 ff 동기화.
+- 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) 새 `index.html`로 update 완료(미니앱 안에서 유튜브·전화·도구 카드 https 링크 동작; AdSense 스크립트는 미니앱 화면에서 네트워크 차단으로 로드 안 됨 — 사이트에서는 로드).
+- Google Search Console(delta0089@gmail.com, `https://청산부동산.com/` 속성): `sitemap.xml` 재제출 → 상태 성공·발견된 페이지 5. 신규 3개 URL(`land-check.html`, `rural-tax.html`, `solar-check.html`) URL 검사 → 색인 생성 요청 완료("우선순위 크롤링 대기열에 추가").
+- 증빙: `receipts/2026-12-19-all-launch/` (첫 화면 카드 스크린숏 360·390·다크·1280, 서치콘솔 사이트맵 5개·3개 URL 요청 화면), 실브라우저 점검 스크립트 `work/launch_tools_check.py`.
+
+## 귀농귀촌 지원금 가이드 라이브 배포·구글 등록 (2026-12-19)
+- `guide-return-farm.html`을 `청산부동산.com`에 라이브 배포. 첫 화면 도구 카드 그리드(`nav.tools`) 맨 앞에 `🏡 문경 귀농귀촌 지원금 총정리` 카드(`<a class="calcbanner feat" href="https://xn--2q1b16p6rcca554m.com/guide-return-farm.html">`, 부제 "정착지원·빈집수리·창업자금·전입혜택 2026 한눈에") 추가 — 도구 카드는 이제 5개(가이드 1 + 도구 4). 좁은 화면 1열, 620px 이상 2열에서 가이드 카드가 `grid-column:1 / -1`로 한 줄 전체를 차지하고 도구 4개가 2×2. `nav.tools` aria-label은 `무료 가이드·계산기·진단기 바로가기`.
+- `build.py` 사이트맵 6개 URL(`/` · 4개 도구 · `/guide-return-farm.html`). `verify.py`에 6-URL 사이트맵·가이드 카드·`guide-return-farm.html` 상세 검사(Article+FAQPage JSON-LD 10문항, 애드센스, 유튜브, 도구 링크, 출처 링크 외 외부 로드 없음) 추가 → **279항목 ALL PASS**.
+- GitHub 커밋: `4589c22`(index.html·guide-return-farm.html·sitemap.xml). 라이브 `/`, `/guide-return-farm.html`(이미지 없이 72,429바이트), `/sitemap.xml` 모두 HTTP 200 + 로컬 SHA-256 일치. `work/cheongsan-listings` ff → `4589c22`. 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) 새 `index.html`로 update 완료.
+- Google Search Console(delta0089@gmail.com, `https://청산부동산.com/` 속성): `sitemap.xml` 재제출 → 상태 성공·**발견된 페이지 6**. `guide-return-farm.html` URL 검사 → **색인 생성 요청됨**("우선순위 크롤링 대기열에 추가").
+- 증빙: `receipts/2026-12-19-return-farm/` (`index-tools5-360/390/dark/desktop.png`, `sc-sitemap-6pages.png`, `sc-index-requested-guide-return-farm.png`, `verify-and-live.txt`), 실브라우저 점검 스크립트 `work/return_farm_launch_check.py`.
+
+## 스티비 무료 주간 소식지 구독 창구 연결 (2026-12-20)
+- 대용님이 개설한 스티비 구독 링크 `https://page.stibee.com/subscriptions/537100` (제목 `문경 시골살이 태양광 구독하기`)를 사이트 전체와 미니앱 6개에 연결했습니다.
+- **첫 화면** (`template.html` → `index.html`): 도구 카드 그리드(`nav.tools`) 바로 아래에 `.newsbanner` 배너 `✉️ 문경 시골살이·태양광 무료 소식지 구독하기` 추가(짙은 녹색 그라데이션 + 금색 테두리 + `구독 →` 배지, `target="_blank" rel="noopener"`). 하단 안내(fnote)에도 `문경 시골살이·태양광 구독하기` 링크 추가.
+- **도구·가이드 5종** (`cost-calc.html`, `land-check.html`, `rural-tax.html`, `solar-check.html`, `guide-return-farm.html`): 하단 CTA 맨 아래에 파란 버튼 `.cta a.news` `✉️ 무료 주간 소식지 구독하기`를 추가(진단기 4종은 `CTA_HTML`에, 가이드는 정적 CTA에). **유튜브 `@good-house1` 버튼이 CTA 맨 위(최우선)인 것은 그대로 유지**(verify.py에서 순서 검사). 다크모드는 글자색을 어둡게 바꿔 대비를 유지. 각 페이지 하단 안내(fnote)에도 `✉️ 무료 소식지 구독` 링크 추가.
+- 원본은 `mini-apps/cheongsan-{cost-calc,land-check,rural-tax,solar-check,return-farm}/`를 편집해 `mini-apps/cheongsan-listings/`로 같은 바이트 복사했습니다.
+- `verify.py`: 스티비 링크를 허용 외부 링크에 추가하고, 첫 화면 배너(문구·href·target·rel·도구 카드 아래 위치)와 5종 페이지 CTA 버튼·유튜브보다 뒤인지·하단 안내 링크를 검사하는 23항목 추가 → **302항목 ALL PASS**.
+- 실브라우저 점검 `work/newsletter_link_check.py`(Playwright, 390·360·다크·1280, 진단기 퀴즈 완주 후 CTA 확인) **252항목 ALL PASS**.
+- GitHub 커밋 **`50b59d6`** (브라우저 업로드: index·도구 5종·sitemap 7파일). 라이브 7개 파일 HTTP 200 + 로컬 SHA-256 일치. 미니앱 6개(`0979db9e…` 매물찾기, `69642a4c…` cost-calc, `78e1097d…` land-check, `ae26bd8c…` rural-tax, `ab1b8198…` solar-check, `0436ba98…` 가이드) `mini-app update` 완료.
+- 증빙: `receipts/2026-12-20-newsletter/` (`index-newsletter-{390,360,dark-390,desktop-1280}.png`, `*-cta-newsletter-{390,dark-390}.png`, `live-index-newsletter-390.png`, `live-guide-cta-newsletter-390.png`, `verify.txt`, `playwright.txt`).
+
+## 첫 화면 매물 우선 · 중간 도구 배치 개편 (2026-12-20)
+- 대용님 피드백("첫 화면에 물건이 먼저 한두개라도 보이고 나머지가 나오면 어떨까? 중간 중간에 저순서로 하나씩") 반영.
+- `main` 맨 위는 이제 `resultbar` → `grid`(매물 카드). 헤더·검색/필터 바 바로 아래에 매물 카드가 먼저 보입니다(390×844에서 2건 완전히 + 안내 카드 시작, 360×740에서도 2건).
+- 상단에 모여 있던 가이드·도구·소식지는 `<div id="promos" hidden>`에 원본 마크업을 두고, JS(`render()`)가 매물 목록(`#grid`) 안으로 옮겨 끼웁니다. 순서: 🏡 귀농귀촌 가이드 → 🧾 cost-calc · 🌾 land-check(쌍) → 💸 rural-tax · ☀️ solar-check(쌍) → ✉️ 스티비 소식지 배너.
+- 배치 간격(`promoStep()`): 1·2열 화면은 매물 2건마다, 3열(960px 이상)은 매물 3건(한 줄)마다. 인피드 블록은 `grid-column:1 / -1` 전체 폭(`.infeed`), 쌍은 620px 이상에서 2열(`.infeed.pair`).
+- `검색어` 또는 종류·거래 필터가 걸린 동안(`promoOn()`)에는 인피드를 쓰지 않고 매물만 표시. 결과 없음·영상 탭에서도 안전(도구는 `#promos`에 대기). `매물 더 보기`를 눌러도 인피드는 한 번씩만 유지.
+- 검증: `verify.py` 306항목 ALL PASS, Playwright `work/infeed_layout_check.py` 112항목 ALL PASS(390·360·다크·1280·960·800, 첫 화면 매물 노출·순서·검색/필터·더 보기). 증빙 `receipts/2026-12-20-infeed/`.
+- 아래 12-19 절들에 나오는 "`main` 맨 위 도구 카드 그리드(`nav.tools`)"는 그날 당시 기록이며, 2026-12-20부터 위 인피드 방식이 이를 대체합니다.
+
+## 유튜브 매물영상 30편 실제 썸네일 적용 (2026-12-20)
+- 대용님 요청: `청산부동산.com` 유튜브 매물영상 30편 탭의 녹색 `▶` 박스 대신 **실제 유튜브 썸네일 사진**.
+- `template.html` CSS: `.vthumb`을 74×44 → **80×45(16:9, 라운드 8px)**. `.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}`. 기존 녹색 그라데이션 + `▶`(`:after`)는 로드 실패 시 폴백 그대로 유지.
+- JS(`render()` 영상 탭): `<div class="vthumb"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180" onload="this.naturalWidth<320?this.remove():this.parentNode.classList.add('has-img')" onerror="this.remove()"></div>`.
+- 로드 성공(`.vthumb.has-img`): 사진 위 가운데 26px 원형 반투명 배지(`rgba(0,0,0,.45)` + 흰 `▶`, 1px 밝은 테두리) — 라이트·다크 모드 동일.
+- 폴백: `onerror`이거나 `naturalWidth<320`(유튜브가 없는 영상에 돌려주는 404 회색 자리표시 120×90)이면 `<img>`를 제거해 기존 녹색 `▶` 박스가 보임.
+- **실측**: 30편 중 **29편 실제 썸네일(320×180)** 로드. 1편 `bTJ5LoUFAum`(‘보기만해도 속이 시원한 활명수 뷰에…’, 5개월 전)은 유튜브에서 내려간 영상 — `mqdefault` 404(본문 120×90 회색 자리표시), 영상 링크도 YouTube에서 재생 불가 상태라 **녹색 ▶ 폴백**으로 표시. (videos.json은 이번에 바꾸지 않음 — 목록에서 빼거나 최신 영상으로 교체할지는 대용님 결정.)
+- **미니앱 샌드박스**: 미니앱 화면은 네트워크가 막혀 `i.ytimg.com` 썸네일이 로드되지 않음. `mini-app update` 결과의 `network_blocked` 경고가 **3곳**(canonical·애드센스 스크립트·썸네일 이미지)으로 늘어남. 차단되어도 img가 제거돼 이전과 같은 녹색 `▶`로 보임(Playwright로 `**i.ytimg.com/**` 요청 차단 시뮬레이션 → 30/30 폴백, JS 오류 0).
+- 검증: `verify.py` 10-2 썸네일 검사 10항목 추가(외부 로드 허용 목록에 `https://i.ytimg.com`만 예외 추가) → **316항목 ALL PASS**. Playwright `work/yt_thumbs_check.py` **74항목 ALL PASS**(390 라이트·390 다크·360·1280, 차단 시뮬레이션), 라이브 `work/yt_thumbs_live_shot.py` **ALL PASS**.
+- 배포: GitHub `delta0089/cheongsan-listings` 커밋 **`c918d71`**(브라우저 업로드 — `git push`·Contents API는 403). 라이브 9개 파일 HTTP 200 + 로컬 SHA-256 일치, 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6` update·pull 바이트 일치.
+- 증빙: `receipts/2026-12-20-yt-thumbs/` (`live-yt-thumbs-390.png`, `live-yt-thumbs-dark-390.png`, `live-yt-thumbs-desktop-1280.png`, `yt-thumbs-*.png`, `yt-thumbs-sandbox-fallback-dark-390.png`, `yt-thumbs-dead-video-fallback-390.png`, `verify.txt`, `playwright.txt`, `live-playwright.txt`, `live-check.txt`, `miniapp-update.txt`, `dead-video-404-body.jpg`).
+
+## 유튜브 매물영상 재생 불가 1편 제외 → 29편 (2026-12-20)
+- `data/videos.json`에서 유튜브에서 내려간 영상 1편 `bTJ5LoUFAum`(‘보기만해도 속이 시원한 활명수 뷰에…’, 5개월 전)을 제거했습니다. 유튜브 영상은 이제 **29편**입니다.
+- `template.html`은 영상 칩 숫자·결과바 문구를 `VIDS.length`로 동적 표시하므로 소스 수정 없이 29편으로 자동 반영됩니다(템플릿의 `shown = 30`은 매물 목록 페이지네이션 값으로 영상 편수와 무관). `build.py`도 `len(VIDS)`를 그대로 사용합니다.
+- `verify.py` 10-2: `len(vids) == 30` → `29`, ‘영상 29편 모두 11자 YouTube ID’로 문구 수정 + ‘재생 불가 영상 bTJ5LoUFAum 제외됨’ 검사 1항목 추가 → **317항목 ALL PASS**.
+- 실브라우저 `work/yt_29_check.py` **83항목 ALL PASS**(390 라이트·390 다크·360·1280): 29편 모두 썸네일 320×180 로드·`.has-img` 재생 배지, 실패·깨짐·회색 폴백 **0편**. 미니앱 샌드박스와 같은 `i.ytimg.com` 차단 시 29편 모두 녹색 ▶ 폴백(JS 오류 0). 증빙 `receipts/2026-12-20-yt-29/`.
+- 라이브: `https://xn--2q1b16p6rcca554m.com/` HTTP 200 + SHA-256 일치, 실브라우저 `work/yt_29_live_shot.py` ALL PASS. 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) `mini-app update` 완료.
+
+## 블루 & 화이트 톤 개편 (2026-12-20)
+- 대용님 요청: 기존 문경랜드 모바일 화면(첨부 스크린숏)처럼 **밝은 화이트 배경 + 선명한 로열 블루 헤더/포인트**로 `청산부동산.com` 전체(첫 화면 + 도구·가이드 5종) 개편. 대용님 폰이 다크모드여서 기존 `prefers-color-scheme: dark`의 짙은 초록 배경이 뜨던 문제 해결.
+- **고정 라이트 톤**: `prefers-color-scheme: dark` 블록 제거, `<meta name="color-scheme" content="light">` + `html{color-scheme:light}`, `<meta name="theme-color" content="#1D4ED8">`.
+- **팔레트**: 바탕 `#F3F5F8`, 카드 `#FFFFFF`, 본문 `#111827`, 보조 `#6B7280`, 테두리 `#E5E7EB`/`#D1D5DB`, 로열 블루 `#1D4ED8`(진한)/`#2563EB`(밝은), 틸 그린 `#059669`, 월세 오렌지 `#EA580C`. 변수 `--forest:#1D4ED8; --forest2:#2563EB; --brass:#2563EB; --emerald:#059669; --blue:#EA580C`(index).
+- **첫 화면**: 상단 헤더 `#1D4ED8→#2563EB` 그라디언트 + 흰 로고/글씨, 신뢰 배지는 반투명 흰 칩. 검색·필터 영역은 흰 바탕(스티키)에 회색 테두리 검색창, 활성 칩은 로열블루+흰 글씨, 비활성 칩은 흰 배경+회색 테두리. 거래 배지 `매매 #1D4ED8`·`전세 #059669`·`월세 #EA580C`(카드 왼쪽 4px 띠 포함). `상세보기 ›`·`더 보기`는 로열블루+흰 글씨, `전화 문의`는 흰 배경+연한 블루 테두리. 인피드 도구 카드는 왼쪽 5px 블루+원형 화살표, 귀농귀촌 가이드 카드는 연한 블루 배경. 소식지 배너는 블루 그라디언트+흰 `구독 →` 버튼. 하단 고정 바는 블루 `대표전화` + 연한 블루 `문자·휴대폰`.
+- **도구·가이드 5종**: 같은 팔레트로 통일(헤더 블루 그라디언트, 결과 요약 블루 패널, 표 헤더 블루, 선택 옵션·번호 배지 블루, 하단 바 블루 전화 + 연한 블루 홈, 유튜브 버튼은 빨강 `#C4302B` 유지). 유튜브 최우선 CTA·스티비 소식지 링크·인피드 배치·120×90 썸네일·유튜브 대형 카드는 그대로 유지. 원본 `mini-apps/cheongsan-{cost-calc,land-check,rural-tax,solar-check,return-farm}/`도 같은 바이트로 동기화.
+- 검증: `verify.py` 12) 항목 추가 → **388항목 ALL PASS**. Playwright `work/blue_white_check.py` **203항목 ALL PASS** — 390(라이트·**다크**), 360, 1280에서 계산 스타일로 흰 바탕 `rgb(243,245,248)`·로열블루 헤더/버튼·배지 3색·검색/칩·뉴스레터·바·도구 5종 확인, **390 다크 스크린숏이 라이트와 바이트 동일**. `work/blue_white_extra_shot.py` 결과 화면(요약·CTA)·가이드 표 헤더 **ALL PASS**. 증빙 `receipts/2026-12-20-blue-white/`.
+
+## 다시 만들기
+```bash
+cd mini-apps/cheongsan-listings
+python3 build.py     # index.html + robots.txt + sitemap.xml + ads.txt 생성 (중복 매물번호는 자동 병합)
+python3 make_og.py   # og-image.png 다시 그리기(디자인 바꿀 때만)
+python3 verify.py    # 검증 (ALL PASS 확인)
+```
+
+## 수집 출처 (2026-12-16)
+- 매물: `https://cjbds.com/r/?mb_id=delta0089` (청산공인 홈페이지 매물검색, mamul=102)
+  - 전체 목록 1~4페이지, 아파트·주상복합(26), 빌라·연립(19), 토지·임야(20), 전원·농가주택(20), 분양권(8) 카테고리
+  - 상세 원본 링크: `https://cjbds.com/r/land_view2.php?mamul=102&mb_id=delta0089&wr_id=<매물번호>`
+- 영상: `https://www.youtube.com/@good-house1` (oembed로 원제목 확인)
+- 사무소 정보: 사이트 하단 + 전달받은 신뢰 포인트
+
+## 매물 늘리기
+사이트 목록 페이지(`/r/?mamul=102&category1=&mb_id=delta0089&page=N`, 20건씩 30페이지)를 한 장씩 받아 `data/_collected/` 처럼 같은 형식으로 저장하고 `python3 build.py`만 다시 돌리면 됩니다.
+(현재 **587건 전체 수록** — 사이트 전체매물 목록 30페이지 전부. 문경 505 · 상주 51 · 예천 27 · 봉화 2 · 안동 1 · 의성 1)
+
+### data 파일 구성 (2026-12-16 전체 수집 후)
+`data/{apt,villa,land,rural,bunyang,sangga,house,sangahouse,oneroom,dagagu,dasedae,office,officetel,building,stay,factory,etc}.tsv` — 유형별로 나눈 원본.
+이전 수집분(140건)은 `data/_source-old/`, 이번에 받은 30페이지 원본은 `data/_collected/`에 그대로 남겨 두었습니다(빌드에는 쓰이지 않음).
+`data/photos.json` (2026-12-20) — 매물번호 → 첫 번째 사진 파일명(cjbds.com 목록 대표 썸네일 `163×121`). cjbds.com 모바일 목록(`/m/bbs/board.php?bo_table=land&sfl=mb_id,1&stx=delta0089&page=1..30`)에서 30페이지 전부 수집, 사진이 있는 매물 273건·없는 매물 314건(빈 문자열). 빌드 시 각 매물에 `ph` 필드로 들어갑니다.
+
+## 화면
+- 상단 고정: 단지명·지역·매물번호 실시간 검색 + 종류 칩 7종 + 거래구분 칩
+- `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드 카드 5개와 소식지 배너가 인피드로 들어갑니다(2026-12-20 개편). 1·2열 화면은 매물 2건마다, 3열은 3건마다: 🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`) · ☀️ 태양광 수익·허가 진단기(`solar-check.html`) → ✉️ 스티비 소식지 배너. 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시.
+- 카드(2026-12-20 개편): 왼쪽에 거래 배지 · 유형 · 단지/제목(17px) · 지역·전용면적(평)·방수 · 가격(22px), 오른쪽에 `No. XXXXXX` 와 첫 번째 사진(120×90, `https://cjbds.com/data/file/land/thumb/163x121_90/<파일명>`, `referrerpolicy="no-referrer"`, `loading="lazy"`). 사진이 없거나 못 불러오면(`onerror`) 종류별 아이콘으로 깔끔하게 대체(`.pthumb.noimg`). 아래 `전화 문의` / `상세보기` (13.5px).
+- `🎬 유튜브 매물영상` 탭: 최근 29편, 큰 카드형(위에 가로 꽉 찬 16:9 썸네일 `i.ytimg.com/vi/{id}/hqdefault.jpg` + 반투명 ▶ 재생 배지, 아래 제목 16.5px·조회수/날짜), 모바일 1열·720px 이상 2열·980px 이상 3열. 영상 제목에 매물번호가 있으면 해당 매물과 연결
+- 하단 고정 바: 054-554-0089 / 010-7203-5990 (tel:)
+- **밝은 화이트 + 로열 블루 톤 고정**(2026-12-20) — 다크모드 설정에서도 같은 밝은 톤, `<html data-wide>`로 PC·태블릿 가변 레이아웃
