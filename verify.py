@@ -107,7 +107,7 @@ check('보증금 콤마 있는 월세 정상 표시', all('NaN' not in r for d, 
       '%d건' % sum(1 for d in data if '/' in d['p'] and ',' in d['p']))
 _expect = {'635015': '1,000 / 47 <small>만원</small>', '634974': '1,000 / 70 <small>만원</small>',
            '634417': '1,000 / 90 <small>만원</small>', '633976': '3,000 / 200 <small>만원</small>',
-           '633941': '3,000 / 40 <small>만원</small>', '621063': '10,000 / 100 <small>만원</small>'}
+           '633941': '3,000 / 40 <small>만원</small>', '627468': '10,000 / 500 <small>만원</small>'}
 _by_n = {d['n']: fmt_price(d['p'], d['d']) for d in data}
 bad_expect = {n: _by_n.get(n) for n, e in _expect.items() if _by_n.get(n) != e}
 check('신고 매물 6건 가격 정상 표시', not bad_expect, str(bad_expect) if bad_expect else 'OK')
