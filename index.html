@@ -301,9 +301,10 @@
     border:1px solid var(--line);border-radius:6px;padding:4px 8px;white-space:nowrap}
   .trust b{color:var(--ink);font-weight:700}
 
-  /* ---------- tools grid (가이드·계산기·진단기 바로가기) ---------- */
-  .tools{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0 0}
-  @media(min-width:620px){ .tools{grid-template-columns:1fr 1fr} .tools .calcbanner.feat{grid-column:1 / -1} }
+  /* ---------- in-feed promo (매물 사이 가이드·계산기·진단기·소식지) ---------- */
+  .infeed{grid-column:1 / -1;display:grid;grid-template-columns:1fr;gap:8px;min-width:0;margin:2px 0}
+  @media(min-width:620px){ .infeed.pair{grid-template-columns:1fr 1fr} }
+  .infeed .calcbanner,.infeed .newsbanner{margin:0}
   .calcbanner{
     display:flex;align-items:center;gap:11px;padding:11px 12px;
     background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--brass);
@@ -320,7 +321,7 @@
 
   /* ---------- newsletter (스티비 무료 소식지 구독) ---------- */
   .newsbanner{
-    display:flex;align-items:center;gap:11px;margin:8px 0 0;padding:13px 13px;
+    display:flex;align-items:center;gap:11px;margin:0;padding:13px 13px;
     background:linear-gradient(135deg,var(--forest) 0%,var(--forest2) 100%);
     color:#F4EFE2;border:1px solid var(--brass);border-radius:var(--radius);
     box-shadow:var(--shadow);min-height:56px;
@@ -383,7 +384,7 @@
   .empty .big{font-family:"Do Hyeon",sans-serif;font-size:19px;color:var(--ink);margin-bottom:6px}
   .empty a{display:inline-block;margin-top:14px;background:var(--forest);color:#F6F1E4;
     border-radius:99px;padding:11px 20px;font-weight:700;font-size:13.5px}
-  .more{display:block;width:100%;margin:14px 0 6px;padding:13px;border-radius:12px;
+  .more{grid-column:1 / -1;display:block;width:100%;margin:4px 0 6px;padding:13px;border-radius:12px;
     border:1px dashed var(--line2);background:transparent;color:var(--muted);font-size:13.5px;font-weight:700;cursor:pointer}
 
   /* ---------- videos ---------- */
@@ -519,58 +520,71 @@
 </div>
 
 <main class="wrap">
-  <nav class="tools" aria-label="무료 가이드·계산기·진단기 바로가기">
-    <a class="calcbanner feat" href="https://xn--2q1b16p6rcca554m.com/guide-return-farm.html" aria-label="문경 귀농귀촌 지원금 총정리 가이드 열기">
-      <span class="ico" aria-hidden="true">🏡</span>
-      <span class="txt">
-        <b>문경 귀농귀촌 지원금 총정리</b>
-        <small>정착지원·빈집수리·창업자금·전입혜택 2026 한눈에</small>
-      </span>
-      <span class="go" aria-hidden="true">→</span>
-    </a>
-    <a class="calcbanner" href="https://xn--2q1b16p6rcca554m.com/cost-calc.html" aria-label="매매 부대비용 계산기 열기">
-      <span class="ico" aria-hidden="true">🧾</span>
-      <span class="txt">
-        <b>매매 부대비용 계산기</b>
-        <small>취득세·중개보수·법무사비용 1분 계산</small>
-      </span>
-      <span class="go" aria-hidden="true">→</span>
-    </a>
-    <a class="calcbanner" href="https://xn--2q1b16p6rcca554m.com/land-check.html" aria-label="농지 건축 가능성 진단기 열기">
-      <span class="ico" aria-hidden="true">🌾</span>
-      <span class="txt">
-        <b>농지 건축 가능성 진단기</b>
-        <small>내 땅 건축 가능성·필요 인허가 1분 진단</small>
-      </span>
-      <span class="go" aria-hidden="true">→</span>
-    </a>
-    <a class="calcbanner" href="https://xn--2q1b16p6rcca554m.com/rural-tax.html" aria-label="농어촌주택 비과세 진단기 열기">
-      <span class="ico" aria-hidden="true">💸</span>
-      <span class="txt">
-        <b>농어촌주택 비과세 진단기</b>
-        <small>양도세 비과세·세컨드홈 특례 1분 진단</small>
-      </span>
-      <span class="go" aria-hidden="true">→</span>
-    </a>
-    <a class="calcbanner" href="https://xn--2q1b16p6rcca554m.com/solar-check.html" aria-label="태양광 수익·허가 진단기 열기">
-      <span class="ico" aria-hidden="true">☀️</span>
-      <span class="txt">
-        <b>태양광 수익·허가 진단기</b>
-        <small>예상 용량·발전 매출·인허가 1분 진단</small>
-      </span>
-      <span class="go" aria-hidden="true">→</span>
-    </a>
-  </nav>
-  <a class="newsbanner" href="https://page.stibee.com/subscriptions/537100" target="_blank" rel="noopener" aria-label="문경 시골살이·태양광 무료 소식지 구독하기 (새 창)">
-    <span class="ico" aria-hidden="true">✉️</span>
-    <span class="txt">
-      <b>문경 시골살이·태양광 무료 소식지 구독하기</b>
-      <small>매주 문경 지원금·시골집 매물·태양광 소식을 이메일로 받아보세요</small>
-    </span>
-    <span class="go" aria-hidden="true">구독 →</span>
-  </a>
   <div class="resultbar" id="resultbar"></div>
   <div class="grid" id="grid"></div>
+
+  <!-- 매물 카드 사이사이에 끼워 넣는 무료 가이드·계산기·진단기·소식지.
+       화면 폭에 따라 매물 2건(1·2열) 또는 3건(3열)마다 하나씩 매물 목록 안으로 옮겨 그립니다.
+       검색어나 종류·거래 필터를 쓴 동안에는 매물만 보이도록 이 블록을 쓰지 않습니다. -->
+  <div id="promos" hidden>
+    <nav class="infeed one" data-infeed="guide" aria-label="무료 가이드 바로가기">
+      <a class="calcbanner feat" href="https://xn--2q1b16p6rcca554m.com/guide-return-farm.html" aria-label="문경 귀농귀촌 지원금 총정리 가이드 열기">
+        <span class="ico" aria-hidden="true">🏡</span>
+        <span class="txt">
+          <b>문경 귀농귀촌 지원금 총정리</b>
+          <small>정착지원·빈집수리·창업자금·전입혜택 2026 한눈에</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </nav>
+    <nav class="infeed pair" data-infeed="calc" aria-label="무료 계산기·진단기 바로가기">
+      <a class="calcbanner" href="https://xn--2q1b16p6rcca554m.com/cost-calc.html" aria-label="매매 부대비용 계산기 열기">
+        <span class="ico" aria-hidden="true">🧾</span>
+        <span class="txt">
+          <b>매매 부대비용 계산기</b>
+          <small>취득세·중개보수·법무사비용 1분 계산</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="calcbanner" href="https://xn--2q1b16p6rcca554m.com/land-check.html" aria-label="농지 건축 가능성 진단기 열기">
+        <span class="ico" aria-hidden="true">🌾</span>
+        <span class="txt">
+          <b>농지 건축 가능성 진단기</b>
+          <small>내 땅 건축 가능성·필요 인허가 1분 진단</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </nav>
+    <nav class="infeed pair" data-infeed="tax" aria-label="무료 진단기 바로가기">
+      <a class="calcbanner" href="https://xn--2q1b16p6rcca554m.com/rural-tax.html" aria-label="농어촌주택 비과세 진단기 열기">
+        <span class="ico" aria-hidden="true">💸</span>
+        <span class="txt">
+          <b>농어촌주택 비과세 진단기</b>
+          <small>양도세 비과세·세컨드홈 특례 1분 진단</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="calcbanner" href="https://xn--2q1b16p6rcca554m.com/solar-check.html" aria-label="태양광 수익·허가 진단기 열기">
+        <span class="ico" aria-hidden="true">☀️</span>
+        <span class="txt">
+          <b>태양광 수익·허가 진단기</b>
+          <small>예상 용량·발전 매출·인허가 1분 진단</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </nav>
+    <div class="infeed one" data-infeed="news">
+      <a class="newsbanner" href="https://page.stibee.com/subscriptions/537100" target="_blank" rel="noopener" aria-label="문경 시골살이·태양광 무료 소식지 구독하기 (새 창)">
+        <span class="ico" aria-hidden="true">✉️</span>
+        <span class="txt">
+          <b>문경 시골살이·태양광 무료 소식지 구독하기</b>
+          <small>매주 문경 지원금·시골집 매물·태양광 소식을 이메일로 받아보세요</small>
+        </span>
+        <span class="go" aria-hidden="true">구독 →</span>
+      </a>
+    </div>
+  </div>
+
   <section id="videos" hidden></section>
 
   <section class="about" id="about" aria-labelledby="about-h">
@@ -655,6 +669,13 @@ const GROUPS = [
 ];
 let group = "전체", deal = "전체", query = "", shown = 30;
 
+// 매물 사이사이에 끼워 넣는 가이드·계산기·진단기·소식지 (순서: 귀농귀촌 가이드 → 부대비용·농지 → 비과세·태양광 → 소식지)
+const PROMO_BOX = document.getElementById("promos");
+const PROMOS = Array.from(PROMO_BOX.querySelectorAll(":scope > .infeed"));
+const mq3 = window.matchMedia ? window.matchMedia("(min-width:960px)") : null;
+const promoOn = () => group === "전체" && deal === "전체" && !query;
+const promoStep = () => (mq3 && mq3.matches) ? 3 : 2; // 1·2열은 매물 2건마다, 3열은 매물 3건(한 줄)마다
+
 const num = v => Number(String(v == null ? "" : v).replace(/[,\s]/g, ""));
 const won = v => {
   const n = num(v);
@@ -733,6 +754,7 @@ function render(){
   const vsec = document.getElementById("videos");
   const bar = document.getElementById("resultbar");
   document.getElementById("clr").classList.toggle("on", !!query);
+  PROMOS.forEach(p=>PROMO_BOX.appendChild(p)); // 매물 목록 밖으로 되돌려 놓고 다시 배치
 
   if(group === "videos"){
     grid.innerHTML = ""; grid.hidden = true; vsec.hidden = false;
@@ -761,6 +783,7 @@ function render(){
   bar.innerHTML = `<div><strong>${query? '“'+query+'” ' : ''}${group} 매물 ${list.length}건</strong></div>
     <div class="tot">문경 ${DATA.filter(d=>/문경/.test(d.r)).length} · 상주 ${DATA.filter(d=>/상주/.test(d.r)).length} · 예천 ${DATA.filter(d=>/예천/.test(d.r)).length}</div>`;
 
+  grid.innerHTML = "";
   if(!list.length){
     grid.innerHTML = `<div class="empty">
       <div class="big">조건에 맞는 매물이 없습니다</div>
@@ -769,10 +792,23 @@ function render(){
     </div>`;
     return;
   }
-  grid.innerHTML = list.slice(0, shown).map(card).join("") +
-    (list.length > shown ? `<button class="more" id="more">매물 더 보기 (${list.length - shown}건 남음)</button>` : "");
-  const mb = document.getElementById("more");
-  if(mb) mb.onclick = ()=>{ shown += 30; render(); };
+  const frag = document.createDocumentFragment();
+  const box = document.createElement("div");
+  const step = promoStep(), on = promoOn();
+  list.slice(0, shown).forEach((d, i)=>{
+    box.innerHTML = card(d);
+    frag.appendChild(box.firstElementChild);
+    const n = i + 1;
+    if(on && n % step === 0 && PROMOS[n / step - 1]) frag.appendChild(PROMOS[n / step - 1]);
+  });
+  if(list.length > shown){
+    const mb = document.createElement("button");
+    mb.className = "more"; mb.id = "more";
+    mb.textContent = `매물 더 보기 (${list.length - shown}건 남음)`;
+    mb.onclick = ()=>{ shown += 30; render(); };
+    frag.appendChild(mb);
+  }
+  grid.appendChild(frag);
 }
 
 document.addEventListener("click", e=>{
@@ -787,6 +823,7 @@ document.getElementById("clr").addEventListener("click", ()=>{ q.value=""; query
 
 const sbox = document.getElementById("sbox");
 addEventListener("scroll", ()=>sbox.classList.toggle("stuck", window.scrollY > 40), {passive:true});
+if(mq3 && mq3.addEventListener) mq3.addEventListener("change", ()=>{ if(promoOn()) render(); });
 
 renderChips(); render();
 </script>
