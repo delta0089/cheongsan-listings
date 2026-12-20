@@ -681,14 +681,16 @@ function photoHTML(d){
   return `<div class="pthumb"><img src="${PHOTO_BASE}${d.ph}" alt="" loading="lazy" decoding="async" width="163" height="121" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${ico}</div>`;
 }
 
+// 필터 칩 순서 (2026-12-20 대용님 요청): 전체 → 🎬 유튜브 매물영상 → 원룸·주택 → 나머지.
+// 첫 화면 기본 선택(group)은 "전체" 그대로라 매물 목록이 바로 보인다.
 const GROUPS = [
   {key:"전체",     label:"전체",        test:()=>true},
+  {key:"videos",   label:"🎬 유튜브 매물영상", test:()=>true},
+  {key:"원룸·주택", label:"원룸·주택",    test:d=>/원룸|다가구|다세대|빌라|오피스텔/.test(d.ty)},
   {key:"아파트",   label:"아파트",       test:d=>/아파트|분양권|재건축|재개발/.test(d.ty)},
   {key:"전원·촌집", label:"전원·촌집",    test:d=>/전원|단독주택|기타부동산|숙박/.test(d.ty)},
   {key:"토지·임야", label:"토지·임야",    test:d=>/토지/.test(d.ty)},
-  {key:"상가·점포", label:"상가·점포",    test:d=>/상가|사무실|빌딩|공장/.test(d.ty)},
-  {key:"원룸·주택", label:"원룸·주택",    test:d=>/원룸|다가구|다세대|빌라|오피스텔/.test(d.ty)},
-  {key:"videos",   label:"🎬 유튜브 매물영상", test:()=>true}
+  {key:"상가·점포", label:"상가·점포",    test:d=>/상가|사무실|빌딩|공장/.test(d.ty)}
 ];
 let group = "전체", deal = "전체", query = "", shown = 30;
 
@@ -729,7 +731,7 @@ const shortRegion = r => r.replace(/^경상북도\s*/,"").replace(/^경상남도
 
 function matches(d){
   if(group === "videos") return false;
-  const g = GROUPS.find(x=>x.key===group) || GROUPS[0];
+  const g = GROUPS.find(x=>x.key===group) || GROUPS.find(x=>x.key==="전체");
   if(!g.test(d)) return false;
   if(deal !== "전체" && d.d !== deal) return false;
   if(!query) return true;

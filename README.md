@@ -14,7 +14,7 @@
 | `guide-return-farm.html` | 문경시 귀농귀촌 지원금 총정리 2026 가이드 (정착지원·맞춤형 주택수리·빈집정비·창업자금·전입혜택·농기계 임대 표 + 조건 체크 + FAQ 10문항, 정적 1페이지, 2026-12-19 라이브 배포). 원본은 `mini-apps/cheongsan-return-farm/guide-return-farm.html`, 테스트용 미니앱 `0436ba98-36aa-4972-abaf-7985a7d77521`·아이콘 🏡 |
 | `template.html` | 화면 템플릿 (`__DATA__`, `__VIDS__`, `__JSONLD__`, `__FAQ_HTML__`, `__DESC__`, `__SITE__` 자리표시자) |
 | `build.py` | `data/*.tsv` + `data/videos.json` → `index.html` + `robots.txt` + `sitemap.xml` 생성 |
-| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 4종·귀농귀촌 가이드·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤 점검 (2026-12-20: 388항목) |
+| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 4종·귀농귀촌 가이드·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서 점검 (2026-12-20: 394항목) |
 | `make_og.py` | 공유 미리보기·구조화 데이터용 `og-image.png`(1200×630) 생성 |
 | `robots.txt` | 전체 허용 + AI 크롤러(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended 등) 명시 허용 + sitemap 위치 |
 | `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `solar-check.html` + `guide-return-farm.html` **6개 URL** |
@@ -143,6 +143,15 @@
 - **도구·가이드 5종**: 같은 팔레트로 통일(헤더 블루 그라디언트, 결과 요약 블루 패널, 표 헤더 블루, 선택 옵션·번호 배지 블루, 하단 바 블루 전화 + 연한 블루 홈, 유튜브 버튼은 빨강 `#C4302B` 유지). 유튜브 최우선 CTA·스티비 소식지 링크·인피드 배치·120×90 썸네일·유튜브 대형 카드는 그대로 유지. 원본 `mini-apps/cheongsan-{cost-calc,land-check,rural-tax,solar-check,return-farm}/`도 같은 바이트로 동기화.
 - 검증: `verify.py` 12) 항목 추가 → **388항목 ALL PASS**. Playwright `work/blue_white_check.py` **203항목 ALL PASS** — 390(라이트·**다크**), 360, 1280에서 계산 스타일로 흰 바탕 `rgb(243,245,248)`·로열블루 헤더/버튼·배지 3색·검색/칩·뉴스레터·바·도구 5종 확인, **390 다크 스크린숏이 라이트와 바이트 동일**. `work/blue_white_extra_shot.py` 결과 화면(요약·CTA)·가이드 표 헤더 **ALL PASS**. 증빙 `receipts/2026-12-20-blue-white/`.
 
+## 상단 필터 칩 순서 변경 (2026-12-20)
+- 대용님 요청: "유튜브매물이 맨앞 원룸주택이그뒤로" → 이어서 바로잡음: "전체는 월래대로 매앞에 그 뒤에 유튜브매물".
+- `template.html` `GROUPS` 배열 순서: **① 전체 587(맨 앞·기본 선택 active) → ② 🎬 유튜브 매물영상 29 → ③ 원룸·주택 45 → ④ 아파트 34 → ⑤ 전원·촌집 119 → ⑥ 토지·임야 273 → ⑦ 상가·점포 116**. `let group = "전체"` 그대로라 첫 화면에서 `전체`가 활성돼 매물 587건 목록이 바로 보입니다.
+- `matches()`의 알 수 없는 group 폴백도 `GROUPS[0]`(이제 videos) 대신 `GROUPS.find(x=>x.key==="전체")`로 변경.
+- `verify.py` 13) 항목 6개 추가(GROUPS 순서·1번 전체·2번 유튜브 yt 클래스·3번 원룸·기본 선택 전체·폴백) → **394항목 ALL PASS**.
+- 실브라우저 `work/chips_order_check.py` **ALL PASS**(390 라이트·390 다크·360·1280): 390px에서 앞 세 칸(`전체` 16~88px · `🎬 유튜브 매물영상` 95~243px · `원룸·주택` 250~343px)이 가로 스크롤 없이 온전히 보이고, 첫 화면 결과바 `전체 매물 587건`·카드 30건 표시. 칩 탭 전환(유튜브→원룸·주택 45건→전체 587건), 검색 `자이` 동작, JS 오류 0.
+- 증빙 `receipts/2026-12-20-chips-order/` (`local-chips-390.png`, `local-chips-390-dark.png`, `local-chips-390-videos.png`, `local-chips-390-oneroom.png`, `local-chips-360.png`, `local-chips-1280.png`, 라이브 `live-chips-390.png` 등, `verify.txt`, `playwright-local.txt`, `playwright-live.txt`).
+- 주의: 이 환경 Playwright는 `LD_LIBRARY_PATH=/workspace/scratch/syslibs/usr/lib/x86_64-linux-gnu` 필요(`libnspr4.so`).
+
 ## 다시 만들기
 ```bash
 cd mini-apps/cheongsan-listings
@@ -168,7 +177,7 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 `data/photos.json` (2026-12-20) — 매물번호 → 첫 번째 사진 파일명(cjbds.com 목록 대표 썸네일 `163×121`). cjbds.com 모바일 목록(`/m/bbs/board.php?bo_table=land&sfl=mb_id,1&stx=delta0089&page=1..30`)에서 30페이지 전부 수집, 사진이 있는 매물 273건·없는 매물 314건(빈 문자열). 빌드 시 각 매물에 `ph` 필드로 들어갑니다.
 
 ## 화면
-- 상단 고정: 단지명·지역·매물번호 실시간 검색 + 종류 칩 7종 + 거래구분 칩
+- 상단 고정: 단지명·지역·매물번호 실시간 검색 + 종류 칩 7종(순서 2026-12-20: 전체 → 🎬 유튜브 매물영상 → 원룸·주택 → 아파트 → 전원·촌집 → 토지·임야 → 상가·점포, 기본 선택 전체) + 거래구분 칩
 - `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드 카드 5개와 소식지 배너가 인피드로 들어갑니다(2026-12-20 개편). 1·2열 화면은 매물 2건마다, 3열은 3건마다: 🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`) · ☀️ 태양광 수익·허가 진단기(`solar-check.html`) → ✉️ 스티비 소식지 배너. 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시.
 - 카드(2026-12-20 개편): 왼쪽에 거래 배지 · 유형 · 단지/제목(17px) · 지역·전용면적(평)·방수 · 가격(22px), 오른쪽에 `No. XXXXXX` 와 첫 번째 사진(120×90, `https://cjbds.com/data/file/land/thumb/163x121_90/<파일명>`, `referrerpolicy="no-referrer"`, `loading="lazy"`). 사진이 없거나 못 불러오면(`onerror`) 종류별 아이콘으로 깔끔하게 대체(`.pthumb.noimg`). 아래 `전화 문의` / `상세보기` (13.5px).
 - `🎬 유튜브 매물영상` 탭: 최근 29편, 큰 카드형(위에 가로 꽉 찬 16:9 썸네일 `i.ytimg.com/vi/{id}/hqdefault.jpg` + 반투명 ▶ 재생 배지, 아래 제목 16.5px·조회수/날짜), 모바일 1열·720px 이상 2열·980px 이상 3열. 영상 제목에 매물번호가 있으면 해당 매물과 연결

@@ -773,5 +773,21 @@ for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.
           'background:var(--paper); color:var(--ink);' in _s and '--paper:#F3F5F8; --card:#FFFFFF; --ink:#111827;' in _s)
     check(_fn + ' 유튜브 최우선 CTA 빨강(#C4302B) 유지', '#C4302B' in _s)
 
+# 13) 상단 필터 칩 순서 (2026-12-20 대용님 요청: 전체 맨 앞 → 유튜브 → 원룸·주택 → 나머지, 전체가 기본 선택)
+_gm = re.search(r'const GROUPS = \[(.*?)\];', SRC, re.S)
+_gkeys = re.findall(r'key:"([^"]+)"', _gm.group(1)) if _gm else []
+check('필터 칩 순서: 전체 → 🎬 유튜브 매물영상 → 원룸·주택 → 아파트 → 전원·촌집 → 토지·임야 → 상가·점포',
+      _gkeys == ['전체', 'videos', '원룸·주택', '아파트', '전원·촌집', '토지·임야', '상가·점포'], str(_gkeys))
+check('필터 칩 1번 = 전체(기본 선택)', bool(_gm) and 'key:"전체",     label:"전체"' in _gm.group(1))
+check('필터 칩 2번 = 🎬 유튜브 매물영상(라벨·yt 클래스)',
+      bool(_gm) and 'key:"videos",   label:"🎬 유튜브 매물영상"' in _gm.group(1)
+      and 'class="chip ${g.key==="videos"?"yt":""}"' in SRC)
+check('필터 칩 3번 = 원룸·주택', bool(_gm) and 'key:"원룸·주택", label:"원룸·주택"' in _gm.group(1))
+check('첫 화면 기본 선택 group = "전체"(1번 칩 활성, 매물 바로 표시)',
+      'let group = "전체", deal = "전체", query = "", shown = 30;' in SRC
+      and 'aria-pressed="${g.key===group}"' in SRC)
+check('알 수 없는 group일 때 폴백도 전체 칩',
+      'GROUPS.find(x=>x.key===group) || GROUPS.find(x=>x.key==="전체")' in SRC)
+
 print('\n결과:', 'ALL PASS' if ok else 'CHECK FAILED')
 sys.exit(0 if ok else 1)
