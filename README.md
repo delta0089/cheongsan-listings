@@ -163,10 +163,11 @@
 
 ## 무료 현장 체크리스트 20선 PDF 배포 (2026-12-21)
 - `docs/문경_시골집_매수전_현장체크리스트_20선_무료판.pdf`(A4 4쪽, 2,679,091바이트, SHA-256 `00985ed768e465bf63140b8af8d73ca4e2380842de50442acc297d9f1a6f5d5e`)를 영문 파일명 **`checklist-return-farm.pdf`**로 사이트 루트(`mini-apps/cheongsan-listings/`)에 복사·배포. 원본 `docs/` 파일은 그대로 유지.
-- 첫 화면 인피드 가이드 블록(`nav.infeed.pair[data-infeed="guide"]`)을 2장으로: 기존 🏡 문경 귀농귀촌 지원금 총정리 카드 + **📋 무료 현장 체크리스트 20선 PDF 받기** 배너(`<a class="calcbanner pdf" href="https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf" target="_blank" rel="noopener">`, 제목 "무료 현장 체크리스트 20선 PDF 받기", 부제 "시골집 매수 전 현장에서 꼭 확인할 20가지 · A4 4쪽 무료", 버튼 `PDF ↓`). 인피드 블록은 그대로 4개(guide · calc · tax · news). 소식지 배너(W 스티비 `https://page.stibee.com/subscriptions/537100`) 부제에 "체크리스트 PDF로 현장을 본 뒤, 매주 …" 문구로 연결.
-- `guide-return-farm.html`(원본 `mini-apps/cheongsan-return-farm/guide-return-farm.html`와 동일 바이트): 도구 목록 맨 앞에 📋 체크리스트 PDF `linkcard`(`↓`), 하단 CTA에 `📋 무료 현장 체크리스트 20선 PDF 받기` 버튼(`.cta a.pdf`, 유튜브 `▶` 버튼이 여전히 달 먼저·소식지 버튼 마지막). `dateModified`를 `2026-12-21`로 갱신.
+- 첫 화면 인피드 가이드 블록(`nav.infeed.pair[data-infeed="guide"]`)을 2장으로: 기존 🏡 문경 귀농귀촌 지원금 총정리 카드 + **📋 무료 현장 체크리스트 20선 PDF 받기** 배너(`<a class="calcbanner pdf" href="https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf" target="_blank" rel="noopener">`, 제목 "무료 현장 체크리스트 20선 PDF 받기", 부제 "시골집 매수 전 현장에서 꼭 확인할 20가지 · A4 4쪽 무료", 버튼 `PDF ↓`). 인피드 블록은 그대로 4개(guide · calc · tax · news). 소식지 배너(스티비 `https://page.stibee.com/subscriptions/537100`) 부제에 "체크리스트 PDF로 현장을 본 뒤, 매주 …" 문구로 연결.
+- `guide-return-farm.html`(원본 `mini-apps/cheongsan-return-farm/guide-return-farm.html`와 동일 바이트): 도구 목록 맨 앞에 📋 체크리스트 PDF `linkcard`(`↓`), 하단 CTA에 `📋 무료 현장 체크리스트 20선 PDF 받기` 버튼(`.cta a.pdf`, 유튜브 `▶` 버튼이 여전히 맨 먼저·소식지 버튼 마지막). `dateModified`를 `2026-12-21`로 갱신.
 - `build.py` 사이트맵에 `checklist-return-farm.pdf` 추가 → **7개 URL**. `verify.py`에 체크리스트 PDF 파일·배너·가이드 버튼·CTA 순서 검사 6개 추가 → **401항목 ALL PASS**.
-- GitHub 커밋·라이브 확인·미니앱 갱신은 `receipts/2026-12-21-checklist-pdf/`(라이브 스크린숏·검증 출력)와 작업 보고 참조.
+- GitHub 커밋 **`05260aa`**(브라우저 Upload files 7파일: index·guide·sitemap·verify·README·template·checklist PDF). 라이브 `https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf` **HTTP 200 · `application/pdf` · 2,679,091바이트**, 라이브 `/`·`/guide-return-farm.html`·`/sitemap.xml` 모두 HTTP 200 + 로컬 SHA-256 일치. 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) `mini-app update` → `pull` 바이트 일치.
+- 검증: `verify.py` **401항목 ALL PASS**, Playwright `work/checklist_deploy_check.py` 52항목 ALL PASS(로컬 360·390·1280), `work/checklist_live_check.py` 16항목 ALL PASS(라이브). 증빙: `receipts/2026-12-21-checklist-pdf/` (`live-index-checklist-390.png`, `live-guide-cta-390.png`, `live-index-checklist-1280.png` 등, `verify-local.txt`, `playwright-local.txt`, `playwright-live.txt`).
 
 ## 다시 만들기
 ```bash
