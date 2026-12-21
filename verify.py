@@ -701,27 +701,39 @@ if os.path.exists(gf_path):
         check('귀농귀촌 가이드 FAQ 본문 일치(8~10문항)', not _gmiss and 8 <= len(_gq) <= 10, str(_gmiss[:3]))
         check('귀농귀촌 가이드 본문 FAQ <details> 수 일치', GF.count('<details') == len(_gq), '%d개' % GF.count('<details'))
 
-# 11-7) 스티비 무료 주간 소식지 구독 창구 (2026-12-20)
+# 11-7) 스티비 무료 정보 받기 창구 (2026-12-20, 2026-12-21 '무료 정보 받기' 문구 통일)
 NEWS = 'https://page.stibee.com/subscriptions/537100'
-check('첫 화면 소식지 구독 배너(href/target/rel/문구)',
+check('첫 화면 무료 정보 받기 배너(href/target/rel/문구)',
       ('<a class="newsbanner" href="%s" target="_blank" rel="noopener"' % NEWS) in SRC
-      and '<b>문경 시골살이·태양광 무료 소식지 구독하기</b>' in SRC
+      and 'aria-label="문경 시골살이·태양광 무료 정보 받기 (새 창)"' in SRC
+      and '<b>문경 시골살이·태양광 무료 정보 받기</b>' in SRC
+      and '<span class="go" aria-hidden="true">무료 정보 받기 →</span>' in SRC
       and '<span class="ico" aria-hidden="true">✉️</span>' in SRC)
 check('첫 화면 소식지 배너는 인피드 마지막 순서(가이드·도구 4종 뒤)',
       0 <= body.find('<div id="promos" hidden>') < body.find('guide-return-farm.html')
       < body.find('cost-calc.html') < body.find('land-check.html') < body.find('rural-tax.html')
       < body.find('solar-check.html') < body.find('<a class="newsbanner"') < body.find('<section id="videos"'))
-check('첫 화면 소식지 링크 2곳(배너·하단 안내)', SRC.count(NEWS) >= 2, str(SRC.count(NEWS)))
+check('첫 화면 무료 정보 받기 링크 2곳(배너·하단 안내)',
+      SRC.count(NEWS) >= 2
+      and ('>무료 정보 받기</a>' in SRC)
+      and ('<b>문경 시골살이·태양광 무료 정보 받기</b>' in SRC),
+      str(SRC.count(NEWS)))
+check('첫 화면 구독하기·소식지 구독 문구 없음(유튜브 구독자 표기는 유지)',
+      '구독하기' not in SRC and '소식지 구독' not in SRC and '무료 소식지' not in SRC
+      and '구독자 3.12K' in SRC)
 for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html']:
     check(_fn + ' 존재(소식지 검사)', os.path.exists(_fn))
     if not os.path.exists(_fn):
         continue
     _n = open(_fn, encoding='utf-8').read()
-    check(_fn + ' 소식지 CTA 버튼(href/target/rel/문구)',
-          ('<a class="news" href="%s" target="_blank" rel="noopener">✉️ 무료 주간 소식지 구독하기</a>' % NEWS) in _n)
-    check(_fn + ' 유튜브 CTA가 여전히 소식지보다 먼저(최우선)',
+    check(_fn + ' 무료 정보 받기 CTA 버튼(href/target/rel/문구)',
+          ('<a class="news" href="%s" target="_blank" rel="noopener">✉️ 무료 정보 받기 →</a>' % NEWS) in _n)
+    check(_fn + ' 유튜브 CTA가 여전히 무료 정보 받기보다 먼저(최우선)',
           0 <= _n.find('class="yt"') < _n.find('class="news"'))
-    check(_fn + ' 하단 안내에도 소식지 링크', _n.count(NEWS) >= 2, str(_n.count(NEWS)))
+    check(_fn + ' 하단 안내에도 무료 정보 받기 링크',
+          (_n.count(NEWS) >= 2) and ('<a href="%s" target="_blank" rel="noopener">✉️ 무료 정보 받기</a>' % NEWS) in _n,
+          str(_n.count(NEWS)))
+    check(_fn + ' 구독 문구 없음(스티비 링크 문구는 무료 정보 받기로 통일)', '구독' not in _n)
 
 # 11-8) 무료 현장 체크리스트 20선 PDF 배포 (2026-12-21)
 PDF_URL = SITE + '/checklist-return-farm.pdf'
@@ -781,7 +793,7 @@ check('전화 문의 버튼 흰 배경+연한 블루 테두리',
 check('하단 고정 바: 블루 대표전화 + 연한 블루 문자·휴대폰',
       '.bar a.tel{background:var(--forest);color:#FFFFFF}' in SRC
       and '.bar a.sms{background:#EFF6FF;color:var(--forest);border:1.5px solid #BFDBFE}' in SRC)
-check('뉴스레터 배너 블루 그라디언트+흰 구독 버튼',
+check('뉴스레터 배너 블루 그라디언트+흰 무료 정보 받기 버튼',
       'color:#FFFFFF;border:1px solid #1E40AF;border-radius:var(--radius);' in SRC
       and '.newsbanner .go{flex:0 0 auto;padding:7px 11px;border-radius:99px;background:#FFFFFF;color:var(--forest);' in SRC)
 check('인피드 도구 카드 블루 포인트(원쪽 5px 블루·원형 화살표 블루)',

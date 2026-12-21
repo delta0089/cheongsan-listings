@@ -169,6 +169,15 @@
 - GitHub 커밋 **`05260aa`**(브라우저 Upload files 7파일: index·guide·sitemap·verify·README·template·checklist PDF). 라이브 `https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf` **HTTP 200 · `application/pdf` · 2,679,091바이트**, 라이브 `/`·`/guide-return-farm.html`·`/sitemap.xml` 모두 HTTP 200 + 로컬 SHA-256 일치. 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) `mini-app update` → `pull` 바이트 일치.
 - 검증: `verify.py` **401항목 ALL PASS**, Playwright `work/checklist_deploy_check.py` 52항목 ALL PASS(로컬 360·390·1280), `work/checklist_live_check.py` 16항목 ALL PASS(라이브). 증빙: `receipts/2026-12-21-checklist-pdf/` (`live-index-checklist-390.png`, `live-guide-cta-390.png`, `live-index-checklist-1280.png` 등, `verify-local.txt`, `playwright-local.txt`, `playwright-live.txt`).
 
+## '무료 정보 받기' 문구 통일 (2026-12-21)
+- 대용님 지시: 모든 뉴스레터/구독 버튼·안내 문구에서 '구독하기' 대신 **'무료 정보 받기'**로 통일. 유튜브 `@good-house1` 채널 안내(구독자 수 표기 등)는 그대로 유지.
+- **첫 화면** (`template.html` → `index.html`): 인피드 소식지 배너 제목·aria-label `문경 시골살이·태양광 무료 정보 받기`, 배지 `무료 정보 받기 →`, 하단 안내 링크 `무료 정보 받기`(문장: "매주 문경 지원금·매물·태양광 소식을 이메일로 받아보세요 → 무료 정보 받기").
+- **도구·가이드 5종** (`cost-calc.html`·`land-check.html`·`rural-tax.html`·`solar-check.html`·`guide-return-farm.html`): CTA 버튼 `✉️ 무료 정보 받기 →`, 하단 안내 링크 `✉️ 무료 정보 받기`. 링크 주소(`https://page.stibee.com/subscriptions/537100`)·위치·유튜브 최우선 CTA는 그대로.
+- 원본 `mini-apps/cheongsan-{cost-calc,land-check,rural-tax,solar-check,return-farm}/`도 같은 바이트로 수정·동기화.
+- `verify.py` 11-7 문구 검사 갱신 + '구독 문구 없음' 검사 6항목 추가 → **407항목 ALL PASS**.
+- GitHub 커밋(브라우저 업로드 대신 gh API/ git push 중 성공한 경로 기록) — 아래 최종 커밋 해시 참조. 라이브 7개 HTML HTTP 200 + 로컬 SHA-256 일치 확인. 미니앱 6개(`0979db9e…` 매물찾기, `69642a4c…` cost-calc, `78e1097d…` land-check, `ae26bd8c…` rural-tax, `ab1b8198…` solar-check, `0436ba98…` 가이드) `mini-app update` 완료.
+- 증빙: `receipts/2026-12-21-wording/`.
+
 ## 다시 만들기
 ```bash
 cd mini-apps/cheongsan-listings
