@@ -232,10 +232,10 @@ if os.path.exists('sitemap.xml'):
         root = ET.fromstring(open('sitemap.xml', encoding='utf-8').read())
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         locs = [u.find(ns + 'loc').text for u in root.findall(ns + 'url')]
-        check('sitemap XML 파싱 + 루트·계산기·진단기 4개·귀농귀촌 가이드(6개 URL)',
+        check('sitemap XML 파싱 + 루트·계산기·진단기 4개·귀농귀촌 가이드·무료 체크리스트 PDF(7개 URL)',
               locs == [SITE + '/', SITE + '/cost-calc.html', SITE + '/land-check.html',
                        SITE + '/rural-tax.html', SITE + '/solar-check.html',
-                       SITE + '/guide-return-farm.html'], str(locs))
+                       SITE + '/guide-return-farm.html', SITE + '/checklist-return-farm.pdf'], str(locs))
     except Exception as e:
         check('sitemap XML 파싱', False, str(e))
 
@@ -352,8 +352,8 @@ for _href, _ico, _label, _sub in [
           and ('<b>%s</b>' % _label) in body
           and ('<small>%s</small>' % _sub) in body
           and ('<span class="ico" aria-hidden="true">%s</span>' % _ico) in body)
-check('첫 화면 도구 카드 5개(가이드 1 + 도구 4, 중복 없음)',
-      body.count('<a class="calcbanner') == 5 and body.count('<a class="calcbanner"') == 4,
+check('첫 화면 도구·체크리스트 배너 6개(가이드 1 + 도구 4 + 체크리스트 PDF 1, 중복 없음)',
+      body.count('<a class="calcbanner') == 6 and body.count('<a class="calcbanner"') == 4,
       '전체 %d개 / 도구 %d개' % (body.count('<a class="calcbanner'), body.count('<a class="calcbanner"')))
 
 # 11) 부동산 매매 부대비용 1분 계산기 cost-calc.html
@@ -722,6 +722,32 @@ for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.
     check(_fn + ' 유튜브 CTA가 여전히 소식지보다 먼저(최우선)',
           0 <= _n.find('class="yt"') < _n.find('class="news"'))
     check(_fn + ' 하단 안내에도 소식지 링크', _n.count(NEWS) >= 2, str(_n.count(NEWS)))
+
+# 11-8) 무료 현장 체크리스트 20선 PDF 배포 (2026-12-21)
+PDF_URL = SITE + '/checklist-return-farm.pdf'
+_pdf_ok = os.path.exists('checklist-return-farm.pdf')
+check('무료 체크리스트 PDF 파일(checklist-return-farm.pdf) 존재·PDF 헤더·크기',
+      _pdf_ok and os.path.getsize('checklist-return-farm.pdf') > 500000
+      and open('checklist-return-farm.pdf', 'rb').read(5) == b'%PDF-',
+      '%d bytes' % (os.path.getsize('checklist-return-farm.pdf') if _pdf_ok else 0))
+check('첫 화면 인피드 체크리스트 PDF 배너(href/target/rel/문구)',
+      ('<a class="calcbanner pdf" href="%s" target="_blank" rel="noopener" aria-label="무료 현장 체크리스트 20선 PDF 받기 (새 창)">' % PDF_URL) in SRC
+      and '<b>무료 현장 체크리스트 20선 PDF 받기</b>' in SRC
+      and '<span class="ico" aria-hidden="true">📋</span>' in SRC
+      and '.calcbanner.pdf{' in SRC)
+check('첫 화면 체크리스트 배너는 가이드 인피드 블록 안(가이드 카드 바로 뒤)',
+      0 <= body.find('<nav class="infeed pair" data-infeed="guide"')
+      < body.find('guide-return-farm.html') < body.find(PDF_URL) < body.find('cost-calc.html'))
+check('첫 화면 체크리스트 PDF 링크 1곳 이상 + 소식지 링크 유지', SRC.count(PDF_URL) >= 1 and SRC.count(NEWS) >= 2,
+      '%d / %d' % (SRC.count(PDF_URL), SRC.count(NEWS)))
+_gf_pdf = open('guide-return-farm.html', encoding='utf-8').read() if os.path.exists('guide-return-farm.html') else ''
+check('귀농귀촌 가이드 체크리스트 PDF 버튼 CTA(href/target/rel/문구)',
+      ('<a class="pdf" href="%s" target="_blank" rel="noopener">📋 무료 현장 체크리스트 20선 PDF 받기</a>' % PDF_URL) in _gf_pdf)
+check('귀농귀촌 가이드 도구 목록에도 체크리스트 PDF 카드(linkcard)',
+      ('<a class="linkcard" href="%s" target="_blank" rel="noopener">' % PDF_URL) in _gf_pdf
+      and _gf_pdf.count(PDF_URL) >= 2, '%d곳' % _gf_pdf.count(PDF_URL))
+check('귀농귀촌 가이드 CTA 순서: 유튜브 최우선 → 소식지 마지막 유지',
+      0 <= _gf_pdf.find('class="yt"') < _gf_pdf.find('class="pdf"') < _gf_pdf.find('class="news"'))
 
 # 12) 블루 & 화이트 톤 개편 (2026-12-20): 밝은 화이트·쿨그레이 고정 + 로열 블루 포인트
 for _fn in ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html']:

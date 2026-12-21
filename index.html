@@ -313,6 +313,9 @@
   .calcbanner small{display:block;margin-top:2px;font-size:11.5px;line-height:1.45;color:var(--muted)}
   .calcbanner .go{flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;
     font-size:14px;font-weight:800;line-height:1;border-radius:99px;background:var(--forest);color:#FFFFFF}
+  /* 무료 현장 체크리스트 PDF 받기 배너 */
+  .calcbanner.pdf{background:linear-gradient(135deg,#EFF6FF 0%,#FFFFFF 70%);border-color:#BFDBFE;border-left-color:var(--forest2)}
+  .calcbanner.pdf .go{width:auto;padding:7px 11px;border-radius:99px;font-size:12.5px;line-height:1.2;white-space:nowrap;background:var(--forest2)}
 
   /* ---------- newsletter (스티비 무료 소식지 구독) ---------- */
   .newsbanner{
@@ -534,7 +537,7 @@
        화면 폭에 따라 매물 2건(1·2열) 또는 3건(3열)마다 하나씩 매물 목록 안으로 옮겨 그립니다.
        검색어나 종류·거래 필터를 쓴 동안에는 매물만 보이도록 이 블록을 쓰지 않습니다. -->
   <div id="promos" hidden>
-    <nav class="infeed one" data-infeed="guide" aria-label="무료 가이드 바로가기">
+    <nav class="infeed pair" data-infeed="guide" aria-label="무료 가이드·체크리스트 바로가기">
       <a class="calcbanner feat" href="https://xn--2q1b16p6rcca554m.com/guide-return-farm.html" aria-label="문경 귀농귀촌 지원금 총정리 가이드 열기">
         <span class="ico" aria-hidden="true">🏡</span>
         <span class="txt">
@@ -542,6 +545,14 @@
           <small>정착지원·빈집수리·창업자금·전입혜택 2026 한눈에</small>
         </span>
         <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="calcbanner pdf" href="https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf" target="_blank" rel="noopener" aria-label="무료 현장 체크리스트 20선 PDF 받기 (새 창)">
+        <span class="ico" aria-hidden="true">📋</span>
+        <span class="txt">
+          <b>무료 현장 체크리스트 20선 PDF 받기</b>
+          <small>시골집 매수 전 현장에서 꼭 확인할 20가지 · A4 4쪽 무료</small>
+        </span>
+        <span class="go" aria-hidden="true">PDF ↓</span>
       </a>
     </nav>
     <nav class="infeed pair" data-infeed="calc" aria-label="무료 계산기·진단기 바로가기">
@@ -585,7 +596,7 @@
         <span class="ico" aria-hidden="true">✉️</span>
         <span class="txt">
           <b>문경 시골살이·태양광 무료 소식지 구독하기</b>
-          <small>매주 문경 지원금·시골집 매물·태양광 소식을 이메일로 받아보세요</small>
+          <small>체크리스트 PDF로 현장을 본 뒤, 매주 문경 지원금·시골집 매물·태양광 소식을 이메일로 받아보세요</small>
         </span>
         <span class="go" aria-hidden="true">구독 →</span>
       </a>

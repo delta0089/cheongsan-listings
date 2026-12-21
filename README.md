@@ -12,12 +12,13 @@
 | `rural-tax.html` | 농어촌주택 양도세 비과세 1분 진단기 (조세특례제한법 제99조의4·제71조의2, 정적 1페이지, 2026-12-19 추가). 원본은 `mini-apps/cheongsan-rural-tax/rural-tax.html`, 미니앱 `ae26bd8c-5ca0-4a6f-9803-a82b9bbc2b01`·아이콘 💸 |
 | `solar-check.html` | 내 땅·지붕 태양광 수익·허가 1분 진단기 (설치 위치·면적·주변 거리·한전 선로 4단계 → 예상 용량·발전 매출·문경시 인허가 로드맵, 정적 1페이지, 2026-12-19 추가). 원본은 `mini-apps/cheongsan-solar-check/solar-check.html`, 미니앱 `ab1b8198-3084-4c27-9f07-b0938bd87c06`·아이콘 ☀️ |
 | `guide-return-farm.html` | 문경시 귀농귀촌 지원금 총정리 2026 가이드 (정착지원·맞춤형 주택수리·빈집정비·창업자금·전입혜택·농기계 임대 표 + 조건 체크 + FAQ 10문항, 정적 1페이지, 2026-12-19 라이브 배포). 원본은 `mini-apps/cheongsan-return-farm/guide-return-farm.html`, 테스트용 미니앱 `0436ba98-36aa-4972-abaf-7985a7d77521`·아이콘 🏡 |
+| `checklist-return-farm.pdf` | **무료 현장 체크리스트 20선 PDF** (A4 4쪽, 2,679,091바이트, 2026-12-21 라이브 배포). 원본은 `docs/문경_시골집_매수전_현장체크리스트_20선_무료판.pdf`(제작 소스 `work/digital-products/free.html`·`build.py`). 주소 `https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf` |
 | `template.html` | 화면 템플릿 (`__DATA__`, `__VIDS__`, `__JSONLD__`, `__FAQ_HTML__`, `__DESC__`, `__SITE__` 자리표시자) |
 | `build.py` | `data/*.tsv` + `data/videos.json` → `index.html` + `robots.txt` + `sitemap.xml` 생성 |
-| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 4종·귀농귀촌 가이드·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서 점검 (2026-12-20: 394항목) |
+| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 4종·귀농귀촌 가이드·무료 체크리스트 PDF·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서 점검 (2026-12-21: 401항목) |
 | `make_og.py` | 공유 미리보기·구조화 데이터용 `og-image.png`(1200×630) 생성 |
 | `robots.txt` | 전체 허용 + AI 크롤러(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended 등) 명시 허용 + sitemap 위치 |
-| `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `solar-check.html` + `guide-return-farm.html` **6개 URL** |
+| `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `solar-check.html` + `guide-return-farm.html` + `checklist-return-farm.pdf` **7개 URL** |
 | `data/*.tsv` | 매물 원본 수집분 (`매물번호\|제목\|유형\|지역\|전용면적\|거래\|가격\|방수`) |
 | `data/videos.json` | 유튜브 @good-house1 최근 29편 (제목·조회수·게시시점, 재생 불가 1편 제외) |
 
@@ -44,7 +45,7 @@
 
 ## 배포
 - 사이트: `https://청산부동산.com` (= `https://xn--2q1b16p6rcca554m.com`, GitHub Pages `main` 루트, CNAME)
-- 저장소 `delta0089/cheongsan-listings`에 `index.html`, `cost-calc.html`, `land-check.html`, `rural-tax.html`, `solar-check.html`, `ads.txt`, `robots.txt`, `sitemap.xml`, `og-image.png`, `CNAME`
+- 저장소 `delta0089/cheongsan-listings`에 `index.html`, `cost-calc.html`, `land-check.html`, `rural-tax.html`, `solar-check.html`, `guide-return-farm.html`, `checklist-return-farm.pdf`, `ads.txt`, `robots.txt`, `sitemap.xml`, `og-image.png`, `CNAME`
 - 2026-12-17 현재 `git push`/Contents API 는 **403**(Pickle의 GitHub 연결 토큰이 contents write 권한 없음). 배포는 브라우저의 로그인된 github.com 업로드 화면(Add file → Upload files)으로 진행함. 이후 자동 배포를 원하면 Pickle GitHub 연결에 쓰기 권한을 주거나, 저장소를 직접 push.
 
 
@@ -160,6 +161,13 @@
 - `verify.py`의 신고 매물 가격 점검 목록에서 삭제된 `621063`을 현역 `627468`(10,000/500)으로 교체. `build.py` → items 583, `verify.py` **394항목 ALL PASS**.
 - 유형별: 토지·임야 273 · 상가·점포 116 · 단독주택 62 · 전원·농가주택 46 · 아파트·주상복합 22 · 빌라·연립 19 · 상가주택 14 · 원룸건물 13 · 다가구 11 · 빌딩·건물 8 · 분양권 8 · 숙박·콘도 8 · 공장·창고 3 · 기타부동산 3 · 사무실 1 · 오피스텔 1 · 다세대 1. 지역: 문경 501 · 상주 51 · 예천 27 · 봉화 2 · 안동 1 · 의성 1. 칩별: 전체 583 · 원룸·주택 45 · 아파트 30 · 전원·촌집 119 · 토지·임야 273 · 상가·점포 116.
 
+## 무료 현장 체크리스트 20선 PDF 배포 (2026-12-21)
+- `docs/문경_시골집_매수전_현장체크리스트_20선_무료판.pdf`(A4 4쪽, 2,679,091바이트, SHA-256 `00985ed768e465bf63140b8af8d73ca4e2380842de50442acc297d9f1a6f5d5e`)를 영문 파일명 **`checklist-return-farm.pdf`**로 사이트 루트(`mini-apps/cheongsan-listings/`)에 복사·배포. 원본 `docs/` 파일은 그대로 유지.
+- 첫 화면 인피드 가이드 블록(`nav.infeed.pair[data-infeed="guide"]`)을 2장으로: 기존 🏡 문경 귀농귀촌 지원금 총정리 카드 + **📋 무료 현장 체크리스트 20선 PDF 받기** 배너(`<a class="calcbanner pdf" href="https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf" target="_blank" rel="noopener">`, 제목 "무료 현장 체크리스트 20선 PDF 받기", 부제 "시골집 매수 전 현장에서 꼭 확인할 20가지 · A4 4쪽 무료", 버튼 `PDF ↓`). 인피드 블록은 그대로 4개(guide · calc · tax · news). 소식지 배너(W 스티비 `https://page.stibee.com/subscriptions/537100`) 부제에 "체크리스트 PDF로 현장을 본 뒤, 매주 …" 문구로 연결.
+- `guide-return-farm.html`(원본 `mini-apps/cheongsan-return-farm/guide-return-farm.html`와 동일 바이트): 도구 목록 맨 앞에 📋 체크리스트 PDF `linkcard`(`↓`), 하단 CTA에 `📋 무료 현장 체크리스트 20선 PDF 받기` 버튼(`.cta a.pdf`, 유튜브 `▶` 버튼이 여전히 달 먼저·소식지 버튼 마지막). `dateModified`를 `2026-12-21`로 갱신.
+- `build.py` 사이트맵에 `checklist-return-farm.pdf` 추가 → **7개 URL**. `verify.py`에 체크리스트 PDF 파일·배너·가이드 버튼·CTA 순서 검사 6개 추가 → **401항목 ALL PASS**.
+- GitHub 커밋·라이브 확인·미니앱 갱신은 `receipts/2026-12-21-checklist-pdf/`(라이브 스크린숏·검증 출력)와 작업 보고 참조.
+
 ## 다시 만들기
 ```bash
 cd mini-apps/cheongsan-listings
@@ -186,7 +194,7 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 
 ## 화면
 - 상단 고정: 단지명·지역·매물번호 실시간 검색 + 종류 칩 7종(순서 2026-12-20: 전체 → 🎬 유튜브 매물영상 → 원룸·주택 → 아파트 → 전원·촌집 → 토지·임야 → 상가·점포, 기본 선택 전체) + 거래구분 칩
-- `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드 카드 5개와 소식지 배너가 인피드로 들어갑니다(2026-12-20 개편). 1·2열 화면은 매물 2건마다, 3열은 3건마다: 🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`) · ☀️ 태양광 수익·허가 진단기(`solar-check.html`) → ✉️ 스티비 소식지 배너. 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시.
+- `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드·체크리스트 카드 6개와 소식지 배너가 인피드로 들어갑니다(2026-12-20 개편, 2026-12-21 체크리스트 PDF 배너 추가). 1·2열 화면은 매물 2건마다, 3열은 3건마다: [🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) · 📋 무료 현장 체크리스트 20선 PDF(`checklist-return-farm.pdf`)] → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`) · ☀️ 태양광 수익·허가 진단기(`solar-check.html`) → ✉️ 스티비 소식지 배너. 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시.
 - 카드(2026-12-20 개편): 왼쪽에 거래 배지 · 유형 · 단지/제목(17px) · 지역·전용면적(평)·방수 · 가격(22px), 오른쪽에 `No. XXXXXX` 와 첫 번째 사진(120×90, `https://cjbds.com/data/file/land/thumb/163x121_90/<파일명>`, `referrerpolicy="no-referrer"`, `loading="lazy"`). 사진이 없거나 못 불러오면(`onerror`) 종류별 아이콘으로 깔끔하게 대체(`.pthumb.noimg`). 아래 `전화 문의` / `상세보기` (13.5px).
 - `🎬 유튜브 매물영상` 탭: 최근 29편, 큰 카드형(위에 가로 꽉 찬 16:9 썸네일 `i.ytimg.com/vi/{id}/hqdefault.jpg` + 반투명 ▶ 재생 배지, 아래 제목 16.5px·조회수/날짜), 모바일 1열·720px 이상 2열·980px 이상 3열. 영상 제목에 매물번호가 있으면 해당 매물과 연결
 - 하단 고정 바: 054-554-0089 / 010-7203-5990 (tel:)
