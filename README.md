@@ -191,7 +191,7 @@
 - 첫 화면 인피드 가이드 블록(`nav.infeed.pair[data-infeed="guide"]`)에 **🌾 농지취득자격증명 · 농지대장 완벽 가이드** 카드 추가(`<a class="calcbanner feat wide" href="https://xn--2q1b16p6rcca554m.com/guide-farmland-cert.html">`, 부제 "주말농장 1,000㎡ · 처리 기간 4·7·14일 · 60일 변경신고"). 620px 이상에서 `.calcbanner.wide`가 `grid-column:1 / -1`로 한 줄을 차지한다(순서: 🏡 귀농귀촌 가이드 → 📋 체크리스트 PDF → 🌾 농지 가이드 → 도구 4종 → ✉️ 소식지).
 - `guide-farmland-cert.html` FAQ 본문 보정: JSON-LD `FAQPage` 6문항과 본문 `<details>`를 일치시킴(문구·답변 동일, 기존 본문 5문항이던 것에 '농취증이 없으면 등기가 안 되나요?' 추가).
 - `build.py` 사이트맵에 `guide-farmland-cert.html`(priority 0.8·monthly) 추가 → **8개 URL**. `verify.py`에 11-6b 농지 가이드 검사·새 카드 위치·배너 7개 검사 추가 → **449항목 ALL PASS**.
-- GitHub 커밋 **`__COMMIT__`** (guide-farmland-cert.html·index.html·template.html·build.py·sitemap.xml·verify.py·README.md). 라이브 `https://xn--2q1b16p6rcca554m.com/guide-farmland-cert.html` HTTP 200 + 로컬 SHA-256 일치, `/sitemap.xml`·`/` HTTP 200.
+- GitHub 커밋 **`688220e`** (guide-farmland-cert.html·index.html·template.html·build.py·sitemap.xml·verify.py·README.md). 라이브 `https://xn--2q1b16p6rcca554m.com/guide-farmland-cert.html` HTTP 200 + 로컬 SHA-256 일치, `/sitemap.xml`·`/` HTTP 200.
 - Google Search Console(`delta0089@gmail.com`, `https://청산부동산.com/`): `sitemap.xml` 재제출(발견된 페이지 8개) + `guide-farmland-cert.html` URL 검사 → **색인 생성 요청** 완료. 증빙 `receipts/2026-12-22-farmland-cert/`.
 - 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기)를 새 `index.html`로 `mini-app update` 완료.
 
