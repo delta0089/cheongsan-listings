@@ -129,6 +129,7 @@ __JSONLD__
   /* ---------- in-feed promo (매물 사이 가이드·계산기·진단기·소식지) ---------- */
   .infeed{grid-column:1 / -1;display:grid;grid-template-columns:1fr;gap:8px;min-width:0;margin:2px 0}
   @media(min-width:620px){ .infeed.pair{grid-template-columns:1fr 1fr} }
+  @media(min-width:620px){ .infeed.pair .calcbanner.wide{grid-column:1 / -1} }
   .infeed .calcbanner,.infeed .newsbanner{margin:0}
   .calcbanner{
     display:flex;align-items:center;gap:11px;padding:11px 12px;
@@ -384,6 +385,14 @@ __JSONLD__
         </span>
         <span class="go" aria-hidden="true">PDF ↓</span>
       </a>
+      <a class="calcbanner feat wide" href="__SITE__/guide-farmland-cert.html" aria-label="농지취득자격증명·농지대장 완벽 가이드 열기">
+        <span class="ico" aria-hidden="true">🌾</span>
+        <span class="txt">
+          <b>농지취득자격증명 · 농지대장 완벽 가이드</b>
+          <small>주말농장 1,000㎡ · 처리 기간 4·7·14일 · 60일 변경신고</small>
+        </span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
     </nav>
     <nav class="infeed pair" data-infeed="calc" aria-label="무료 계산기·진단기 바로가기">
       <a class="calcbanner" href="__SITE__/cost-calc.html" aria-label="매매 부대비용 계산기 열기">
@@ -516,7 +525,7 @@ const GROUPS = [
 ];
 let group = "전체", deal = "전체", query = "", shown = 30;
 
-// 매물 사이사이에 끼워 넣는 가이드·계산기·진단기·소식지 (순서: 귀농귀촌 가이드 → 부대비용·농지 → 비과세·태양광 → 소식지)
+// 매물 사이사이에 끼워 넣는 가이드·계산기·진단기·소식지 (순서: 귀농귀촌·농취증 가이드 → 부대비용·농지 → 비과세·태양광 → 소식지)
 const PROMO_BOX = document.getElementById("promos");
 const PROMOS = Array.from(PROMO_BOX.querySelectorAll(":scope > .infeed"));
 const mq3 = window.matchMedia ? window.matchMedia("(min-width:960px)") : null;

@@ -232,10 +232,11 @@ if os.path.exists('sitemap.xml'):
         root = ET.fromstring(open('sitemap.xml', encoding='utf-8').read())
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         locs = [u.find(ns + 'loc').text for u in root.findall(ns + 'url')]
-        check('sitemap XML 파싱 + 루트·계산기·진단기 4개·귀농귀촌 가이드·무료 체크리스트 PDF(7개 URL)',
+        check('sitemap XML 파싱 + 루트·계산기·진단기 4개·가이드 2개·무료 체크리스트 PDF(8개 URL)',
               locs == [SITE + '/', SITE + '/cost-calc.html', SITE + '/land-check.html',
                        SITE + '/rural-tax.html', SITE + '/solar-check.html',
-                       SITE + '/guide-return-farm.html', SITE + '/checklist-return-farm.pdf'], str(locs))
+                       SITE + '/guide-return-farm.html', SITE + '/guide-farmland-cert.html',
+                       SITE + '/checklist-return-farm.pdf'], str(locs))
     except Exception as e:
         check('sitemap XML 파싱', False, str(e))
 
@@ -328,8 +329,8 @@ check('인피드 블록 CSS(전체 폭 + 620px 이상 2열 쌍)',
 check('인피드 블록 4개(가이드 · 도구쌍1 · 도구쌍2 · 소식지)',
       body.count('class="infeed ') == 4 and body.count('data-infeed=') == 4,
       '%d개' % body.count('data-infeed='))
-check('인피드 순서: 🏡 가이드 → 🧾 cost-calc·🌾 land-check → 💸 rural-tax·☀️ solar-check → ✉️ 소식지',
-      0 <= body.find('guide-return-farm.html') < body.find('cost-calc.html') < body.find('land-check.html')
+check('인피드 순서: 🏡 가이드 → 🌾 농지 가이드 → 🧾 cost-calc·🌾 land-check → 💸 rural-tax·☀️ solar-check → ✉️ 소식지',
+      0 <= body.find('guide-return-farm.html') < body.find('guide-farmland-cert.html') < body.find('cost-calc.html') < body.find('land-check.html')
       < body.find('rural-tax.html') < body.find('solar-check.html') < body.find('<a class="newsbanner"'))
 check('인피드 JS: 매물 2건(3열은 3건)마다 끼워 넣기',
       'const promoStep = () => (mq3 && mq3.matches) ? 3 : 2;' in SRC
@@ -341,6 +342,15 @@ check('첫 화면 도구 카드: 🏡 문경 귀농귀촌 지원금 총정리 �
       and '<b>문경 귀농귀촌 지원금 총정리</b>' in body
       and '<small>정착지원·빈집수리·창업자금·전입혜택 2026 한눈에</small>' in body
       and '<span class="ico" aria-hidden="true">🏡</span>' in body)
+check('첫 화면 도구 카드: 🌾 농지취득자격증명 · 농지대장 완벽 가이드 → guide-farmland-cert.html',
+      ('<a class="calcbanner feat wide" href="%s/guide-farmland-cert.html"' % SITE) in body
+      and '<b>농지취득자격증명 · 농지대장 완벽 가이드</b>' in body
+      and '<small>주말농장 1,000㎡ · 처리 기간 4·7·14일 · 60일 변경신고</small>' in body
+      and '<span class="ico" aria-hidden="true">🌾</span>' in body)
+check('첫 화면 농지 가이드 카드 위치: 가이드 → 체크리스트 PDF → 농지 가이드 → 도구',
+      0 <= body.find('<nav class="infeed pair" data-infeed="guide"')
+      < body.find('guide-return-farm.html') < body.find('/checklist-return-farm.pdf')
+      < body.find('guide-farmland-cert.html') < body.find('cost-calc.html'))
 for _href, _ico, _label, _sub in [
     ('cost-calc.html', '🧾', '매매 부대비용 계산기', '취득세·중개보수·법무사비용 1분 계산'),
     ('land-check.html', '🌾', '농지 건축 가능성 진단기', '내 땅 건축 가능성·필요 인허가 1분 진단'),
@@ -352,8 +362,8 @@ for _href, _ico, _label, _sub in [
           and ('<b>%s</b>' % _label) in body
           and ('<small>%s</small>' % _sub) in body
           and ('<span class="ico" aria-hidden="true">%s</span>' % _ico) in body)
-check('첫 화면 도구·체크리스트 배너 6개(가이드 1 + 도구 4 + 체크리스트 PDF 1, 중복 없음)',
-      body.count('<a class="calcbanner') == 6 and body.count('<a class="calcbanner"') == 4,
+check('첫 화면 도구·체크리스트 배너 7개(가이드 2 + 도구 4 + 체크리스트 PDF 1, 중복 없음)',
+      body.count('<a class="calcbanner') == 7 and body.count('<a class="calcbanner"') == 4,
       '전체 %d개 / 도구 %d개' % (body.count('<a class="calcbanner'), body.count('<a class="calcbanner"')))
 
 # 11) 부동산 매매 부대비용 1분 계산기 cost-calc.html
@@ -701,6 +711,72 @@ if os.path.exists(gf_path):
         check('귀농귀촌 가이드 FAQ 본문 일치(8~10문항)', not _gmiss and 8 <= len(_gq) <= 10, str(_gmiss[:3]))
         check('귀농귀촌 가이드 본문 FAQ <details> 수 일치', GF.count('<details') == len(_gq), '%d개' % GF.count('<details'))
 
+# 11-6b) 농지취득자격증명·농지대장 완벽 가이드 guide-farmland-cert.html (2026-12-22)
+fc_path = 'guide-farmland-cert.html'
+check('guide-farmland-cert.html 존재', os.path.exists(fc_path))
+if os.path.exists(fc_path):
+    FC = open(fc_path, encoding='utf-8').read()
+    check('농지 가이드 title', '<title>농지취득자격증명(농취증) · 농지대장 완벽 가이드 2026 | 문경 청산공인중개사사무소</title>' in FC)
+    check('농지 가이드 canonical', ('<link rel="canonical" href="%s/guide-farmland-cert.html">' % SITE) in FC)
+    _fd = re.search(r'<meta name="description" content="([^"]*)"', FC)
+    check('농지 가이드 meta description(50자 이상)', bool(_fd) and len(_fd.group(1)) >= 50,
+          '%d자' % (len(_fd.group(1)) if _fd else 0))
+    check('농지 가이드 OG 태그', all(x in FC for x in ['property="og:title"', 'property="og:description"',
+          'property="og:url"', 'property="og:image"', 'name="twitter:card"'])
+          and ('property="og:url" content="%s/guide-farmland-cert.html"' % SITE) in FC
+          and ('property="og:image" content="%s/og-image.png"' % SITE) in FC)
+    fc_nc = re.sub(r'<!--.*?-->', '', FC, flags=re.S)
+    fcloads = re.findall(r'\b(?:src|href)\s*=\s*"([^"$]+)"', fc_nc)
+    # 법령 출처(국가법령정보센터·찾기 쉬운 생활법령정보)로 나가는 <a> 링크는 로드가 아니므로 허용
+    fc_src = ('https://www.law.go.kr/', 'https://www.easylaw.go.kr/')
+    fc_bad = [u for u in fcloads if re.match(r'(https?:)?//', u)
+              and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT,
+                                    'https://page.stibee.com/subscriptions/537100') + fc_src)]
+    fcscript = [sc for sc in re.findall(r'<script[^>]*\bsrc\s*=\s*"([^"]+)"', fc_nc) if sc != ADS_SCRIPT]
+    check('농지 가이드 외부 CSS/JS/이미지 로드 없음(애드센스 코드·출처 링크 제외)', not fc_bad and not fcscript, str(fc_bad) + str(fcscript))
+    check('농지 가이드 애드센스 코드 스니펫(head)', ('<script async src="%s" crossorigin="anonymous"></script>' % ADS_SCRIPT) in FC.split('</head>', 1)[0])
+    check('농지 가이드 애드센스 메타 google-adsense-account', ('<meta name="google-adsense-account" content="%s">' % ADS_CLIENT) in FC)
+    check('농지 가이드 tel: 링크', 'tel:054-554-0089' in FC)
+    check('농지 가이드 유튜브 @good-house1 링크', 'https://www.youtube.com/@good-house1' in FC)
+    check('농지 가이드 첫 화면 상단 유튜브 버튼', 'class="ytfirst" href="https://www.youtube.com/@good-house1"' in FC)
+    for _tool in ['land-check.html', 'rural-tax.html', 'cost-calc.html', 'solar-check.html', 'guide-return-farm.html']:
+        check('농지 가이드 → %s 링크' % _tool, ('%s/%s' % (SITE, _tool)) in FC)
+    check('농지 가이드 → 매물찾기(사이트 루트) 링크', ('href="%s/"' % SITE) in FC)
+    check('농지 가이드 h1', '<h1>문경 청산공인중개사사무소</h1>' in FC)
+    for _t in ['농지취득자격증명', '농지대장', '1,000㎡', '60일']:
+        check('농지 가이드 문구: ' + _t, _t in FC)
+    _fb = re.findall(r'<script type="application/ld\+json">(.*?)</script>', FC, re.S)
+    _fld = {}
+    if _fb:
+        try:
+            _fld = json.loads(_fb[0])
+        except Exception as e:
+            check('농지 가이드 JSON-LD 파싱', False, str(e))
+    _fgraph = _fld.get('@graph') or []
+    _fart = [n for n in _fgraph if n.get('@type') == 'Article']
+    _ffaq = [n for n in _fgraph if n.get('@type') == 'FAQPage']
+    check('농지 가이드 Article + FAQPage JSON-LD', len(_fb) == 1 and len(_fart) == 1 and len(_ffaq) == 1,
+          '%d/%d/%d' % (len(_fb), len(_fart), len(_ffaq)))
+    if _fart:
+        check('농지 가이드 Article headline·날짜·작성자',
+              '농지취득자격증명' in (_fart[0].get('headline') or '')
+              and _fart[0].get('datePublished') == '2026-12-22'
+              and (_fart[0].get('author') or {}).get('name') == '박대용')
+    if _ffaq:
+        _fq = _ffaq[0].get('mainEntity') or []
+        _fbody = FC.split('<body>', 1)[1].split('</body>')[0]
+        _ftext = re.sub(r'\s+', ' ', htmllib.unescape(re.sub(r'<[^>]+>', ' ', _fbody))).strip()
+        _ft = re.sub(r'\s+', '', _ftext).replace('㎡', '제곱미터')
+        _fmiss = []
+        for item in _fq:
+            if re.sub(r'\s+', '', item.get('name', '')).replace('㎡', '제곱미터') not in _ft:
+                _fmiss.append('질문:' + item.get('name', '')[:20])
+            if re.sub(r'\s+', '', (item.get('acceptedAnswer') or {}).get('text', '')).replace('㎡', '제곱미터') not in _ft:
+                _fmiss.append('답변:' + item.get('name', '')[:20])
+        check('농지 가이드 FAQ 본문 일치(6문항)', not _fmiss and len(_fq) == 6, str(_fmiss[:3]))
+        check('농지 가이드 본문 FAQ <details> 수 일치', FC.count('<details') == len(_fq), '%d개' % FC.count('<details'))
+    check('농지 가이드 구독 문구 없음(무료 정보 받기로 통일)', '구독' not in FC and '무료 정보 받기' in FC)
+
 # 11-7) 스티비 무료 정보 받기 창구 (2026-12-20, 2026-12-21 '무료 정보 받기' 문구 통일)
 NEWS = 'https://page.stibee.com/subscriptions/537100'
 check('첫 화면 무료 정보 받기 배너(href/target/rel/문구)',
@@ -721,7 +797,7 @@ check('첫 화면 무료 정보 받기 링크 2곳(배너·하단 안내)',
 check('첫 화면 구독하기·소식지 구독 문구 없음(유튜브 구독자 표기는 유지)',
       '구독하기' not in SRC and '소식지 구독' not in SRC and '무료 소식지' not in SRC
       and '구독자 3.12K' in SRC)
-for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html']:
+for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
     check(_fn + ' 존재(소식지 검사)', os.path.exists(_fn))
     if not os.path.exists(_fn):
         continue
@@ -762,7 +838,7 @@ check('귀농귀촌 가이드 CTA 순서: 유튜브 최우선 → 소식지 마�
       0 <= _gf_pdf.find('class="yt"') < _gf_pdf.find('class="pdf"') < _gf_pdf.find('class="news"'))
 
 # 12) 블루 & 화이트 톤 개편 (2026-12-20): 밝은 화이트·쿨그레이 고정 + 로열 블루 포인트
-for _fn in ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html']:
+for _fn in ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
     _s = open(_fn, encoding='utf-8').read()
     check(_fn + ' 다크모드(prefers-color-scheme: dark) 블록 없음', 'prefers-color-scheme' not in _s)
     check(_fn + ' color-scheme light 고정', '<meta name="color-scheme" content="light">' in _s and 'html{color-scheme:light}' in _s)
@@ -801,7 +877,7 @@ check('인피드 도구 카드 블루 포인트(원쪽 5px 블루·원형 화살
       and 'border-radius:99px;background:var(--forest);color:#FFFFFF}' in SRC)
 check('유튜브 영상 썸네일 폴백도 블루 그라디언트(#1E40AF→#1D4ED8)',
       'background:linear-gradient(140deg,#1E40AF,#1D4ED8 70%)' in SRC)
-for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html']:
+for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
     _s = open(_fn, encoding='utf-8').read()
     check(_fn + ' 헤더 블루 그라디언트 + 하단 바 블루/연한블루',
           'linear-gradient(160deg,var(--forest) 0%, var(--forest2) 100%)' in _s

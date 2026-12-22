@@ -12,13 +12,14 @@
 | `rural-tax.html` | 농어촌주택 양도세 비과세 1분 진단기 (조세특례제한법 제99조의4·제71조의2, 정적 1페이지, 2026-12-19 추가). 원본은 `mini-apps/cheongsan-rural-tax/rural-tax.html`, 미니앱 `ae26bd8c-5ca0-4a6f-9803-a82b9bbc2b01`·아이콘 💸 |
 | `solar-check.html` | 내 땅·지붕 태양광 수익·허가 1분 진단기 (설치 위치·면적·주변 거리·한전 선로 4단계 → 예상 용량·발전 매출·문경시 인허가 로드맵, 정적 1페이지, 2026-12-19 추가). 원본은 `mini-apps/cheongsan-solar-check/solar-check.html`, 미니앱 `ab1b8198-3084-4c27-9f07-b0938bd87c06`·아이콘 ☀️ |
 | `guide-return-farm.html` | 문경시 귀농귀촌 지원금 총정리 2026 가이드 (정착지원·맞춤형 주택수리·빈집정비·창업자금·전입혜택·농기계 임대 표 + 조건 체크 + FAQ 10문항, 정적 1페이지, 2026-12-19 라이브 배포). 원본은 `mini-apps/cheongsan-return-farm/guide-return-farm.html`, 테스트용 미니앱 `0436ba98-36aa-4972-abaf-7985a7d77521`·아이콘 🏡 |
+| `guide-farmland-cert.html` | 농지취득자격증명(농취증) · 농지대장 완벽 가이드 2026 (주말·체험영농 vs 농업경영 비교·처리 기간 4·7·14일·농지대장 60일 변경신고·과태료·계약 전 주의사항·상황별 준비사항 체크·FAQ 6문항, 정적 1페이지, 2026-12-22 라이브 배포). 원본은 `mini-apps/cheongsan-listings/guide-farmland-cert.html`, 테스트용 미니앱 `fd5e0481-114b-444f-a03b-1b5b86e94820`·아이콘 🌾 |
 | `checklist-return-farm.pdf` | **무료 현장 체크리스트 20선 PDF** (A4 4쪽, 2,679,091바이트, 2026-12-21 라이브 배포). 원본은 `docs/문경_시골집_매수전_현장체크리스트_20선_무료판.pdf`(제작 소스 `work/digital-products/free.html`·`build.py`). 주소 `https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf` |
 | `template.html` | 화면 템플릿 (`__DATA__`, `__VIDS__`, `__JSONLD__`, `__FAQ_HTML__`, `__DESC__`, `__SITE__` 자리표시자) |
 | `build.py` | `data/*.tsv` + `data/videos.json` → `index.html` + `robots.txt` + `sitemap.xml` 생성 |
-| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 4종·귀농귀촌 가이드·무료 체크리스트 PDF·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서 점검 (2026-12-21: 401항목) |
+| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 4종·가이드 2종·무료 체크리스트 PDF·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서 점검 (2026-12-22: 449항목) |
 | `make_og.py` | 공유 미리보기·구조화 데이터용 `og-image.png`(1200×630) 생성 |
 | `robots.txt` | 전체 허용 + AI 크롤러(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended 등) 명시 허용 + sitemap 위치 |
-| `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `solar-check.html` + `guide-return-farm.html` + `checklist-return-farm.pdf` **7개 URL** |
+| `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `solar-check.html` + `guide-return-farm.html` + `guide-farmland-cert.html` + `checklist-return-farm.pdf` **8개 URL** |
 | `data/*.tsv` | 매물 원본 수집분 (`매물번호\|제목\|유형\|지역\|전용면적\|거래\|가격\|방수`) |
 | `data/videos.json` | 유튜브 @good-house1 최근 29편 (제목·조회수·게시시점, 재생 불가 1편 제외) |
 
@@ -184,6 +185,15 @@
 - `verify.py` 11-7 문구 검사 갱신 + '구독 문구 없음' 검사 6항목 추가 → **407항목 ALL PASS**.
 - GitHub 커밋 **`3f9e9b2`**(브라우저 Upload files 9파일: index·template·도구·가이드 5종·verify.py·README.md; `git push`·Contents API는 403). 라이브 6개 HTML + template·verify·README 모두 HTTP 200 + 로컬 SHA-256 일치 확인(Pages 반영 약 30초). 미니앱 6개(`0979db9e…` 매물찾기, `69642a4c…` cost-calc, `78e1097d…` land-check, `ae26bd8c…` rural-tax, `ab1b8198…` solar-check, `0436ba98…` 가이드) `mini-app update` 완료.
 - 증빙: `receipts/2026-12-21-wording/`.
+
+## 농지취득자격증명(농취증)·농지대장 완벽 가이드 라이브 배포 (2026-12-22)
+- 2회차 가이드 **`guide-farmland-cert.html`**(농지취득자격증명·농지대장 완벽 가이드 2026 — 주말·체험영농 vs 농업경영 비교표, 상황별 준비사항 체크, 처리 기간 4·7·14일, 농지대장 60일 변경신고·과태료, 계약 전 주의사항, FAQ 6문항, JSON-LD `Article`+`FAQPage`, `datePublished` 2026-12-22)을 `청산부동산.com`에 라이브 배포. 대용님이 2026-12-22 12:35에 "올려줘"로 승인. 테스트용 미니앱 `fd5e0481-114b-444f-a03b-1b5b86e94820`·아이콘 🌾.
+- 첫 화면 인피드 가이드 블록(`nav.infeed.pair[data-infeed="guide"]`)에 **🌾 농지취득자격증명 · 농지대장 완벽 가이드** 카드 추가(`<a class="calcbanner feat wide" href="https://xn--2q1b16p6rcca554m.com/guide-farmland-cert.html">`, 부제 "주말농장 1,000㎡ · 처리 기간 4·7·14일 · 60일 변경신고"). 620px 이상에서 `.calcbanner.wide`가 `grid-column:1 / -1`로 한 줄을 차지한다(순서: 🏡 귀농귀촌 가이드 → 📋 체크리스트 PDF → 🌾 농지 가이드 → 도구 4종 → ✉️ 소식지).
+- `guide-farmland-cert.html` FAQ 본문 보정: JSON-LD `FAQPage` 6문항과 본문 `<details>`를 일치시킴(문구·답변 동일, 기존 본문 5문항이던 것에 '농취증이 없으면 등기가 안 되나요?' 추가).
+- `build.py` 사이트맵에 `guide-farmland-cert.html`(priority 0.8·monthly) 추가 → **8개 URL**. `verify.py`에 11-6b 농지 가이드 검사·새 카드 위치·배너 7개 검사 추가 → **449항목 ALL PASS**.
+- GitHub 커밋 **`__COMMIT__`** (guide-farmland-cert.html·index.html·template.html·build.py·sitemap.xml·verify.py·README.md). 라이브 `https://xn--2q1b16p6rcca554m.com/guide-farmland-cert.html` HTTP 200 + 로컬 SHA-256 일치, `/sitemap.xml`·`/` HTTP 200.
+- Google Search Console(`delta0089@gmail.com`, `https://청산부동산.com/`): `sitemap.xml` 재제출(발견된 페이지 8개) + `guide-farmland-cert.html` URL 검사 → **색인 생성 요청** 완료. 증빙 `receipts/2026-12-22-farmland-cert/`.
+- 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기)를 새 `index.html`로 `mini-app update` 완료.
 
 ## 다시 만들기
 ```bash
