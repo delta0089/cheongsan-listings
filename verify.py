@@ -232,9 +232,9 @@ if os.path.exists('sitemap.xml'):
         root = ET.fromstring(open('sitemap.xml', encoding='utf-8').read())
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         locs = [u.find(ns + 'loc').text for u in root.findall(ns + 'url')]
-        check('sitemap XML 파싱 + 루트·계산기·진단기 4개·가이드 2개·무료 체크리스트 PDF(8개 URL)',
+        check('sitemap XML 파싱 + 루트·계산기·진단기 3개·가이드 2개·무료 체크리스트 PDF(7개 URL)',
               locs == [SITE + '/', SITE + '/cost-calc.html', SITE + '/land-check.html',
-                       SITE + '/rural-tax.html', SITE + '/solar-check.html',
+                       SITE + '/rural-tax.html',
                        SITE + '/guide-return-farm.html', SITE + '/guide-farmland-cert.html',
                        SITE + '/checklist-return-farm.pdf'], str(locs))
     except Exception as e:
@@ -329,9 +329,9 @@ check('인피드 블록 CSS(전체 폭 + 620px 이상 2열 쌍)',
 check('인피드 블록 4개(가이드 · 도구쌍1 · 도구쌍2 · 소식지)',
       body.count('class="infeed ') == 4 and body.count('data-infeed=') == 4,
       '%d개' % body.count('data-infeed='))
-check('인피드 순서: 🏡 가이드 → 🌾 농지 가이드 → 🧾 cost-calc·🌾 land-check → 💸 rural-tax·☀️ solar-check → ✉️ 소식지',
+check('인피드 순서: 🏡 가이드 → 🌾 농지 가이드 → 🧾 cost-calc·🌾 land-check → 💸 rural-tax → ✉️ 소식지',
       0 <= body.find('guide-return-farm.html') < body.find('guide-farmland-cert.html') < body.find('cost-calc.html') < body.find('land-check.html')
-      < body.find('rural-tax.html') < body.find('solar-check.html') < body.find('<a class="newsbanner"'))
+      < body.find('rural-tax.html') < body.find('<a class="newsbanner"'))
 check('인피드 JS: 매물 2건(3열은 3건)마다 끼워 넣기',
       'const promoStep = () => (mq3 && mq3.matches) ? 3 : 2;' in SRC
       and 'if(on && n % step === 0 && PROMOS[n / step - 1]) frag.appendChild(PROMOS[n / step - 1]);' in SRC)
@@ -355,15 +355,14 @@ for _href, _ico, _label, _sub in [
     ('cost-calc.html', '🧾', '매매 부대비용 계산기', '취득세·중개보수·법무사비용 1분 계산'),
     ('land-check.html', '🌾', '농지 건축 가능성 진단기', '내 땅 건축 가능성·필요 인허가 1분 진단'),
     ('rural-tax.html', '💸', '농어촌주택 비과세 진단기', '양도세 비과세·세컨드홈 특례 1분 진단'),
-    ('solar-check.html', '☀️', '태양광 수익·허가 진단기', '예상 용량·발전 매출·인허가 1분 진단'),
 ]:
     check('첫 화면 도구 카드: %s %s → %s' % (_ico, _label, _href),
           ('<a class="calcbanner" href="%s/%s"' % (SITE, _href)) in body
           and ('<b>%s</b>' % _label) in body
           and ('<small>%s</small>' % _sub) in body
           and ('<span class="ico" aria-hidden="true">%s</span>' % _ico) in body)
-check('첫 화면 도구·체크리스트 배너 7개(가이드 2 + 도구 4 + 체크리스트 PDF 1, 중복 없음)',
-      body.count('<a class="calcbanner') == 7 and body.count('<a class="calcbanner"') == 4,
+check('첫 화면 도구·체크리스트 배너 6개(가이드 2 + 도구 3 + 체크리스트 PDF 1, 중복 없음)',
+      body.count('<a class="calcbanner') == 6 and body.count('<a class="calcbanner"') == 3,
       '전체 %d개 / 도구 %d개' % (body.count('<a class="calcbanner'), body.count('<a class="calcbanner"')))
 
 # 11) 부동산 매매 부대비용 1분 계산기 cost-calc.html
@@ -564,76 +563,27 @@ if os.path.exists(rt_path):
     check('비과세 진단기 애드센스 자리 주석 2곳', RT.count('Google AdSense 광고 자리') == 2)
     check('비과세 진단기 계산 함수 노출(테스트용)', 'window.__ruralTax' in RT and 'function evaluate(' in RT and 'function routeR(' in RT)
 
-# 11-4) 내 땅·지붕 태양광 수익·허가 1분 진단기 solar-check.html
-sc_path = 'solar-check.html'
-check('solar-check.html 존재', os.path.exists(sc_path))
-if os.path.exists(sc_path):
-    SC = open(sc_path, encoding='utf-8').read()
-    check('태양광 진단기 title', '<title>내 땅·지붕 태양광 수익·허가 1분 진단기 | 문경 청산공인중개사사무소</title>' in SC)
-    check('태양광 진단기 canonical', ('<link rel="canonical" href="%s/solar-check.html">' % SITE) in SC)
-    _sd = re.search(r'<meta name="description" content="([^"]*)"', SC)
-    check('태양광 진단기 meta description(50자 이상)', bool(_sd) and len(_sd.group(1)) >= 50,
-          '%d자' % (len(_sd.group(1)) if _sd else 0))
-    check('태양광 진단기 OG 태그', all(x in SC for x in ['property="og:title"', 'property="og:description"',
-          'property="og:url"', 'property="og:image"', 'name="twitter:card"']))
-    sc_nc = re.sub(r'<!--.*?-->', '', SC, flags=re.S)
-    scloads = re.findall(r'\b(?:src|href)\s*=\s*"([^"$]+)"', sc_nc)
-    scbad = [u for u in scloads if re.match(r'(https?:)?//', u)
-             and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT,
-                                   'https://page.stibee.com/subscriptions/537100'))]
-    scscript = [s for s in re.findall(r'<script[^>]*\bsrc\s*=\s*"([^"]+)"', sc_nc) if s != ADS_SCRIPT]
-    check('태양광 진단기 외부 CSS/JS/이미지 로드 없음(애드센스 코드 제외)', not scbad and not scscript, str(scbad) + str(scscript))
-    check('태양광 진단기 애드센스 코드 스니펫(head)', ('<script async src="%s" crossorigin="anonymous"></script>' % ADS_SCRIPT) in SC.split('</head>', 1)[0])
-    check('태양광 진단기 애드센스 메타 google-adsense-account', ('<meta name="google-adsense-account" content="%s">' % ADS_CLIENT) in SC)
-    check('태양광 진단기 tel: 링크', 'tel:054-554-0089' in SC)
-    check('태양광 진단기 홈·유튜브 링크', (SITE + '/') in SC and 'https://www.youtube.com/@good-house1' in SC)
-    check('태양광 진단기 첫 화면·하단 유튜브 버튼', 'href="https://www.youtube.com/@good-house1"' in SC
-          and 'class="ytb" href="https://www.youtube.com/@good-house1"' in SC)
-    _scta = SC[SC.find('var CTA_HTML'):SC.find('var CTA_HTML') + 2600]
-    check('태양광 진단기 CTA: 유튜브가 가장 먼저·청산부동산·계산기·전화 링크',
-          _scta.find('class="yt"') >= 0 and _scta.find('class="yt"') < _scta.find('class="site"') < _scta.find('class="calc"')
-          and ('class="site" href="%s/"' % SITE) in _scta and ('class="calc" href="%s/cost-calc.html"' % SITE) in _scta
-          and 'class="tel2" href="tel:054-554-0089"' in _scta)
-    for _t in ['태양광', 'kW', 'REC', 'SMP', '계통연계', '한전', '개발행위허가', '200m', '5호',
-               '문경시', '발전', '수익']:
-        check('태양광 진단기 문구: ' + _t, _t in SC)
-    _sb = re.findall(r'<script type="application/ld\+json">(.*?)</script>', SC, re.S)
-    _sld = {}
-    if _sb:
-        try:
-            _sld = json.loads(_sb[0])
-        except Exception as e:
-            check('태양광 진단기 JSON-LD 파싱', False, str(e))
-    _sgraph = _sld.get('@graph') or []
-    _sapp = [n for n in _sgraph if n.get('@type') == 'WebApplication']
-    _sfaq = [n for n in _sgraph if n.get('@type') == 'FAQPage']
-    check('태양광 진단기 WebApplication + FAQPage JSON-LD', len(_sb) == 1 and len(_sapp) == 1 and len(_sfaq) == 1,
-          '%d/%d/%d' % (len(_sb), len(_sapp), len(_sfaq)))
-    if _sfaq:
-        _sq = _sfaq[0].get('mainEntity') or []
-        _sbody = SC.split('<body>', 1)[1].split('</body>')[0]
-        _stext = re.sub(r'\s+', ' ', htmllib.unescape(re.sub(r'<[^>]+>', ' ', _sbody))).strip()
-        _st = re.sub(r'\s+', '', _stext.replace('㎡', '제곱미터'))
-        _smiss = []
-        for item in _sq:
-            if re.sub(r'\s+', '', item.get('name', '').replace('㎡', '제곱미터')) not in _st:
-                _smiss.append('질문:' + item.get('name', '')[:20])
-            if re.sub(r'\s+', '', (item.get('acceptedAnswer') or {}).get('text', '').replace('㎡', '제곱미터')) not in _st:
-                _smiss.append('답변:' + item.get('name', '')[:20])
-        check('태양광 진단기 FAQ 본문 일치(7~8문항)', not _smiss and 7 <= len(_sq) <= 8, str(_smiss[:3]))
-        check('태양광 진단기 본문 FAQ <details> 수 일치', SC.count('<details') == len(_sq), '%d개' % SC.count('<details'))
-    check('태양광 진단기 애드센스 자리 주석 2곳', SC.count('Google AdSense 광고 자리') == 2)
-    check('태양광 진단기 계산 함수 노출(테스트용)', 'window.__solarCheck' in SC and 'function evaluate(' in SC and 'function getCapacity(' in SC)
+# 11-4) 태양광 항목 분리 (2026-12-23): 태양광 진단기는 부동산 사이트에서 내림 (로컬 보관: work/archive/solar-check-20261223.html)
+check('태양광 진단기 solar-check.html 사이트에서 제거됨', not os.path.exists('solar-check.html'))
+_site_chrome = SRC.split('<script>', 1)[0]
+check('첫 화면(매물 데이터 제외) solar-check·태양광 문구 없음',
+      'solar-check' not in SRC and '태양광' not in _site_chrome)
+for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html',
+            'guide-farmland-cert.html', 'sitemap.xml', 'robots.txt']:
+    _g = open(_fn, encoding='utf-8').read()
+    check(_fn + ' 에 solar-check 링크·태양광 안내 없음', 'solar-check' not in _g and '태양광' not in _g)
+for _fn in ['template.html', 'build.py']:
+    _g = open(_fn, encoding='utf-8').read()
+    check(_fn + ' 에 solar-check 링크·태양광 안내 없음(매물 데이터 파일 제외)', 'solar-check' not in _g and '태양광' not in _g)
 
-# 11-5) 도구 4개 페이지 공통: 애드센스 메타·스크립트 + 유튜브 @good-house1 링크 (index.html은 위 7-c·8에서 확인)
+# 11-5) 도구 3개 페이지 공통: 애드센스 메타·스크립트 + 유튜브 @good-house1 링크 (index.html은 위 7-c·8에서 확인)
 TOOL_PAGES = [
     ('cost-calc.html', '<title>부동산 매매 부대비용 1분 계산기 (취득세·중개보수·법무사비용) | 문경 청산공인중개사사무소</title>'),
     ('land-check.html', '<title>내 땅(농지·임야) 건축 가능성 1분 진단기 | 문경 청산공인중개사사무소</title>'),
     ('rural-tax.html', '<title>농어촌주택 양도세 비과세 1분 진단기 | 문경 청산공인중개사사무소</title>'),
-    ('solar-check.html', '<title>내 땅·지붕 태양광 수익·허가 1분 진단기 | 문경 청산공인중개사사무소</title>'),
 ]
 for _fn, _title in TOOL_PAGES:
-    check('도구 4종 파일 존재: ' + _fn, os.path.exists(_fn))
+    check('도구 3종 파일 존재: ' + _fn, os.path.exists(_fn))
     if not os.path.exists(_fn):
         continue
     _src = open(_fn, encoding='utf-8').read()
@@ -673,7 +623,7 @@ if os.path.exists(gf_path):
     check('귀농귀촌 가이드 tel: 링크', 'tel:054-554-0089' in GF)
     check('귀농귀촌 가이드 유튜브 @good-house1 링크', 'https://www.youtube.com/@good-house1' in GF)
     check('귀농귀촌 가이드 첫 화면 상단 유튜브 버튼', 'class="ytfirst" href="https://www.youtube.com/@good-house1"' in GF)
-    for _tool in ['land-check.html', 'rural-tax.html', 'cost-calc.html', 'solar-check.html']:
+    for _tool in ['land-check.html', 'rural-tax.html', 'cost-calc.html']:
         check('귀농귀촌 가이드 → %s 링크' % _tool, ('%s/%s' % (SITE, _tool)) in GF)
     check('귀농귀촌 가이드 → 매물찾기(사이트 루트) 링크', ('href="%s/"' % SITE) in GF)
     check('귀농귀촌 가이드 h1', '<h1>문경 청산공인중개사사무소</h1>' in GF)
@@ -739,7 +689,7 @@ if os.path.exists(fc_path):
     check('농지 가이드 tel: 링크', 'tel:054-554-0089' in FC)
     check('농지 가이드 유튜브 @good-house1 링크', 'https://www.youtube.com/@good-house1' in FC)
     check('농지 가이드 첫 화면 상단 유튜브 버튼', 'class="ytfirst" href="https://www.youtube.com/@good-house1"' in FC)
-    for _tool in ['land-check.html', 'rural-tax.html', 'cost-calc.html', 'solar-check.html', 'guide-return-farm.html']:
+    for _tool in ['land-check.html', 'rural-tax.html', 'cost-calc.html', 'guide-return-farm.html']:
         check('농지 가이드 → %s 링크' % _tool, ('%s/%s' % (SITE, _tool)) in FC)
     check('농지 가이드 → 매물찾기(사이트 루트) 링크', ('href="%s/"' % SITE) in FC)
     check('농지 가이드 h1', '<h1>문경 청산공인중개사사무소</h1>' in FC)
@@ -781,23 +731,23 @@ if os.path.exists(fc_path):
 NEWS = 'https://page.stibee.com/subscriptions/537100'
 check('첫 화면 무료 정보 받기 배너(href/target/rel/문구)',
       ('<a class="newsbanner" href="%s" target="_blank" rel="noopener"' % NEWS) in SRC
-      and 'aria-label="문경 시골살이·태양광 무료 정보 받기 (새 창)"' in SRC
-      and '<b>문경 시골살이·태양광 무료 정보 받기</b>' in SRC
+      and 'aria-label="문경 시골살이 무료 정보 받기 (새 창)"' in SRC
+      and '<b>문경 시골살이 무료 정보 받기</b>' in SRC
       and '<span class="go" aria-hidden="true">무료 정보 받기 →</span>' in SRC
       and '<span class="ico" aria-hidden="true">✉️</span>' in SRC)
-check('첫 화면 소식지 배너는 인피드 마지막 순서(가이드·도구 4종 뒤)',
+check('첫 화면 소식지 배너는 인피드 마지막 순서(가이드·도구 3종 뒤)',
       0 <= body.find('<div id="promos" hidden>') < body.find('guide-return-farm.html')
       < body.find('cost-calc.html') < body.find('land-check.html') < body.find('rural-tax.html')
-      < body.find('solar-check.html') < body.find('<a class="newsbanner"') < body.find('<section id="videos"'))
+      < body.find('<a class="newsbanner"') < body.find('<section id="videos"'))
 check('첫 화면 무료 정보 받기 링크 2곳(배너·하단 안내)',
       SRC.count(NEWS) >= 2
       and ('>무료 정보 받기</a>' in SRC)
-      and ('<b>문경 시골살이·태양광 무료 정보 받기</b>' in SRC),
+      and ('<b>문경 시골살이 무료 정보 받기</b>' in SRC),
       str(SRC.count(NEWS)))
 check('첫 화면 구독하기·소식지 구독 문구 없음(유튜브 구독자 표기는 유지)',
       '구독하기' not in SRC and '소식지 구독' not in SRC and '무료 소식지' not in SRC
       and '구독자 3.12K' in SRC)
-for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
+for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
     check(_fn + ' 존재(소식지 검사)', os.path.exists(_fn))
     if not os.path.exists(_fn):
         continue
@@ -838,7 +788,7 @@ check('귀농귀촌 가이드 CTA 순서: 유튜브 최우선 → 소식지 마�
       0 <= _gf_pdf.find('class="yt"') < _gf_pdf.find('class="pdf"') < _gf_pdf.find('class="news"'))
 
 # 12) 블루 & 화이트 톤 개편 (2026-12-20): 밝은 화이트·쿨그레이 고정 + 로열 블루 포인트
-for _fn in ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
+for _fn in ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
     _s = open(_fn, encoding='utf-8').read()
     check(_fn + ' 다크모드(prefers-color-scheme: dark) 블록 없음', 'prefers-color-scheme' not in _s)
     check(_fn + ' color-scheme light 고정', '<meta name="color-scheme" content="light">' in _s and 'html{color-scheme:light}' in _s)
@@ -877,7 +827,7 @@ check('인피드 도구 카드 블루 포인트(원쪽 5px 블루·원형 화살
       and 'border-radius:99px;background:var(--forest);color:#FFFFFF}' in SRC)
 check('유튜브 영상 썸네일 폴백도 블루 그라디언트(#1E40AF→#1D4ED8)',
       'background:linear-gradient(140deg,#1E40AF,#1D4ED8 70%)' in SRC)
-for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'solar-check.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
+for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
     _s = open(_fn, encoding='utf-8').read()
     check(_fn + ' 헤더 블루 그라디언트 + 하단 바 블루/연한블루',
           'linear-gradient(160deg,var(--forest) 0%, var(--forest2) 100%)' in _s
