@@ -13,12 +13,13 @@
 | `guide-return-farm.html` | 문경시 귀농귀촌 지원금 총정리 2026 가이드 (정착지원·맞춤형 주택수리·빈집정비·창업자금·전입혜택·농기계 임대 표 + 조건 체크 + FAQ 10문항, 정적 1페이지, 2026-12-19 라이브 배포). 원본은 `mini-apps/cheongsan-return-farm/guide-return-farm.html`, 테스트용 미니앱 `0436ba98-36aa-4972-abaf-7985a7d77521`·아이콘 🏡 |
 | `guide-farmland-cert.html` | 농지취득자격증명(농취증) · 농지대장 완벽 가이드 2026 (주말·체험영농 vs 농업경영 비교·처리 기간 4·7·14일·농지대장 60일 변경신고·과태료·계약 전 주의사항·상황별 준비사항 체크·FAQ 6문항, 정적 1페이지, 2026-12-22 라이브 배포). 원본은 `mini-apps/cheongsan-listings/guide-farmland-cert.html`, 테스트용 미니앱 `fd5e0481-114b-444f-a03b-1b5b86e94820`·아이콘 🌾 |
 | `checklist-return-farm.pdf` | **무료 현장 체크리스트 20선 PDF** (A4 4쪽, 2,679,091바이트, 2026-12-21 라이브 배포). 원본은 `docs/문경_시골집_매수전_현장체크리스트_20선_무료판.pdf`(제작 소스 `work/digital-products/free.html`·`build.py`). 주소 `https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf` |
+| `checklist-farm-shelter.pdf` | **무료 체크리스트 2호 — 농막·체류형 쉼터 설치·신고 20선 PDF** (A4 4쪽, 2,958,687바이트, 2026-12-23 라이브 배포). 원본은 `docs/문경_농막_체류형쉼터_설치신고_체크리스트_무료판.pdf`(제작 소스 `work/digital-products/farm-shelter-free.html`·`build_farm_shelter.py`). 주소 `https://xn--2q1b16p6rcca554m.com/checklist-farm-shelter.pdf` |
 | `template.html` | 화면 템플릿 (`__DATA__`, `__VIDS__`, `__JSONLD__`, `__FAQ_HTML__`, `__DESC__`, `__SITE__` 자리표시자) |
 | `build.py` | `data/*.tsv` + `data/videos.json` → `index.html` + `robots.txt` + `sitemap.xml` 생성 |
-| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 2종·무료 체크리스트 PDF·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2026-12-23: 410항목) |
+| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 2종·무료 체크리스트 PDF 2종·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2026-12-23: 414항목) |
 | `make_og.py` | 공유 미리보기·구조화 데이터용 `og-image.png`(1200×630) 생성 |
 | `robots.txt` | 전체 허용 + AI 크롤러(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended 등) 명시 허용 + sitemap 위치 |
-| `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `guide-return-farm.html` + `guide-farmland-cert.html` + `checklist-return-farm.pdf` **7개 URL** |
+| `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `guide-return-farm.html` + `guide-farmland-cert.html` + `checklist-return-farm.pdf` + `checklist-farm-shelter.pdf` **8개 URL** |
 | `data/*.tsv` | 매물 원본 수집분 (`매물번호\|제목\|유형\|지역\|전용면적\|거래\|가격\|방수`) |
 | `data/videos.json` | 유튜브 @good-house1 최근 29편 (제목·조회수·게시시점, 재생 불가 1편 제외) |
 
@@ -245,3 +246,10 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 - `🎬 유튜브 매물영상` 탭: 최근 29편, 큰 카드형(위에 가로 꽉 찬 16:9 썸네일 `i.ytimg.com/vi/{id}/hqdefault.jpg` + 반투명 ▶ 재생 배지, 아래 제목 16.5px·조회수/날짜), 모바일 1열·720px 이상 2열·980px 이상 3열. 영상 제목에 매물번호가 있으면 해당 매물과 연결
 - 하단 고정 바: 054-554-0089 / 010-7203-5990 (tel:)
 - **밝은 화이트 + 로열 블루 톤 고정**(2026-12-20) — 다크모드 설정에서도 같은 밝은 톤, `<html data-wide>`로 PC·태블릿 가변 레이아웃
+
+## 무료 체크리스트 2호 — 농막·체류형 쉼터 설치·신고 PDF (2026-12-23)
+- 주간 무료·유료 체크리스트 정기 발행 2회차. 무료판 PDF `docs/문경_농막_체류형쉼터_설치신고_체크리스트_무료판.pdf`(A4 4쪽, 2,958,687바이트)를 영문 파일명 **`checklist-farm-shelter.pdf`**로 사이트 루트에 복사·배포했습니다.
+- 내용: 2026년 12월 17일 시행 농지법 시행규칙 기준 농막(20㎡ 이하) vs 농촌체류형 쉼터(33㎡ 이하) 비교 + 설치 전 체크 20항목(입지·자격 / 규모·구조 / 도로·안전·설비 / 신고·등재·사후) + 신고 4단계 + 흔한 위반·철거 위험 사례 5개.
+- `guide-return-farm.html` 「이주 전에 무료로 해보는 진단기·계산기」 도구 목록(linkcard)에 **📋 무료 체크리스트 2호 · 농막·체류형 쉼터 설치·신고** 카드를 1호 체크리스트 카드 바로 뒤에 추가했습니다(다른 레이아웃·인피드·첫 화면 카드는 변경 없음). 원본 사본 `mini-apps/cheongsan-return-farm/guide-return-farm.html`도 동일하게 갱신.
+- `build.py` 사이트맵에 `checklist-farm-shelter.pdf`(priority 0.6·monthly) 추가 → **8개 URL**. `verify.py` 사이트맵 목록 8개로 갱신 + 11-9 체크리스트 2호 PDF 검사 4개 추가 → **414항목 ALL PASS** (`receipts/2026-12-23-farm-shelter-2nd/verify.txt`).
+- 유료판 `docs/문경_농막_체류형쉼터_설치신고_실전패키지_유료판.pdf`(A4 14쪽) + 엑셀 `docs/농막_체류형쉼터_예산_및_인허가_점검표.xlsx`(시트 2개)를 함께 제작했고, 크몽 업로드 대기 패키지는 `work/kmong/2nd-farm-shelter/`(사업자 인증 PENDING으로 등록 시도 안 함).

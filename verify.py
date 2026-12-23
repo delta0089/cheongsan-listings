@@ -232,11 +232,11 @@ if os.path.exists('sitemap.xml'):
         root = ET.fromstring(open('sitemap.xml', encoding='utf-8').read())
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         locs = [u.find(ns + 'loc').text for u in root.findall(ns + 'url')]
-        check('sitemap XML 파싱 + 루트·계산기·진단기 3개·가이드 2개·무료 체크리스트 PDF(7개 URL)',
+        check('sitemap XML 파싱 + 루트·계산기·진단기 3개·가이드 2개·무료 체크리스트 PDF 2종(8개 URL)',
               locs == [SITE + '/', SITE + '/cost-calc.html', SITE + '/land-check.html',
                        SITE + '/rural-tax.html',
                        SITE + '/guide-return-farm.html', SITE + '/guide-farmland-cert.html',
-                       SITE + '/checklist-return-farm.pdf'], str(locs))
+                       SITE + '/checklist-return-farm.pdf', SITE + '/checklist-farm-shelter.pdf'], str(locs))
     except Exception as e:
         check('sitemap XML 파싱', False, str(e))
 
@@ -786,6 +786,21 @@ check('귀농귀촌 가이드 도구 목록에도 체크리스트 PDF 카드(lin
       and _gf_pdf.count(PDF_URL) >= 2, '%d곳' % _gf_pdf.count(PDF_URL))
 check('귀농귀촌 가이드 CTA 순서: 유튜브 최우선 → 소식지 마지막 유지',
       0 <= _gf_pdf.find('class="yt"') < _gf_pdf.find('class="pdf"') < _gf_pdf.find('class="news"'))
+
+# 11-9) 무료 체크리스트 2호 — 농막·체류형 쉼터 PDF 배포 (2026-12-23)
+PDF2_URL = SITE + '/checklist-farm-shelter.pdf'
+_pdf2_ok = os.path.exists('checklist-farm-shelter.pdf')
+check('무료 체크리스트 2호 PDF 파일(checklist-farm-shelter.pdf) 존재·PDF 헤더·크기',
+      _pdf2_ok and os.path.getsize('checklist-farm-shelter.pdf') > 500000
+      and open('checklist-farm-shelter.pdf', 'rb').read(5) == b'%PDF-',
+      '%d bytes' % (os.path.getsize('checklist-farm-shelter.pdf') if _pdf2_ok else 0))
+check('귀농귀촌 가이드 도구 목록에 체크리스트 2호 PDF 카드(linkcard)',
+      ('<a class="linkcard" href="%s" target="_blank" rel="noopener">' % PDF2_URL) in _gf_pdf
+      and 'checklist-return-farm.pdf' in _gf_pdf and _gf_pdf.count(PDF2_URL) >= 1,
+      '%d곳' % _gf_pdf.count(PDF2_URL))
+check('귀농귀촌 가이드 체크리스트 2호 카드 문구', '무료 체크리스트 2호' in _gf_pdf and '농막·체류형 쉼터' in _gf_pdf)
+check('사이트맵에 체크리스트 2호 PDF 포함',
+      ('<loc>%s</loc>' % PDF2_URL) in open('sitemap.xml', encoding='utf-8').read())
 
 # 12) 블루 & 화이트 톤 개편 (2026-12-20): 밝은 화이트·쿨그레이 고정 + 로열 블루 포인트
 for _fn in ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
