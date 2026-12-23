@@ -209,6 +209,10 @@
 - 매물 데이터(`data/*.tsv`) 안의 매물 설명(예: '계획관리지역 전 건축 태양광발전소 등 다용도')은 매물 원문이라 그대로 두었습니다.
 - `verify.py`는 태양광 진단기 제거·사이트 파일에 solar-check/태양광 문구 없음 검사로 바꿔 **410항목 ALL PASS**.
 - Google Drive `물건사진` > `링크모음`의 `청산공인_전체_링크모음.txt`(fileId `13TLslc8ENRJ-g-UtfLtOpWtZTWMPH5ek`)와 Google 문서 `청산공인 전체 링크 모음`(docId `1_sg6E6VvxVYz_9ibQiUBCniecgz0bbLkUAPxkF8aMR4`)에서 태양광 진단기 항목·태양광 문구 제거(진단기 3종).
+- GitHub 커밋 **`a1c624d`**(브라우저 Upload files 8파일: index·template·guide 2종·sitemap·build.py·verify.py·README) + **`ecfdf3a`**(solar-check.html 삭제). 라이브 `https://xn--2q1b16p6rcca554m.com/` HTTP 200·로컬 SHA-256 `344c314f…` 일치, `/sitemap.xml` 7개 URL 200, `/solar-check.html` **404**, `/guide-return-farm.html`·`/guide-farmland-cert.html` 200(태양광 링크 0). GitHub Pages 빌드 완료(`ecfdf3a`).
+- 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) `mini-app update`·pull 바이트 일치(165,529바이트). 가이드 테스트용 미니앱 `0436ba98…`(귀농귀촌 가이드)·`fd5e0481…`(농지 가이드)에도 태양광 카드가 빠진 같은 원본을 반영. 원본 `mini-apps/cheongsan-return-farm/guide-return-farm.html`·`work/guide-farmland-test/index.html`도 동기화.
+- Google Drive `링크모음`의 txt는 같은 fileId(`13TLslc8ENRJ-g-UtfLtOpWtZTWMPH5ek`) 내용만 교체(`gog drive upload --replace`는 런타임 차단(403 upload/v2)으로 `gog drive sync push` 사용, 버전 8·4,565바이트·로컬과 SHA-256 일치). Google 문서는 `docs delete`(1329~1425)·`find-replace`로 정리(태양광·solar-check 0, 링크 목록에서 solar-check URL 제거).
+- 참고: 태양광 진단기 미니앱 `ab1b8198-3084-4c27-9f07-b0938bd87c06`(☀️)은 탭에 남아 있음(삭제는 대용님 결정). 스티비 구독 페이지 자체 제목(`문경 시골살이 태양광 구독하기`)도 스티비 쪽이라 그대로.
 
 ## 다시 만들기
 ```bash
