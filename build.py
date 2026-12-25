@@ -227,7 +227,8 @@ open(os.path.join(BASE, "index.html"), "w", encoding="utf-8").write(out)
 # ---------------------------------------------------------------- robots.txt / sitemap.xml
 # cost-calc.html(매매 부대비용 계산기)·land-check.html(농지 건축 가능성 진단기)·
 # rural-tax.html(농어촌주택 비과세 진단기)·
-# guide-return-farm.html(문경 귀농귀촌 지원금 총정리 가이드)·guide-farmland-cert.html(농지취득자격증명·농지대장 완벽 가이드)과
+# guide-return-farm.html(문경 귀농귀촌 지원금 총정리 가이드)·guide-farmland-cert.html(농지취득자격증명·농지대장 완벽 가이드)·
+# guide-vacant-house.html(문경 빈집·시골집 혜택 쉬운 정리, 2026-12-25)과
 # checklist-return-farm.pdf(무료 현장 체크리스트 20선 PDF, 2026-12-21)·
 # checklist-farm-shelter.pdf(무료 체크리스트 2호 농막·체류형 쉼터 PDF, 2026-12-23)는
 # 손으로 쓴 정적 파일입니다(build.py가 만들지 않음). 사이트맵에는 루트와 함께 그 주소를 넣습니다.
@@ -298,6 +299,12 @@ SITEMAP = f"""<?xml version="1.0" encoding="UTF-8"?>
   </url>
   <url>
     <loc>{SITE}/guide-farmland-cert.html</loc>
+    <lastmod>{TODAY}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>{SITE}/guide-vacant-house.html</loc>
     <lastmod>{TODAY}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

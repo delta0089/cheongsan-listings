@@ -232,10 +232,11 @@ if os.path.exists('sitemap.xml'):
         root = ET.fromstring(open('sitemap.xml', encoding='utf-8').read())
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         locs = [u.find(ns + 'loc').text for u in root.findall(ns + 'url')]
-        check('sitemap XML 파싱 + 루트·계산기·진단기 3개·가이드 2개·무료 체크리스트 PDF 2종(8개 URL)',
+        check('sitemap XML 파싱 + 루트·계산기·진단기 3개·가이드 3개·무료 체크리스트 PDF 2종(9개 URL)',
               locs == [SITE + '/', SITE + '/cost-calc.html', SITE + '/land-check.html',
                        SITE + '/rural-tax.html',
                        SITE + '/guide-return-farm.html', SITE + '/guide-farmland-cert.html',
+                       SITE + '/guide-vacant-house.html',
                        SITE + '/checklist-return-farm.pdf', SITE + '/checklist-farm-shelter.pdf'], str(locs))
     except Exception as e:
         check('sitemap XML 파싱', False, str(e))
@@ -329,8 +330,8 @@ check('인피드 블록 CSS(전체 폭 + 620px 이상 2열 쌍)',
 check('인피드 블록 4개(가이드 · 도구쌍1 · 도구쌍2 · 소식지)',
       body.count('class="infeed ') == 4 and body.count('data-infeed=') == 4,
       '%d개' % body.count('data-infeed='))
-check('인피드 순서: 🏡 가이드 → 🌾 농지 가이드 → 🧾 cost-calc·🌾 land-check → 💸 rural-tax → ✉️ 소식지',
-      0 <= body.find('guide-return-farm.html') < body.find('guide-farmland-cert.html') < body.find('cost-calc.html') < body.find('land-check.html')
+check('인피드 순서: 🏡 가이드 → 🌾 농지 가이드 → 🏚️ 빈집 가이드 → 🧾 cost-calc·🌾 land-check → 💸 rural-tax → ✉️ 소식지',
+      0 <= body.find('guide-return-farm.html') < body.find('guide-farmland-cert.html') < body.find('guide-vacant-house.html') < body.find('cost-calc.html') < body.find('land-check.html')
       < body.find('rural-tax.html') < body.find('<a class="newsbanner"'))
 check('인피드 JS: 매물 2건(3열은 3건)마다 끼워 넣기',
       'const promoStep = () => (mq3 && mq3.matches) ? 3 : 2;' in SRC
@@ -347,10 +348,15 @@ check('첫 화면 도구 카드: 🌾 농지취득자격증명 · 농지대장 �
       and '<b>농지취득자격증명 · 농지대장 완벽 가이드</b>' in body
       and '<small>주말농장 1,000㎡ · 처리 기간 4·7·14일 · 60일 변경신고</small>' in body
       and '<span class="ico" aria-hidden="true">🌾</span>' in body)
-check('첫 화면 농지 가이드 카드 위치: 가이드 → 체크리스트 PDF → 농지 가이드 → 도구',
+check('첫 화면 농지 가이드 카드 위치: 가이드 → 체크리스트 PDF → 농지 가이드 → 빈집 가이드 → 도구',
       0 <= body.find('<nav class="infeed pair" data-infeed="guide"')
       < body.find('guide-return-farm.html') < body.find('/checklist-return-farm.pdf')
-      < body.find('guide-farmland-cert.html') < body.find('cost-calc.html'))
+      < body.find('guide-farmland-cert.html') < body.find('guide-vacant-house.html') < body.find('cost-calc.html'))
+check('첫 화면 도구 카드: 🏚️ 문경 빈집·시골집 혜택 쉬운 정리 → guide-vacant-house.html',
+      ('<a class="calcbanner feat wide" href="%s/guide-vacant-house.html"' % SITE) in body
+      and '<b>문경 빈집·시골집 혜택 쉬운 정리</b>' in body
+      and '<small>저금리 대출 최대 2억 5,000만원 · 철거 보조금 · 2주택 예외 · 50대도 쉬워요</small>' in body
+      and '<span class="ico" aria-hidden="true">🏚️</span>' in body)
 for _href, _ico, _label, _sub in [
     ('cost-calc.html', '🧾', '매매 부대비용 계산기', '취득세·중개보수·법무사비용 1분 계산'),
     ('land-check.html', '🌾', '농지 건축 가능성 진단기', '내 땅 건축 가능성·필요 인허가 1분 진단'),
@@ -361,8 +367,8 @@ for _href, _ico, _label, _sub in [
           and ('<b>%s</b>' % _label) in body
           and ('<small>%s</small>' % _sub) in body
           and ('<span class="ico" aria-hidden="true">%s</span>' % _ico) in body)
-check('첫 화면 도구·체크리스트 배너 6개(가이드 2 + 도구 3 + 체크리스트 PDF 1, 중복 없음)',
-      body.count('<a class="calcbanner') == 6 and body.count('<a class="calcbanner"') == 3,
+check('첫 화면 도구·체크리스트 배너 7개(가이드 3 + 도구 3 + 체크리스트 PDF 1, 중복 없음)',
+      body.count('<a class="calcbanner') == 7 and body.count('<a class="calcbanner"') == 3,
       '전체 %d개 / 도구 %d개' % (body.count('<a class="calcbanner'), body.count('<a class="calcbanner"')))
 
 # 11) 부동산 매매 부대비용 1분 계산기 cost-calc.html
@@ -569,7 +575,7 @@ _site_chrome = SRC.split('<script>', 1)[0]
 check('첫 화면(매물 데이터 제외) solar-check·태양광 문구 없음',
       'solar-check' not in SRC and '태양광' not in _site_chrome)
 for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html',
-            'guide-farmland-cert.html', 'sitemap.xml', 'robots.txt']:
+            'guide-farmland-cert.html', 'guide-vacant-house.html', 'sitemap.xml', 'robots.txt']:
     _g = open(_fn, encoding='utf-8').read()
     check(_fn + ' 에 solar-check 링크·태양광 안내 없음', 'solar-check' not in _g and '태양광' not in _g)
 for _fn in ['template.html', 'build.py']:
@@ -727,6 +733,103 @@ if os.path.exists(fc_path):
         check('농지 가이드 본문 FAQ <details> 수 일치', FC.count('<details') == len(_fq), '%d개' % FC.count('<details'))
     check('농지 가이드 구독 문구 없음(무료 정보 받기로 통일)', '구독' not in FC and '무료 정보 받기' in FC)
 
+# 11-6c) 문경 빈집·시골집 혜택 쉬운 정리 guide-vacant-house.html (2026-12-25, 3회차 쉬운 버전)
+vh_path = 'guide-vacant-house.html'
+vh_img = 'guide-vacant-house-summary.png'
+VH_TITLE = '문경 빈집·시골집 혜택 쉬운 정리 — 대출·철거보조금·2주택 예외 2026~2027 | 문경 청산공인중개사사무소'
+check('guide-vacant-house.html 존재', os.path.exists(vh_path))
+check('빈집 가이드 요약표 이미지(guide-vacant-house-summary.png) 존재·PNG 헤더·크기',
+      os.path.exists(vh_img) and os.path.getsize(vh_img) > 50000
+      and open(vh_img, 'rb').read(8) == b'\x89PNG\r\n\x1a\n',
+      '%d bytes' % (os.path.getsize(vh_img) if os.path.exists(vh_img) else 0))
+if os.path.exists(vh_path):
+    VH = open(vh_path, encoding='utf-8').read()
+    check('빈집 가이드 title', ('<title>%s</title>' % VH_TITLE) in VH)
+    check('빈집 가이드 canonical', ('<link rel="canonical" href="%s/guide-vacant-house.html">' % SITE) in VH)
+    _vd = re.search(r'<meta name="description" content="([^"]*)"', VH)
+    check('빈집 가이드 meta description(50~170자)', bool(_vd) and 50 <= len(_vd.group(1)) <= 170,
+          '%d자' % (len(_vd.group(1)) if _vd else 0))
+    check('빈집 가이드 OG 태그', all(x in VH for x in ['property="og:title"', 'property="og:description"',
+          'property="og:url"', 'property="og:image"', 'name="twitter:card"'])
+          and ('property="og:url" content="%s/guide-vacant-house.html"' % SITE) in VH
+          and ('property="og:image" content="%s/og-image.png"' % SITE) in VH)
+    vh_nc = re.sub(r'<!--.*?-->', '', VH, flags=re.S)
+    vhloads = re.findall(r'\b(?:src|href)\s*=\s*"([^"$]+)"', vh_nc)
+    # 문경시청 공고·경북 주거복지시스템·RAISE(공식 출처)로 나가는 <a> 링크는 허용
+    vh_src = ('https://www.gbmg.go.kr/', 'https://gbhome.kr/', 'https://www.raise.go.kr/')
+    vh_bad = [u for u in vhloads if re.match(r'(https?:)?//', u)
+              and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT) + vh_src)]
+    vhscript = [sc for sc in re.findall(r'<script[^>]*\bsrc\s*=\s*"([^"]+)"', vh_nc) if sc != ADS_SCRIPT]
+    check('빈집 가이드 외부 CSS/JS/이미지 로드 없음(애드센스 코드·출처 링크 제외)', not vh_bad and not vhscript, str(vh_bad) + str(vhscript))
+    check('빈집 가이드 애드센스 코드 스니펫(head)', ('<script async src="%s" crossorigin="anonymous"></script>' % ADS_SCRIPT) in VH.split('</head>', 1)[0])
+    check('빈집 가이드 애드센스 메타 google-adsense-account', ('<meta name="google-adsense-account" content="%s">' % ADS_CLIENT) in VH)
+    check('빈집 가이드 애드센스 자리 주석 2곳', VH.count('Google AdSense 광고 자리') == 2)
+    check('빈집 가이드 tel: 링크', 'tel:054-554-0089' in VH)
+    check('빈집 가이드 유튜브 @good-house1 링크', 'https://www.youtube.com/@good-house1' in VH)
+    check('빈집 가이드 첫 화면 상단 유튜브 버튼', 'class="ytfirst" href="https://www.youtube.com/@good-house1"' in VH)
+    for _tool in ['land-check.html', 'rural-tax.html', 'cost-calc.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
+        check('빈집 가이드 → %s 링크' % _tool, ('%s/%s' % (SITE, _tool)) in VH)
+    check('빈집 가이드 → 매물찾기(사이트 루트) 링크', ('href="%s/"' % SITE) in VH)
+    check('빈집 가이드 → 체크리스트 PDF 링크', ('%s/checklist-return-farm.pdf' % SITE) in VH)
+    check('빈집 가이드 h1', '<h1>문경 청산공인중개사사무소</h1>' in VH)
+    check('빈집 가이드 요약표 이미지 본문 삽입(figure.sumfig·alt·크기)',
+          '<figure class="sumfig">' in VH
+          and '<img src="guide-vacant-house-summary.png"' in VH
+          and 'width="1080"' in VH and 'height="1460"' in VH
+          and 'alt="문경 귀농·귀촌 시골집·빈집 혜택 한눈에 보기 요약표' in VH)
+    check('빈집 가이드 요약표 원본 크게 보기 링크',
+          ('href="%s/guide-vacant-house-summary.png"' % SITE) in VH)
+    check('빈집 가이드 요약표 위치: 유튜브 버튼 다음·목차 앞',
+          0 <= VH.find('class="ytfirst"') < VH.find('<figure class="sumfig">') < VH.find('class="quicknav"'))
+    for _t in ['2억 5,000만원', '1억 5,000만원', '연 <b>2.0%</b>', '청년', '<b>1.5%</b>', '150㎡(약 45평)',
+               '280만원', '3개월 안에 전입', '2년 거주', '4채', '1~2월', '중복 지원이 되지 않습니다',
+               'RAISE', '빈집애', '1세대 2주택', '전입신고',
+               '300만원', '1,600만원', '3년 이상 공공용지',
+               '2027년 1월 4일', '054-550-6645',
+               '등기부등본', '상속', '공유', '건축물대장', '위반건축물', '차량 진입 도로', '농지취득자격증명(농취증)']:
+        check('빈집 가이드 쉬운 핵심 문구: ' + _t, _t in VH)
+    check('빈집 가이드 쉬운 버전: 어려운 행정 숫자 빼기(331호·260호·연계사업·이행강제금 없음)',
+          '331호' not in VH and '260호' not in VH and '연계사업' not in VH and '이행강제금' not in VH)
+    check('빈집 가이드 50대 이상 읽기 편한 큰 글씨 보정',
+          '.pcard .rows > div{font-size:15.5px' in VH and 'body{font-size:17px' in VH)
+    _vb = re.findall(r'<script type="application/ld\+json">(.*?)</script>', VH, re.S)
+    _vld = {}
+    if _vb:
+        try:
+            _vld = json.loads(_vb[0])
+        except Exception as e:
+            check('빈집 가이드 JSON-LD 파싱', False, str(e))
+    _vgraph = _vld.get('@graph') or []
+    _vart = [n for n in _vgraph if n.get('@type') == 'Article']
+    _vfaq = [n for n in _vgraph if n.get('@type') == 'FAQPage']
+    check('빈집 가이드 Article + FAQPage JSON-LD', len(_vb) == 1 and len(_vart) == 1 and len(_vfaq) == 1,
+          '%d/%d/%d' % (len(_vb), len(_vart), len(_vfaq)))
+    if _vart:
+        check('빈집 가이드 Article headline·날짜·작성자',
+              '빈집' in (_vart[0].get('headline') or '') and '쉬운' in (_vart[0].get('headline') or '')
+              and _vart[0].get('datePublished') == '2026-12-25'
+              and (_vart[0].get('author') or {}).get('name') == '박대용')
+    if _vfaq:
+        _vq = _vfaq[0].get('mainEntity') or []
+        _vbody = VH.split('<body>', 1)[1].split('</body>')[0]
+        _vtext = re.sub(r'\s+', ' ', htmllib.unescape(re.sub(r'<[^>]+>', ' ', _vbody))).strip()
+        _vt = re.sub(r'\s+', '', _vtext).replace('㎡', '제곱미터')
+        _vmiss = []
+        for item in _vq:
+            if re.sub(r'\s+', '', item.get('name', '')).replace('㎡', '제곱미터') not in _vt:
+                _vmiss.append('질문:' + item.get('name', '')[:20])
+            if re.sub(r'\s+', '', (item.get('acceptedAnswer') or {}).get('text', '')).replace('㎡', '제곱미터') not in _vt:
+                _vmiss.append('답변:' + item.get('name', '')[:20])
+        check('빈집 가이드 FAQ 본문 일치(6문항)', not _vmiss and len(_vq) == 6, str(_vmiss[:3]))
+        check('빈집 가이드 본문 FAQ <details> 수 일치', VH.count('<details') == len(_vq), '%d개' % VH.count('<details'))
+    check('빈집 가이드 스티비 링크·언급 0건(2026-12-25 중단 지시)',
+          'stibee' not in VH.lower() and '스티비' not in VH)
+    check('빈집 가이드 구독하기·구독 문구 없음 + 무료 정보 받기 사용',
+          '구독' not in VH and '무료 정보 받기' in VH)
+    check('빈집 가이드 CTA 순서: 유튜브 최우선 → 매물찾기 → 체크리스트 PDF → 전화',
+          0 <= VH.find('class="yt"') < VH.find('class="site"') < VH.find('class="pdf"') < VH.find('class="tel2"')
+          and 'class="news"' not in VH)
+
 # 11-7) 스티비 무료 정보 받기 창구 (2026-12-20, 2026-12-21 '무료 정보 받기' 문구 통일)
 NEWS = 'https://page.stibee.com/subscriptions/537100'
 check('첫 화면 무료 정보 받기 배너(href/target/rel/문구)',
@@ -803,7 +906,7 @@ check('사이트맵에 체크리스트 2호 PDF 포함',
       ('<loc>%s</loc>' % PDF2_URL) in open('sitemap.xml', encoding='utf-8').read())
 
 # 12) 블루 & 화이트 톤 개편 (2026-12-20): 밝은 화이트·쿨그레이 고정 + 로열 블루 포인트
-for _fn in ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
+for _fn in ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html', 'guide-vacant-house.html']:
     _s = open(_fn, encoding='utf-8').read()
     check(_fn + ' 다크모드(prefers-color-scheme: dark) 블록 없음', 'prefers-color-scheme' not in _s)
     check(_fn + ' color-scheme light 고정', '<meta name="color-scheme" content="light">' in _s and 'html{color-scheme:light}' in _s)
@@ -842,7 +945,7 @@ check('인피드 도구 카드 블루 포인트(원쪽 5px 블루·원형 화살
       and 'border-radius:99px;background:var(--forest);color:#FFFFFF}' in SRC)
 check('유튜브 영상 썸네일 폴백도 블루 그라디언트(#1E40AF→#1D4ED8)',
       'background:linear-gradient(140deg,#1E40AF,#1D4ED8 70%)' in SRC)
-for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
+for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html', 'guide-vacant-house.html']:
     _s = open(_fn, encoding='utf-8').read()
     check(_fn + ' 헤더 블루 그라디언트 + 하단 바 블루/연한블루',
           'linear-gradient(160deg,var(--forest) 0%, var(--forest2) 100%)' in _s

@@ -12,14 +12,16 @@
 | `rural-tax.html` | 농어촌주택 양도세 비과세 1분 진단기 (조세특례제한법 제99조의4·제71조의2, 정적 1페이지, 2026-12-19 추가). 원본은 `mini-apps/cheongsan-rural-tax/rural-tax.html`, 미니앱 `ae26bd8c-5ca0-4a6f-9803-a82b9bbc2b01`·아이콘 💸 |
 | `guide-return-farm.html` | 문경시 귀농귀촌 지원금 총정리 2026 가이드 (정착지원·맞춤형 주택수리·빈집정비·창업자금·전입혜택·농기계 임대 표 + 조건 체크 + FAQ 10문항, 정적 1페이지, 2026-12-19 라이브 배포). 원본은 `mini-apps/cheongsan-return-farm/guide-return-farm.html`, 테스트용 미니앱 `0436ba98-36aa-4972-abaf-7985a7d77521`·아이콘 🏡 |
 | `guide-farmland-cert.html` | 농지취득자격증명(농취증) · 농지대장 완벽 가이드 2026 (주말·체험영농 vs 농업경영 비교·처리 기간 4·7·14일·농지대장 60일 변경신고·과태료·계약 전 주의사항·상황별 준비사항 체크·FAQ 6문항, 정적 1페이지, 2026-12-22 라이브 배포). 원본은 `mini-apps/cheongsan-listings/guide-farmland-cert.html`, 테스트용 미니앱 `fd5e0481-114b-444f-a03b-1b5b86e94820`·아이콘 🌾 |
+| `guide-vacant-house.html` | 문경 빈집·시골집 혜택 쉬운 정리 2026~2027 (50대 이상도 이해하기 쉽게 짧게 줄인 3회차 쉬운 버전 — 농촌주택개량 대출·2주택 예외·철거 보조금·주민공람·계약 전 확인 4가지, 큰 글씨 요약표 이미지, FAQ 6문항, 스티비 링크 0건, 정적 1페이지, 2026-12-25 라이브 배포). 원본 `work/blog-round3/guide-vacant-house-easy.html`(빌드 `work/blog-round3/build_guide_easy.py`), 테스트용 미니앱 `c19db746-e482-483b-8e74-905ea32da379`·아이콘 🏚️ |
+| `guide-vacant-house-summary.png` | 빈집 가이드 한눈에 보기 요약표 이미지(1080×1460, `downloads/blog-round3/문경_귀농귀촌_빈집_혜택_요약표.png`를 영문 파일명으로 복사) — `guide-vacant-house.html` 본문 상단·`og:image` 아님 |
 | `checklist-return-farm.pdf` | **무료 현장 체크리스트 20선 PDF** (A4 4쪽, 2,679,091바이트, 2026-12-21 라이브 배포). 원본은 `docs/문경_시골집_매수전_현장체크리스트_20선_무료판.pdf`(제작 소스 `work/digital-products/free.html`·`build.py`). 주소 `https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf` |
 | `checklist-farm-shelter.pdf` | **무료 체크리스트 2호 — 농막·체류형 쉼터 설치·신고 20선 PDF** (A4 4쪽, 2,958,687바이트, 2026-12-23 라이브 배포). 원본은 `docs/문경_농막_체류형쉼터_설치신고_체크리스트_무료판.pdf`(제작 소스 `work/digital-products/farm-shelter-free.html`·`build_farm_shelter.py`). 주소 `https://xn--2q1b16p6rcca554m.com/checklist-farm-shelter.pdf` |
 | `template.html` | 화면 템플릿 (`__DATA__`, `__VIDS__`, `__JSONLD__`, `__FAQ_HTML__`, `__DESC__`, `__SITE__` 자리표시자) |
 | `build.py` | `data/*.tsv` + `data/videos.json` → `index.html` + `robots.txt` + `sitemap.xml` 생성 |
-| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 2종·무료 체크리스트 PDF 2종·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2026-12-23: 414항목) |
+| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 3종·무료 체크리스트 PDF 2종·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2026-12-25: 485항목) |
 | `make_og.py` | 공유 미리보기·구조화 데이터용 `og-image.png`(1200×630) 생성 |
 | `robots.txt` | 전체 허용 + AI 크롤러(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended 등) 명시 허용 + sitemap 위치 |
-| `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `guide-return-farm.html` + `guide-farmland-cert.html` + `checklist-return-farm.pdf` + `checklist-farm-shelter.pdf` **8개 URL** |
+| `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `guide-return-farm.html` + `guide-farmland-cert.html` + `guide-vacant-house.html` + `checklist-return-farm.pdf` + `checklist-farm-shelter.pdf` **9개 URL** |
 | `data/*.tsv` | 매물 원본 수집분 (`매물번호\|제목\|유형\|지역\|전용면적\|거래\|가격\|방수`) |
 | `data/videos.json` | 유튜브 @good-house1 최근 29편 (제목·조회수·게시시점, 재생 불가 1편 제외) |
 
@@ -229,6 +231,17 @@
 - Google Drive `링크모음`의 txt는 같은 fileId(`13TLslc8ENRJ-g-UtfLtOpWtZTWMPH5ek`) 내용만 교체(`gog drive upload --replace`는 런타임 차단(403 upload/v2)으로 `gog drive sync push` 사용, 버전 8·4,565바이트·로컬과 SHA-256 일치). Google 문서는 `docs delete`(1329~1425)·`find-replace`로 정리(태양광·solar-check 0, 링크 목록에서 solar-check URL 제거).
 - 참고: 태양광 진단기 미니앱 `ab1b8198-3084-4c27-9f07-b0938bd87c06`(☀️)은 탭에 남아 있음(삭제는 대용님 결정). 스티비 구독 페이지 자체 제목(`문경 시골살이 태양광 구독하기`)도 스티비 쪽이라 그대로.
 
+## 문경 빈집·시골집 혜택 쉬운 정리 가이드 라이브 배포 (2026-12-25)
+- 3회차 가이드 **`guide-vacant-house.html`**을 대용님 지시(50대 이상도 이해하기 쉽게 짧고 보기 편한 쉬운 버전)대로 다듬어 `청산부동산.com`에 라이브 배포. 대용님이 `"청산이랑 유튜브에 올려"`로 승인.
+- 어려운 행정 숫자(331호·260호·연계사업 8종 등)는 빼고 핵심 5가지만 담았습니다: ① 농촌주택개량사업(신축·개축 최대 2억 5,000만원 / 리모델링 최대 1억 5,000만원 / 연 2.0%, 만 40세 미만 청년 1.5% / 연면적 150㎡(약 45평) 이하 / 취득세 최대 280만원 감면, 3개월 내 전입·2년 거주 / 2026년 문경 배정 4채, 매년 1~2월 공고 예상, 중복 지원 불가) ② 2주택자 예외(빈집애·RAISE 등록 농촌 빈집) ③ 빈집 철거 보조금(단순 300만원 / 3년 이상 공공용지 제공 시 1,600만원) ④ 문경시 빈집정비계획(안) 주민공람(~2027.1.4, 문경시청 건축과 054-550-6645) ⑤ 계약 전 꼭 볼 것 4가지(등기부등본 상속·공유, 건축물대장 위반·150㎡, 차량 진입 도로, 논·밭 농취증).
+- 본문 상단(유튜브 버튼 다음·목차 앞)에 **한눈에 보기 요약표 이미지** `guide-vacant-house-summary.png`(1080×1460, `downloads/blog-round3/문경_귀농귀촌_빈집_혜택_요약표.png` 복사) 삽입 + 원본 크게 보기 링크. 50대 이상 읽기 편하도록 큰 글씨 보정 CSS(`body 17px`, 표 내용 15.5px 등).
+- **스티비(stibee) 링크·언급 0건**(2026-12-25 중단 지시), **태양광 0건**, `구독하기` 0건 — CTA는 유튜브 최우선 → 매물찾기 → `📋 무료 정보 받기 — 현장 체크리스트 20선 PDF` → 전화.
+- 첫 화면 인피드 가이드 블록에 **🏚️ 문경 빈집·시골집 혜택 쉬운 정리** 카드 추가(`<a class="calcbanner feat wide" href="https://xn--2q1b16p6rcca554m.com/guide-vacant-house.html">`, 부제 "저금리 대출 최대 2억 5,000만원 · 철거 보조금 · 2주택 예외 · 50대도 쉬워요"). 순서: 🏡 귀농귀촌 → 📋 체크리스트 PDF → 🌾 농지 가이드 → 🏚️ 빈집 가이드 → 도구 4종 → ✉️ 소식지.
+- `build.py` 사이트맵에 `guide-vacant-house.html`(priority 0.8·monthly) 추가 → **9개 URL**. `verify.py` 11-6c 빈집 가이드 검사(쉬운 핵심 문구·요약표 이미지·FAQ 6문항 JSON-LD 일치·스티비 0건·큰 글씨) 추가 → **485항목 ALL PASS**.
+- GitHub 커밋 `(아래 결과 보고 참조)` — `guide-vacant-house.html`·`guide-vacant-house-summary.png`·`index.html`·`template.html`·`build.py`·`sitemap.xml`·`verify.py`·`README.md`. 라이브 `https://xn--2q1b16p6rcca554m.com/guide-vacant-house.html`·`/guide-vacant-house-summary.png`·`/`·`/sitemap.xml` HTTP 200 + 로컬 SHA-256 일치.
+- Google Search Console(`delta0089@gmail.com`, `https://청산부동산.com/`): `sitemap.xml` 재제출 + `guide-vacant-house.html` 색인 생성 요청.
+- 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) 새 `index.html`로 `mini-app update`, 테스트 미니앱 `c19db746-e482-483b-8e74-905ea32da379`(🏚️)도 쉬운 버전으로 `mini-app update`.
+
 ## 다시 만들기
 ```bash
 cd mini-apps/cheongsan-listings
@@ -255,7 +268,7 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 
 ## 화면
 - 상단 고정: 단지명·지역·매물번호 실시간 검색 + 종류 칩 7종(순서 2026-12-20: 전체 → 🎬 유튜브 매물영상 → 원룸·주택 → 아파트 → 전원·촌집 → 토지·임야 → 상가·점포, 기본 선택 전체) + 거래구분 칩
-- `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드·체크리스트 카드 5개와 소식지 배너가 인피드로 들어갑니다(2026-12-20 개편, 2026-12-21 체크리스트 PDF 배너 추가, 2026-12-23 태양광 항목 분리). 1·2열 화면은 매물 2건마다, 3열은 3건마다: [🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) · 📋 무료 현장 체크리스트 20선 PDF(`checklist-return-farm.pdf`)] → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`) → ✉️ 스티비 소식지 배너. 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시.
+- `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드·체크리스트 카드 5개와 소식지 배너가 인피드로 들어갑니다(2026-12-20 개편, 2026-12-21 체크리스트 PDF 배너 추가, 2026-12-23 태양광 항목 분리). 1·2열 화면은 매물 2건마다, 3열은 3건마다: [🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) · 📋 무료 현장 체크리스트 20선 PDF(`checklist-return-farm.pdf`) · 🌾 농지취득자격증명 가이드(`guide-farmland-cert.html`) · 🏚️ 문경 빈집·시골집 혜택 쉬운 정리(`guide-vacant-house.html`)] → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`) → ✉️ 스티비 소식지 배너. 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시.
 - 카드(2026-12-20 개편): 왼쪽에 거래 배지 · 유형 · 단지/제목(17px) · 지역·전용면적(평)·방수 · 가격(22px), 오른쪽에 `No. XXXXXX` 와 첫 번째 사진(120×90, `https://cjbds.com/data/file/land/thumb/163x121_90/<파일명>`, `referrerpolicy="no-referrer"`, `loading="lazy"`). 사진이 없거나 못 불러오면(`onerror`) 종류별 아이콘으로 깔끔하게 대체(`.pthumb.noimg`). 아래 `전화 문의` / `상세보기` (13.5px).
 - `🎬 유튜브 매물영상` 탭: 최근 29편, 큰 카드형(위에 가로 꽉 찬 16:9 썸네일 `i.ytimg.com/vi/{id}/hqdefault.jpg` + 반투명 ▶ 재생 배지, 아래 제목 16.5px·조회수/날짜), 모바일 1열·720px 이상 2열·980px 이상 3열. 영상 제목에 매물번호가 있으면 해당 매물과 연결
 - 하단 고정 바: 054-554-0089 / 010-7203-5990 (tel:)
