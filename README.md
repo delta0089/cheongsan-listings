@@ -238,9 +238,10 @@
 - **스티비(stibee) 링크·언급 0건**(2026-12-25 중단 지시), **태양광 0건**, `구독하기` 0건 — CTA는 유튜브 최우선 → 매물찾기 → `📋 무료 정보 받기 — 현장 체크리스트 20선 PDF` → 전화.
 - 첫 화면 인피드 가이드 블록에 **🏚️ 문경 빈집·시골집 혜택 쉬운 정리** 카드 추가(`<a class="calcbanner feat wide" href="https://xn--2q1b16p6rcca554m.com/guide-vacant-house.html">`, 부제 "저금리 대출 최대 2억 5,000만원 · 철거 보조금 · 2주택 예외 · 50대도 쉬워요"). 순서: 🏡 귀농귀촌 → 📋 체크리스트 PDF → 🌾 농지 가이드 → 🏚️ 빈집 가이드 → 도구 4종 → ✉️ 소식지.
 - `build.py` 사이트맵에 `guide-vacant-house.html`(priority 0.8·monthly) 추가 → **9개 URL**. `verify.py` 11-6c 빈집 가이드 검사(쉬운 핵심 문구·요약표 이미지·FAQ 6문항 JSON-LD 일치·스티비 0건·큰 글씨) 추가 → **485항목 ALL PASS**.
-- GitHub 커밋 `(아래 결과 보고 참조)` — `guide-vacant-house.html`·`guide-vacant-house-summary.png`·`index.html`·`template.html`·`build.py`·`sitemap.xml`·`verify.py`·`README.md`. 라이브 `https://xn--2q1b16p6rcca554m.com/guide-vacant-house.html`·`/guide-vacant-house-summary.png`·`/`·`/sitemap.xml` HTTP 200 + 로컬 SHA-256 일치.
-- Google Search Console(`delta0089@gmail.com`, `https://청산부동산.com/`): `sitemap.xml` 재제출 + `guide-vacant-house.html` 색인 생성 요청.
-- 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) 새 `index.html`로 `mini-app update`, 테스트 미니앱 `c19db746-e482-483b-8e74-905ea32da379`(🏚️)도 쉬운 버전으로 `mini-app update`.
+- GitHub 커밋 **`32495f9`** (브라우저 Upload files 8파일: guide-vacant-house.html·guide-vacant-house-summary.png·index.html·template.html·build.py·sitemap.xml·verify.py·README.md; `git push`·Contents API는 403). 라이브 `https://xn--2q1b16p6rcca554m.com/guide-vacant-house.html`(42,806B, SHA-256 `a4bd909b…`)·`/guide-vacant-house-summary.png`(192,201B, image/png)·`/`(166,886B)·`/sitemap.xml`(9개 URL) HTTP 200 + 로컬 SHA-256 일치, 실브라우저에서 요약표 이미지 1080×1460 정상 표시.
+- Google Search Console(`delta0089@gmail.com`, `https://청산부동산.com/`, 2026-12-25 11:56): `sitemap.xml` 재제출(발견된 페이지 **9개**) + `guide-vacant-house.html` URL 검사 → **색인 생성 요청됨**(우선순위 크롤링 대기열). 증빙 `receipts/2026-12-25-vacant-house/sc-sitemap-9pages*.png`·`sc-index-requested-vacant-house*.png`.
+- 유튜브 `@good-house1` 게시물 탭 공개 게시물 `https://www.youtube.com/post/UgkxloZjdw9X_6yn_YSaBQ-XJH1MeAGeykXQ` — 요약표 이미지 + 쉬운 본문(스티비 링크 0) + 링크 3개(`@good-house1`, `https://청산부동산.com`, `https://청산부동산.com/guide-vacant-house.html`). 스크린샷 `downloads/blog-round3/youtube-community-published-*.png`.
+- 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) 새 `index.html`로 `mini-app update`·pull 바이트 일치(`5ac2cdf3…`), 테스트 미니앱 `c19db746-e482-483b-8e74-905ea32da379`(🏚️)도 쉬운 버전(원본 `work/vacant-house-easy/index.html` + 요약표 png)으로 `mini-app update`·pull 바이트 일치(`a4bd909b…`).
 
 ## 다시 만들기
 ```bash
