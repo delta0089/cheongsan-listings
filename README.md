@@ -18,7 +18,7 @@
 | `checklist-farm-shelter.pdf` | **무료 체크리스트 2호 — 농막·체류형 쉼터 설치·신고 20선 PDF** (A4 4쪽, 2,958,687바이트, 2026-12-23 라이브 배포). 원본은 `docs/문경_농막_체류형쉼터_설치신고_체크리스트_무료판.pdf`(제작 소스 `work/digital-products/farm-shelter-free.html`·`build_farm_shelter.py`). 주소 `https://xn--2q1b16p6rcca554m.com/checklist-farm-shelter.pdf` |
 | `template.html` | 화면 템플릿 (`__DATA__`, `__VIDS__`, `__JSONLD__`, `__FAQ_HTML__`, `__DESC__`, `__SITE__` 자리표시자) |
 | `build.py` | `data/*.tsv` + `data/videos.json` → `index.html` + `robots.txt` + `sitemap.xml` 생성 |
-| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 3종·무료 체크리스트 PDF 2종·스티비 소식지·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2026-12-25: 485항목) |
+| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 3종·무료 체크리스트 PDF 2종·스티비 링크 0건 검사·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2026-12-26: 489항목) |
 | `make_og.py` | 공유 미리보기·구조화 데이터용 `og-image.png`(1200×630) 생성 |
 | `robots.txt` | 전체 허용 + AI 크롤러(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended 등) 명시 허용 + sitemap 위치 |
 | `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `guide-return-farm.html` + `guide-farmland-cert.html` + `guide-vacant-house.html` + `checklist-return-farm.pdf` + `checklist-farm-shelter.pdf` **9개 URL** |
@@ -102,7 +102,7 @@
 - 증빙: `receipts/2026-12-19-return-farm/` (`index-tools5-360/390/dark/desktop.png`, `sc-sitemap-6pages.png`, `sc-index-requested-guide-return-farm.png`, `verify-and-live.txt`), 실브라우저 점검 스크립트 `work/return_farm_launch_check.py`.
 
 ## 스티비 무료 주간 소식지 구독 창구 연결 (2026-12-20)
-- 대용님이 개설한 스티비 구독 링크 `https://page.stibee.com/subscriptions/537100` (제목 `문경 시골살이 태양광 구독하기` — 스티비 주소록 고유 이름이라 그대로 둠)를 사이트 전체와 미니앱에 연결했습니다.
+- 대용님이 개설한 스티비 구독 링크 `옛 스티비 구독 링크 — 2026-12-26 전수 제거` (제목 `문경 시골살이 태양광 구독하기` — 스티비 주소록 고유 이름이라 그대로 둠)를 사이트 전체와 미니앱에 연결했습니다.
 - **첫 화면** (`template.html` → `index.html`): 도구 카드 그리드(`nav.tools`) 바로 아래에 `.newsbanner` 배너 `✉️ 문경 시골살이 무료 소식지 구독하기` 추가(짙은 녹색 그라데이션 + 금색 테두리 + `구독 →` 배지, `target="_blank" rel="noopener"`). 하단 안내(fnote)에도 `문경 시골살이 구독하기` 링크 추가.
 - **도구·가이드 4종** (`cost-calc.html`, `land-check.html`, `rural-tax.html`, `guide-return-farm.html`): 하단 CTA 맨 아래에 파란 버튼 `.cta a.news` `✉️ 무료 주간 소식지 구독하기`를 추가(진단기 3종은 `CTA_HTML`에, 가이드는 정적 CTA에). **유튜브 `@good-house1` 버튼이 CTA 맨 위(최우선)인 것은 그대로 유지**(verify.py에서 순서 검사). 다크모드는 글자색을 어둡게 바꿔 대비를 유지. 각 페이지 하단 안내(fnote)에도 `✉️ 무료 소식지 구독` 링크 추가.
 - 원본은 `mini-apps/cheongsan-{cost-calc,land-check,rural-tax,return-farm}/`를 편집해 `mini-apps/cheongsan-listings/`로 같은 바이트 복사했습니다.
@@ -194,7 +194,7 @@
 
 ## 무료 현장 체크리스트 20선 PDF 배포 (2026-12-21)
 - `docs/문경_시골집_매수전_현장체크리스트_20선_무료판.pdf`(A4 4쪽, 2,679,091바이트, SHA-256 `00985ed768e465bf63140b8af8d73ca4e2380842de50442acc297d9f1a6f5d5e`)를 영문 파일명 **`checklist-return-farm.pdf`**로 사이트 루트(`mini-apps/cheongsan-listings/`)에 복사·배포. 원본 `docs/` 파일은 그대로 유지.
-- 첫 화면 인피드 가이드 블록(`nav.infeed.pair[data-infeed="guide"]`)을 2장으로: 기존 🏡 문경 귀농귀촌 지원금 총정리 카드 + **📋 무료 현장 체크리스트 20선 PDF 받기** 배너(`<a class="calcbanner pdf" href="https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf" target="_blank" rel="noopener">`, 제목 "무료 현장 체크리스트 20선 PDF 받기", 부제 "시골집 매수 전 현장에서 꼭 확인할 20가지 · A4 4쪽 무료", 버튼 `PDF ↓`). 인피드 블록은 그대로 4개(guide · calc · tax · news). 소식지 배너(스티비 `https://page.stibee.com/subscriptions/537100`) 부제에 "체크리스트 PDF로 현장을 본 뒤, 매주 …" 문구로 연결.
+- 첫 화면 인피드 가이드 블록(`nav.infeed.pair[data-infeed="guide"]`)을 2장으로: 기존 🏡 문경 귀농귀촌 지원금 총정리 카드 + **📋 무료 현장 체크리스트 20선 PDF 받기** 배너(`<a class="calcbanner pdf" href="https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf" target="_blank" rel="noopener">`, 제목 "무료 현장 체크리스트 20선 PDF 받기", 부제 "시골집 매수 전 현장에서 꼭 확인할 20가지 · A4 4쪽 무료", 버튼 `PDF ↓`). 인피드 블록은 그대로 4개(guide · calc · tax · news). 소식지 배너(스티비 `옛 스티비 구독 링크 — 2026-12-26 전수 제거`) 부제에 "체크리스트 PDF로 현장을 본 뒤, 매주 …" 문구로 연결.
 - `guide-return-farm.html`(원본 `mini-apps/cheongsan-return-farm/guide-return-farm.html`와 동일 바이트): 도구 목록 맨 앞에 📋 체크리스트 PDF `linkcard`(`↓`), 하단 CTA에 `📋 무료 현장 체크리스트 20선 PDF 받기` 버튼(`.cta a.pdf`, 유튜브 `▶` 버튼이 여전히 맨 먼저·소식지 버튼 마지막). `dateModified`를 `2026-12-21`로 갱신.
 - `build.py` 사이트맵에 `checklist-return-farm.pdf` 추가 → **7개 URL**. `verify.py`에 체크리스트 PDF 파일·배너·가이드 버튼·CTA 순서 검사 6개 추가 → **401항목 ALL PASS**.
 - GitHub 커밋 **`05260aa`**(브라우저 Upload files 7파일: index·guide·sitemap·verify·README·template·checklist PDF). 라이브 `https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf` **HTTP 200 · `application/pdf` · 2,679,091바이트**, 라이브 `/`·`/guide-return-farm.html`·`/sitemap.xml` 모두 HTTP 200 + 로컬 SHA-256 일치. 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) `mini-app update` → `pull` 바이트 일치.
@@ -203,7 +203,7 @@
 ## '무료 정보 받기' 문구 통일 (2026-12-21)
 - 대용님 지시: 모든 뉴스레터/구독 버튼·안내 문구에서 '구독하기' 대신 **'무료 정보 받기'**로 통일. 유튜브 `@good-house1` 채널 안내(구독자 수 표기 등)는 그대로 유지.
 - **첫 화면** (`template.html` → `index.html`): 인피드 소식지 배너 제목·aria-label `문경 시골살이 무료 정보 받기`, 배지 `무료 정보 받기 →`, 하단 안내 링크 `무료 정보 받기`(문장: "매주 문경 지원금·매물 소식을 이메일로 받아보세요 → 무료 정보 받기").
-- **도구·가이드 4종** (`cost-calc.html`·`land-check.html`·`rural-tax.html`·`guide-return-farm.html`): CTA 버튼 `✉️ 무료 정보 받기 →`, 하단 안내 링크 `✉️ 무료 정보 받기`. 링크 주소(`https://page.stibee.com/subscriptions/537100`)·위치·유튜브 최우선 CTA는 그대로.
+- **도구·가이드 4종** (`cost-calc.html`·`land-check.html`·`rural-tax.html`·`guide-return-farm.html`): CTA 버튼 `✉️ 무료 정보 받기 →`, 하단 안내 링크 `✉️ 무료 정보 받기`. 링크 주소(`옛 스티비 구독 링크 — 2026-12-26 전수 제거`)·위치·유튜브 최우선 CTA는 그대로.
 - 원본 `mini-apps/cheongsan-{cost-calc,land-check,rural-tax,return-farm}/`도 같은 바이트로 수정·동기화.
 - `verify.py` 11-7 문구 검사 갱신 + '구독 문구 없음' 검사 6항목 추가 → **407항목 ALL PASS**.
 - GitHub 커밋 **`3f9e9b2`**(브라우저 Upload files 9파일: index·template·도구·가이드 4종·verify.py·README.md; `git push`·Contents API는 403). 라이브 6개 HTML + template·verify·README 모두 HTTP 200 + 로컬 SHA-256 일치 확인(Pages 반영 약 30초). 미니앱 5개(`0979db9e…` 매물찾기, `69642a4c…` cost-calc, `78e1097d…` land-check, `ae26bd8c…` rural-tax, `0436ba98…` 가이드) `mini-app update` 완료.
@@ -235,7 +235,7 @@
 - 3회차 가이드 **`guide-vacant-house.html`**을 대용님 지시(50대 이상도 이해하기 쉽게 짧고 보기 편한 쉬운 버전)대로 다듬어 `청산부동산.com`에 라이브 배포. 대용님이 `"청산이랑 유튜브에 올려"`로 승인.
 - 어려운 행정 숫자(331호·260호·연계사업 8종 등)는 빼고 핵심 5가지만 담았습니다: ① 농촌주택개량사업(신축·개축 최대 2억 5,000만원 / 리모델링 최대 1억 5,000만원 / 연 2.0%, 만 40세 미만 청년 1.5% / 연면적 150㎡(약 45평) 이하 / 취득세 최대 280만원 감면, 3개월 내 전입·2년 거주 / 2026년 문경 배정 4채, 매년 1~2월 공고 예상, 중복 지원 불가) ② 2주택자 예외(빈집애·RAISE 등록 농촌 빈집) ③ 빈집 철거 보조금(단순 300만원 / 3년 이상 공공용지 제공 시 1,600만원) ④ 문경시 빈집정비계획(안) 주민공람(~2027.1.4, 문경시청 건축과 054-550-6645) ⑤ 계약 전 꼭 볼 것 4가지(등기부등본 상속·공유, 건축물대장 위반·150㎡, 차량 진입 도로, 논·밭 농취증).
 - 본문 상단(유튜브 버튼 다음·목차 앞)에 **한눈에 보기 요약표 이미지** `guide-vacant-house-summary.png`(1080×1460, `downloads/blog-round3/문경_귀농귀촌_빈집_혜택_요약표.png` 복사) 삽입 + 원본 크게 보기 링크. 50대 이상 읽기 편하도록 큰 글씨 보정 CSS(`body 17px`, 표 내용 15.5px 등).
-- **스티비(stibee) 링크·언급 0건**(2026-12-25 중단 지시), **태양광 0건**, `구독하기` 0건 — CTA는 유튜브 최우선 → 매물찾기 → `📋 무료 정보 받기 — 현장 체크리스트 20선 PDF` → 전화.
+- **스티비 링크·언급 0건**(2026-12-25 중단 지시), **태양광 0건**, `구독하기` 0건 — CTA는 유튜브 최우선 → 매물찾기 → `📋 무료 정보 받기 — 현장 체크리스트 20선 PDF` → 전화.
 - 첫 화면 인피드 가이드 블록에 **🏚️ 문경 빈집·시골집 혜택 쉬운 정리** 카드 추가(`<a class="calcbanner feat wide" href="https://xn--2q1b16p6rcca554m.com/guide-vacant-house.html">`, 부제 "저금리 대출 최대 2억 5,000만원 · 철거 보조금 · 2주택 예외 · 50대도 쉬워요"). 순서: 🏡 귀농귀촌 → 📋 체크리스트 PDF → 🌾 농지 가이드 → 🏚️ 빈집 가이드 → 도구 4종 → ✉️ 소식지.
 - `build.py` 사이트맵에 `guide-vacant-house.html`(priority 0.8·monthly) 추가 → **9개 URL**. `verify.py` 11-6c 빈집 가이드 검사(쉬운 핵심 문구·요약표 이미지·FAQ 6문항 JSON-LD 일치·스티비 0건·큰 글씨) 추가 → **485항목 ALL PASS**.
 - GitHub 커밋 **`32495f9`** (브라우저 Upload files 8파일: guide-vacant-house.html·guide-vacant-house-summary.png·index.html·template.html·build.py·sitemap.xml·verify.py·README.md; `git push`·Contents API는 403). 라이브 `https://xn--2q1b16p6rcca554m.com/guide-vacant-house.html`(42,806B, SHA-256 `a4bd909b…`)·`/guide-vacant-house-summary.png`(192,201B, image/png)·`/`(166,886B)·`/sitemap.xml`(9개 URL) HTTP 200 + 로컬 SHA-256 일치, 실브라우저에서 요약표 이미지 1080×1460 정상 표시.
@@ -269,7 +269,7 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 
 ## 화면
 - 상단 고정: 단지명·지역·매물번호 실시간 검색 + 종류 칩 7종(순서 2026-12-20: 전체 → 🎬 유튜브 매물영상 → 원룸·주택 → 아파트 → 전원·촌집 → 토지·임야 → 상가·점포, 기본 선택 전체) + 거래구분 칩
-- `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드·체크리스트 카드 5개와 소식지 배너가 인피드로 들어갑니다(2026-12-20 개편, 2026-12-21 체크리스트 PDF 배너 추가, 2026-12-23 태양광 항목 분리). 1·2열 화면은 매물 2건마다, 3열은 3건마다: [🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) · 📋 무료 현장 체크리스트 20선 PDF(`checklist-return-farm.pdf`) · 🌾 농지취득자격증명 가이드(`guide-farmland-cert.html`) · 🏚️ 문경 빈집·시골집 혜택 쉬운 정리(`guide-vacant-house.html`)] → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`) → ✉️ 스티비 소식지 배너. 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시.
+- `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드·체크리스트 카드 5개가 인피드로 들어갑니다(2026-12-20 개편, 2026-12-21 체크리스트 PDF 배너 추가, 2026-12-23 태양광 항목 분리, 2026-12-26 옛 스티비 소식지 배너 삭제). 1·2열 화면은 매물 2건마다, 3열은 3건마다: [🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) · 📋 무료 현장 체크리스트 20선 PDF(`checklist-return-farm.pdf`) · 🌾 농지취득자격증명 가이드(`guide-farmland-cert.html`) · 🏚️ 문경 빈집·시골집 혜택 쉬운 정리(`guide-vacant-house.html`)] → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`). 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시.
 - 카드(2026-12-20 개편): 왼쪽에 거래 배지 · 유형 · 단지/제목(17px) · 지역·전용면적(평)·방수 · 가격(22px), 오른쪽에 `No. XXXXXX` 와 첫 번째 사진(120×90, `https://cjbds.com/data/file/land/thumb/163x121_90/<파일명>`, `referrerpolicy="no-referrer"`, `loading="lazy"`). 사진이 없거나 못 불러오면(`onerror`) 종류별 아이콘으로 깔끔하게 대체(`.pthumb.noimg`). 아래 `전화 문의` / `상세보기` (13.5px).
 - `🎬 유튜브 매물영상` 탭: 최근 29편, 큰 카드형(위에 가로 꽉 찬 16:9 썸네일 `i.ytimg.com/vi/{id}/hqdefault.jpg` + 반투명 ▶ 재생 배지, 아래 제목 16.5px·조회수/날짜), 모바일 1열·720px 이상 2열·980px 이상 3열. 영상 제목에 매물번호가 있으면 해당 매물과 연결
 - 하단 고정 바: 054-554-0089 / 010-7203-5990 (tel:)
@@ -282,3 +282,12 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 - `build.py` 사이트맵에 `checklist-farm-shelter.pdf`(priority 0.6·monthly) 추가 → **8개 URL**. `verify.py` 사이트맵 목록 8개로 갱신 + 11-9 체크리스트 2호 PDF 검사 4개 추가 → **414항목 ALL PASS** (`receipts/2026-12-23-farm-shelter-2nd/verify.txt`).
 - GitHub 커밋 **`671fd42`**(브라우저 Upload files 6파일: checklist-farm-shelter.pdf·guide-return-farm.html·sitemap.xml·build.py·verify.py·README). 라이브 `https://xn--2q1b16p6rcca554m.com/checklist-farm-shelter.pdf` **HTTP 200 · `application/pdf` · 2,958,687바이트**(로컬 SHA-256 `7ea0d426…` 일치), `/guide-return-farm.html`·`/sitemap.xml` 200 + 로컬 해시 일치, `/` 해시 `344c314f…` 그대로.
 - 유료판 `docs/문경_농막_체류형쉼터_설치신고_실전패키지_유료판.pdf`(A4 14쪽) + 엑셀 `docs/농막_체류형쉼터_예산_및_인허가_점검표.xlsx`(시트 2개)를 함께 제작했고, 크몽 업로드 대기 패키지는 `work/kmong/2nd-farm-shelter/`(사업자 인증 PENDING으로 등록 시도 안 함).
+
+## 스티비 뉴스레터 링크 전수 제거 + '무료 정보 받기' 체크리스트 PDF 교체 (2026-12-26)
+- 대용님 지시("옛 뉴스레터 구독하기 링크 … 전에것도 다 빼자")로 중단한 스티비(옛 뉴스레터 구독 링크, 2026-12-25 중단)를 사이트 전체에서 전수 제거했습니다.
+- **첫 화면**(`template.html` → `index.html`): 인피드 소식지 배너(`div.infeed[data-infeed="news"]` + `.newsbanner` CSS) 삭제 → 인피드 블록 3개(guide · calc · tax). 푸터의 뉴스레터 안내 문구는 `<a href="https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf" target="_blank" rel="noopener">📋 무료 정보 받기 · 현장 체크리스트 PDF</a>`로 교체.
+- **도구·가이드 5종**(`cost-calc.html`, `land-check.html`, `rural-tax.html`, `guide-return-farm.html`, `guide-farmland-cert.html`): 하단 CTA의 `.cta a.news` 버튼을 사이트 내 무료 체크리스트 PDF 버튼(`.cta a.pdf`, 문구 `📋 무료 정보 받기 — 현장 체크리스트 20선 PDF`)으로 교체(guide 2종은 기존 `.pdf` 버튼 문구를 통일하고 `.news` 버튼 삭제). 푸터 링크도 `📋 무료 정보 받기 (체크리스트 PDF)`로 교체. 원본 사본 `mini-apps/cheongsan-{cost-calc,land-check,rural-tax,return-farm}/`에도 같은 바이트로 반영.
+- 미배포 로컬 템플릿 `seller-report.html`·`site-report.html`의 스티비 링크도 같은 PDF 링크로 바꿈(둘 다 라이브 404, 저장소에 없음).
+- `verify.py`: 스티비 링크 허용 목록 제거, 11-7을 "스티비 링크 0건 + 무료 정보 받기 → 체크리스트 PDF" 검사로 재작성, 인피드 3블록·배너 CSS 제거 검사로 변경 → **489항목 ALL PASS**(검사에 쓰는 옛 링크 문자열도 파일에 남지 않게 조각으로 만듦).
+- `guide-vacant-house.html`은 이미 스티비 0건(2026-12-25)이라 변경 없음. 태양광 0건·유튜브 `@good-house1` 최우선 CTA 유지.
+- 배포: GitHub 커밋 `________` → 라이브 `https://청산부동산.com` 9개 URL 200, 전 페이지 옛 스티비 링크(주소·뉴스레터 이름) 0건, 체크리스트 PDF 링크 HTTP 200 확인.

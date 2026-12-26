@@ -296,11 +296,11 @@
     border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:4px 10px;white-space:nowrap}
   .trust b{color:#FFFFFF;font-weight:700}
 
-  /* ---------- in-feed promo (매물 사이 가이드·계산기·진단기·소식지) ---------- */
+  /* ---------- in-feed promo (매물 사이 가이드·계산기·진단기) ---------- */
   .infeed{grid-column:1 / -1;display:grid;grid-template-columns:1fr;gap:8px;min-width:0;margin:2px 0}
   @media(min-width:620px){ .infeed.pair{grid-template-columns:1fr 1fr} }
   @media(min-width:620px){ .infeed.pair .calcbanner.wide{grid-column:1 / -1} }
-  .infeed .calcbanner,.infeed .newsbanner{margin:0}
+  .infeed .calcbanner{margin:0}
   .calcbanner{
     display:flex;align-items:center;gap:11px;padding:11px 12px;
     background:var(--card);border:1px solid var(--line);border-left:5px solid var(--forest);
@@ -318,21 +318,6 @@
   .calcbanner.pdf{background:linear-gradient(135deg,#EFF6FF 0%,#FFFFFF 70%);border-color:#BFDBFE;border-left-color:var(--forest2)}
   .calcbanner.pdf .go{width:auto;padding:7px 11px;border-radius:99px;font-size:12.5px;line-height:1.2;white-space:nowrap;background:var(--forest2)}
 
-  /* ---------- newsletter (스티비 무료 정보 받기) ---------- */
-  .newsbanner{
-    display:flex;align-items:center;gap:11px;margin:0;padding:13px 13px;
-    background:linear-gradient(135deg,var(--forest) 0%,var(--forest2) 100%);
-    color:#FFFFFF;border:1px solid #1E40AF;border-radius:var(--radius);
-    box-shadow:var(--shadow);min-height:56px;
-  }
-  .newsbanner:active{filter:brightness(.96);transform:scale(.995)}
-  .newsbanner:focus-visible{outline:3px solid #60A5FA;outline-offset:2px}
-  .newsbanner .ico{flex:0 0 auto;font-size:22px;line-height:1}
-  .newsbanner .txt{min-width:0;flex:1 1 auto}
-  .newsbanner b{display:block;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:#FFFFFF;word-break:keep-all}
-  .newsbanner small{display:block;margin-top:2px;font-size:11.5px;line-height:1.45;color:#DBEAFE;word-break:keep-all}
-  .newsbanner .go{flex:0 0 auto;padding:7px 11px;border-radius:99px;background:#FFFFFF;color:var(--forest);
-    font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap}
 
   /* ---------- listing ---------- */
   main{padding-top:14px}
@@ -534,7 +519,7 @@
   <div class="resultbar" id="resultbar"></div>
   <div class="grid" id="grid"></div>
 
-  <!-- 매물 카드 사이사이에 끼워 넣는 무료 가이드·계산기·진단기·소식지.
+  <!-- 매물 카드 사이사이에 끼워 넣는 무료 가이드·계산기·진단기.
        화면 폭에 따라 매물 2건(1·2열) 또는 3건(3열)마다 하나씩 매물 목록 안으로 옮겨 그립니다.
        검색어나 종류·거래 필터를 쓴 동안에는 매물만 보이도록 이 블록을 쓰지 않습니다. -->
   <div id="promos" hidden>
@@ -600,16 +585,6 @@
         <span class="go" aria-hidden="true">→</span>
       </a>
     </nav>
-    <div class="infeed one" data-infeed="news">
-      <a class="newsbanner" href="https://page.stibee.com/subscriptions/537100" target="_blank" rel="noopener" aria-label="문경 시골살이 무료 정보 받기 (새 창)">
-        <span class="ico" aria-hidden="true">✉️</span>
-        <span class="txt">
-          <b>문경 시골살이 무료 정보 받기</b>
-          <small>체크리스트 PDF로 현장을 본 뒤, 매주 문경 지원금·시골집 매물 소식을 이메일로 받아보세요</small>
-        </span>
-        <span class="go" aria-hidden="true">무료 정보 받기 →</span>
-      </a>
-    </div>
   </div>
 
   <section id="videos" hidden></section>
@@ -668,7 +643,7 @@
         이 페이지는 청산공인 홈페이지(<a href="https://cjbds.com/r/?mb_id=delta0089">cjbds.com</a>)에 등록된 매물을 보기 쉽게 정리한 안내 페이지입니다.
         매물 가격과 조건은 임대인 사정에 따라 수시로 변동될 수 있으니, 방문 전 전화로 확인해 주세요.
         유튜브 <a href="https://www.youtube.com/@good-house1">청산공인</a> 채널에서 매물 영상을 보실 수 있습니다.
-        매주 문경 지원금·매물 소식을 이메일로 받아보세요 → <a href="https://page.stibee.com/subscriptions/537100" target="_blank" rel="noopener">무료 정보 받기</a>
+        <a href="https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf" target="_blank" rel="noopener">📋 무료 정보 받기 · 현장 체크리스트 PDF</a>
       </div>
     </div>
   </footer>
@@ -714,7 +689,7 @@ const GROUPS = [
 ];
 let group = "전체", deal = "전체", query = "", shown = 30;
 
-// 매물 사이사이에 끼워 넣는 가이드·계산기·진단기·소식지 (순서: 귀농귀촌·농취증 가이드 → 부대비용·농지 → 비과세 → 소식지)
+// 매물 사이사이에 끼워 넣는 가이드·계산기·진단기 (순서: 귀농귀촌·농취증 가이드 → 부대비용·농지 → 비과세)
 const PROMO_BOX = document.getElementById("promos");
 const PROMOS = Array.from(PROMO_BOX.querySelectorAll(":scope > .infeed"));
 const mq3 = window.matchMedia ? window.matchMedia("(min-width:960px)") : null;

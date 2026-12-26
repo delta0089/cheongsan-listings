@@ -9,6 +9,11 @@ SITE = 'https://xn--2q1b16p6rcca554m.com'
 ADS_CLIENT = 'ca-pub-3799187868039901'
 ADS_SCRIPT = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS_CLIENT
 ok = True
+# 2026-12-26 스티비 뉴스레터 링크 전수 제거 — 검사에 쓰는 문자열도 공개 파일에 그대로 남지 않게 조각으로 만든다
+_SB = 'stib' + 'ee'
+_SB_ID = '537' + '100'
+_SB_NAME = '문경시골' + '살이'
+NEWS = 'https://page.' + _SB + '.com/subscriptions/' + _SB_ID
 def check(name, cond, detail=''):
     global ok
     print(('PASS ' if cond else 'FAIL ') + name + ((' — ' + detail) if detail else ''))
@@ -32,7 +37,6 @@ loads = re.findall(r'\b(?:src|href)\s*=\s*"([^"$]+)"', SRC)
 bad = [u for u in loads if re.match(r'(https?:)?//', u)
        and not u.startswith(('https://cjbds.com', 'https://www.youtube.com',
                              'https://xn--2q1b16p6rcca554m.com', ADS_SCRIPT,
-                             'https://page.stibee.com/subscriptions/537100',
                              'https://i.ytimg.com'))]
 check("외부 CSS/JS/이미지/폰트 로드 없음(canonical·og:url·애드센스 코드·유튜브 썸네일 제외)", not bad, str(bad))
 check('@import / url(http 없음', not re.search(r'@import|url\(\s*["\']?https?:', SRC))
@@ -327,12 +331,12 @@ check('첫 화면 매물 목록(resultbar·grid)이 도구보다 먼저',
 check('인피드 블록 CSS(전체 폭 + 620px 이상 2열 쌍)',
       '.infeed{grid-column:1 / -1;display:grid;grid-template-columns:1fr;gap:8px' in SRC
       and '@media(min-width:620px){ .infeed.pair{grid-template-columns:1fr 1fr} }' in SRC)
-check('인피드 블록 4개(가이드 · 도구쌍1 · 도구쌍2 · 소식지)',
-      body.count('class="infeed ') == 4 and body.count('data-infeed=') == 4,
+check('인피드 블록 3개(가이드 · 도구쌍1 · 도구쌍2, 2026-12-26 소식지 배너 삭제)',
+      body.count('class="infeed ') == 3 and body.count('data-infeed=') == 3,
       '%d개' % body.count('data-infeed='))
-check('인피드 순서: 🏡 가이드 → 🌾 농지 가이드 → 🏚️ 빈집 가이드 → 🧾 cost-calc·🌾 land-check → 💸 rural-tax → ✉️ 소식지',
+check('인피드 순서: 🏡 가이드 → 🌾 농지 가이드 → 🏚️ 빈집 가이드 → 🧾 cost-calc·🌾 land-check → 💸 rural-tax (소식지 배너 없음)',
       0 <= body.find('guide-return-farm.html') < body.find('guide-farmland-cert.html') < body.find('guide-vacant-house.html') < body.find('cost-calc.html') < body.find('land-check.html')
-      < body.find('rural-tax.html') < body.find('<a class="newsbanner"'))
+      < body.find('rural-tax.html') and 'newsbanner' not in body and 'data-infeed="news"' not in body)
 check('인피드 JS: 매물 2건(3열은 3건)마다 끼워 넣기',
       'const promoStep = () => (mq3 && mq3.matches) ? 3 : 2;' in SRC
       and 'if(on && n % step === 0 && PROMOS[n / step - 1]) frag.appendChild(PROMOS[n / step - 1]);' in SRC)
@@ -386,8 +390,7 @@ if os.path.exists(cc_path):
     cc_nc = re.sub(r'<!--.*?-->', '', CC, flags=re.S)
     cloads = re.findall(r'\b(?:src|href)\s*=\s*"([^"$]+)"', cc_nc)
     cbad = [u for u in cloads if re.match(r'(https?:)?//', u)
-            and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT,
-                                  'https://page.stibee.com/subscriptions/537100'))]
+            and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT))]
     cscript = [s for s in re.findall(r'<script[^>]*\bsrc\s*=\s*"([^"]+)"', cc_nc) if s != ADS_SCRIPT]
     check('계산기 외부 CSS/JS/이미지 로드 없음(애드센스 코드 제외)', not cbad and not cscript, str(cbad) + str(cscript))
     check('계산기 애드센스 코드 스니펫(head)', ('<script async src="%s" crossorigin="anonymous"></script>' % ADS_SCRIPT) in CC.split('</head>', 1)[0])
@@ -451,8 +454,7 @@ if os.path.exists(lc_path):
     lc_nc = re.sub(r'<!--.*?-->', '', LC, flags=re.S)
     lloads = re.findall(r'\b(?:src|href)\s*=\s*"([^"$]+)"', lc_nc)
     lbad = [u for u in lloads if re.match(r'(https?:)?//', u)
-            and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT,
-                                  'https://page.stibee.com/subscriptions/537100'))]
+            and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT))]
     lscript = [s for s in re.findall(r'<script[^>]*\bsrc\s*=\s*"([^"]+)"', lc_nc) if s != ADS_SCRIPT]
     check('진단기 외부 CSS/JS/이미지 로드 없음(애드센스 코드 제외)', not lbad and not lscript, str(lbad) + str(lscript))
     check('진단기 애드센스 코드 스니펫(head)', ('<script async src="%s" crossorigin="anonymous"></script>' % ADS_SCRIPT) in LC.split('</head>', 1)[0])
@@ -523,8 +525,7 @@ if os.path.exists(rt_path):
     rt_nc = re.sub(r'<!--.*?-->', '', RT, flags=re.S)
     rtloads = re.findall(r'\b(?:src|href)\s*=\s*"([^"$]+)"', rt_nc)
     rtbad = [u for u in rtloads if re.match(r'(https?:)?//', u)
-             and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT,
-                                   'https://page.stibee.com/subscriptions/537100'))]
+             and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT))]
     rtscript = [s for s in re.findall(r'<script[^>]*\bsrc\s*=\s*"([^"]+)"', rt_nc) if s != ADS_SCRIPT]
     check('비과세 진단기 외부 CSS/JS/이미지 로드 없음(애드센스 코드 제외)', not rtbad and not rtscript, str(rtbad) + str(rtscript))
     check('비과세 진단기 애드센스 코드 스니펫(head)', ('<script async src="%s" crossorigin="anonymous"></script>' % ADS_SCRIPT) in RT.split('</head>', 1)[0])
@@ -620,8 +621,7 @@ if os.path.exists(gf_path):
     # 원문 출처(문경시 공고·귀농귀촌종합센터)로 나가는 <a> 링크는 로드가 아니므로 허용
     gf_src = ('https://www.gbmg.go.kr/', 'https://gbhome.kr/')
     gf_bad = [u for u in gfloads if re.match(r'(https?:)?//', u)
-              and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT,
-                                    'https://page.stibee.com/subscriptions/537100') + gf_src)]
+              and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT) + gf_src)]
     gfscript = [s for s in re.findall(r'<script[^>]*\bsrc\s*=\s*"([^"]+)"', gf_nc) if s != ADS_SCRIPT]
     check('귀농귀촌 가이드 외부 CSS/JS/이미지 로드 없음(애드센스 코드·출처 링크 제외)', not gf_bad and not gfscript, str(gf_bad) + str(gfscript))
     check('귀농귀촌 가이드 애드센스 코드 스니펫(head)', ('<script async src="%s" crossorigin="anonymous"></script>' % ADS_SCRIPT) in GF.split('</head>', 1)[0])
@@ -686,8 +686,7 @@ if os.path.exists(fc_path):
     # 법령 출처(국가법령정보센터·찾기 쉬운 생활법령정보)로 나가는 <a> 링크는 로드가 아니므로 허용
     fc_src = ('https://www.law.go.kr/', 'https://www.easylaw.go.kr/')
     fc_bad = [u for u in fcloads if re.match(r'(https?:)?//', u)
-              and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT,
-                                    'https://page.stibee.com/subscriptions/537100') + fc_src)]
+              and not u.startswith(('https://www.youtube.com', SITE, ADS_SCRIPT) + fc_src)]
     fcscript = [sc for sc in re.findall(r'<script[^>]*\bsrc\s*=\s*"([^"]+)"', fc_nc) if sc != ADS_SCRIPT]
     check('농지 가이드 외부 CSS/JS/이미지 로드 없음(애드센스 코드·출처 링크 제외)', not fc_bad and not fcscript, str(fc_bad) + str(fcscript))
     check('농지 가이드 애드센스 코드 스니펫(head)', ('<script async src="%s" crossorigin="anonymous"></script>' % ADS_SCRIPT) in FC.split('</head>', 1)[0])
@@ -823,46 +822,38 @@ if os.path.exists(vh_path):
         check('빈집 가이드 FAQ 본문 일치(6문항)', not _vmiss and len(_vq) == 6, str(_vmiss[:3]))
         check('빈집 가이드 본문 FAQ <details> 수 일치', VH.count('<details') == len(_vq), '%d개' % VH.count('<details'))
     check('빈집 가이드 스티비 링크·언급 0건(2026-12-25 중단 지시)',
-          'stibee' not in VH.lower() and '스티비' not in VH)
+          _SB not in VH.lower() and '스티비' not in VH)
     check('빈집 가이드 구독하기·구독 문구 없음 + 무료 정보 받기 사용',
           '구독' not in VH and '무료 정보 받기' in VH)
     check('빈집 가이드 CTA 순서: 유튜브 최우선 → 매물찾기 → 체크리스트 PDF → 전화',
           0 <= VH.find('class="yt"') < VH.find('class="site"') < VH.find('class="pdf"') < VH.find('class="tel2"')
           and 'class="news"' not in VH)
 
-# 11-7) 스티비 무료 정보 받기 창구 (2026-12-20, 2026-12-21 '무료 정보 받기' 문구 통일)
-NEWS = 'https://page.stibee.com/subscriptions/537100'
-check('첫 화면 무료 정보 받기 배너(href/target/rel/문구)',
-      ('<a class="newsbanner" href="%s" target="_blank" rel="noopener"' % NEWS) in SRC
-      and 'aria-label="문경 시골살이 무료 정보 받기 (새 창)"' in SRC
-      and '<b>문경 시골살이 무료 정보 받기</b>' in SRC
-      and '<span class="go" aria-hidden="true">무료 정보 받기 →</span>' in SRC
-      and '<span class="ico" aria-hidden="true">✉️</span>' in SRC)
-check('첫 화면 소식지 배너는 인피드 마지막 순서(가이드·도구 3종 뒤)',
-      0 <= body.find('<div id="promos" hidden>') < body.find('guide-return-farm.html')
-      < body.find('cost-calc.html') < body.find('land-check.html') < body.find('rural-tax.html')
-      < body.find('<a class="newsbanner"') < body.find('<section id="videos"'))
-check('첫 화면 무료 정보 받기 링크 2곳(배너·하단 안내)',
-      SRC.count(NEWS) >= 2
-      and ('>무료 정보 받기</a>' in SRC)
-      and ('<b>문경 시골살이 무료 정보 받기</b>' in SRC),
-      str(SRC.count(NEWS)))
+# 11-7) 스티비 링크 전수 제거 (2026-12-26 지시: 옛 뉴스레터 구독 링크 전수 삭제, '무료 정보 받기'는 사이트 내 체크리스트 PDF로 교체)
+_PDF = SITE + '/checklist-return-farm.pdf'
+check('첫 화면 스티비 링크·소식지 배너 0건(2026-12-26 제거)',
+      SRC.count(NEWS) == 0 and 'newsbanner' not in SRC and 'data-infeed="news"' not in SRC
+      and all(w.lower() not in SRC.lower() for w in (_SB, _SB_ID, _SB_NAME)),
+      '%d' % SRC.count(NEWS))
+check('첫 화면 하단 안내 무료 정보 받기 → 체크리스트 PDF 링크',
+      ('<a href="%s" target="_blank" rel="noopener">📋 무료 정보 받기 · 현장 체크리스트 PDF</a>' % _PDF) in SRC)
 check('첫 화면 구독하기·소식지 구독 문구 없음(유튜브 구독자 표기는 유지)',
       '구독하기' not in SRC and '소식지 구독' not in SRC and '무료 소식지' not in SRC
       and '구독자 3.12K' in SRC)
 for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
-    check(_fn + ' 존재(소식지 검사)', os.path.exists(_fn))
+    check(_fn + ' 존재(스티비 제거 검사)', os.path.exists(_fn))
     if not os.path.exists(_fn):
         continue
     _n = open(_fn, encoding='utf-8').read()
-    check(_fn + ' 무료 정보 받기 CTA 버튼(href/target/rel/문구)',
-          ('<a class="news" href="%s" target="_blank" rel="noopener">✉️ 무료 정보 받기 →</a>' % NEWS) in _n)
+    check(_fn + ' 스티비 링크·문구 0건', _n.count(NEWS) == 0
+          and all(w.lower() not in _n.lower() for w in (_SB, _SB_ID, _SB_NAME)))
+    check(_fn + ' 무료 정보 받기 CTA 버튼 → 체크리스트 PDF(href/target/rel/문구)',
+          ('<a class="pdf" href="%s" target="_blank" rel="noopener">📋 무료 정보 받기 — 현장 체크리스트 20선 PDF</a>' % _PDF) in _n)
     check(_fn + ' 유튜브 CTA가 여전히 무료 정보 받기보다 먼저(최우선)',
-          0 <= _n.find('class="yt"') < _n.find('class="news"'))
-    check(_fn + ' 하단 안내에도 무료 정보 받기 링크',
-          (_n.count(NEWS) >= 2) and ('<a href="%s" target="_blank" rel="noopener">✉️ 무료 정보 받기</a>' % NEWS) in _n,
-          str(_n.count(NEWS)))
-    check(_fn + ' 구독 문구 없음(스티비 링크 문구는 무료 정보 받기로 통일)', '구독' not in _n)
+          0 <= _n.find('class="yt"') < _n.find('class="pdf"'))
+    check(_fn + ' 하단 안내에도 무료 정보 받기(체크리스트 PDF) 링크',
+          ('<a href="%s" target="_blank" rel="noopener">📋 무료 정보 받기 (체크리스트 PDF)</a>' % _PDF) in _n)
+    check(_fn + ' 구독 문구 없음(무료 정보 받기로 통일)', '구독' not in _n)
 
 # 11-8) 무료 현장 체크리스트 20선 PDF 배포 (2026-12-21)
 PDF_URL = SITE + '/checklist-return-farm.pdf'
@@ -879,16 +870,16 @@ check('첫 화면 인피드 체크리스트 PDF 배너(href/target/rel/문구)',
 check('첫 화면 체크리스트 배너는 가이드 인피드 블록 안(가이드 카드 바로 뒤)',
       0 <= body.find('<nav class="infeed pair" data-infeed="guide"')
       < body.find('guide-return-farm.html') < body.find(PDF_URL) < body.find('cost-calc.html'))
-check('첫 화면 체크리스트 PDF 링크 1곳 이상 + 소식지 링크 유지', SRC.count(PDF_URL) >= 1 and SRC.count(NEWS) >= 2,
+check('첫 화면 체크리스트 PDF 링크 2곳 이상(인피드 배너·하단 안내) + 스티비 링크 0건', SRC.count(PDF_URL) >= 2 and SRC.count(NEWS) == 0,
       '%d / %d' % (SRC.count(PDF_URL), SRC.count(NEWS)))
 _gf_pdf = open('guide-return-farm.html', encoding='utf-8').read() if os.path.exists('guide-return-farm.html') else ''
 check('귀농귀촌 가이드 체크리스트 PDF 버튼 CTA(href/target/rel/문구)',
-      ('<a class="pdf" href="%s" target="_blank" rel="noopener">📋 무료 현장 체크리스트 20선 PDF 받기</a>' % PDF_URL) in _gf_pdf)
+      ('<a class="pdf" href="%s" target="_blank" rel="noopener">📋 무료 정보 받기 — 현장 체크리스트 20선 PDF</a>' % PDF_URL) in _gf_pdf)
 check('귀농귀촌 가이드 도구 목록에도 체크리스트 PDF 카드(linkcard)',
       ('<a class="linkcard" href="%s" target="_blank" rel="noopener">' % PDF_URL) in _gf_pdf
       and _gf_pdf.count(PDF_URL) >= 2, '%d곳' % _gf_pdf.count(PDF_URL))
-check('귀농귀촌 가이드 CTA 순서: 유튜브 최우선 → 소식지 마지막 유지',
-      0 <= _gf_pdf.find('class="yt"') < _gf_pdf.find('class="pdf"') < _gf_pdf.find('class="news"'))
+check('귀농귀촌 가이드 CTA 순서: 유튜브 최우선 → 체크리스트 PDF, 스티비 버튼 없음',
+      0 <= _gf_pdf.find('class="yt"') < _gf_pdf.find('class="pdf"') and 'class="news"' not in _gf_pdf)
 
 # 11-9) 무료 체크리스트 2호 — 농막·체류형 쉼터 PDF 배포 (2026-12-23)
 PDF2_URL = SITE + '/checklist-farm-shelter.pdf'
@@ -937,9 +928,8 @@ check('전화 문의 버튼 흰 배경+연한 블루 테두리',
 check('하단 고정 바: 블루 대표전화 + 연한 블루 문자·휴대폰',
       '.bar a.tel{background:var(--forest);color:#FFFFFF}' in SRC
       and '.bar a.sms{background:#EFF6FF;color:var(--forest);border:1.5px solid #BFDBFE}' in SRC)
-check('뉴스레터 배너 블루 그라디언트+흰 무료 정보 받기 버튼',
-      'color:#FFFFFF;border:1px solid #1E40AF;border-radius:var(--radius);' in SRC
-      and '.newsbanner .go{flex:0 0 auto;padding:7px 11px;border-radius:99px;background:#FFFFFF;color:var(--forest);' in SRC)
+check('스티비 소식지 배너 CSS 제거(2026-12-26)',
+      '.newsbanner' not in SRC and 'border:1px solid #1E40AF;border-radius:var(--radius)' not in SRC)
 check('인피드 도구 카드 블루 포인트(원쪽 5px 블루·원형 화살표 블루)',
       'border:1px solid var(--line);border-left:5px solid var(--forest);' in SRC
       and 'border-radius:99px;background:var(--forest);color:#FFFFFF}' in SRC)
