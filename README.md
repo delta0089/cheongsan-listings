@@ -290,4 +290,4 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 - 미배포 로컬 템플릿 `seller-report.html`·`site-report.html`의 스티비 링크도 같은 PDF 링크로 바꿈(둘 다 라이브 404, 저장소에 없음).
 - `verify.py`: 스티비 링크 허용 목록 제거, 11-7을 "스티비 링크 0건 + 무료 정보 받기 → 체크리스트 PDF" 검사로 재작성, 인피드 3블록·배너 CSS 제거 검사로 변경 → **489항목 ALL PASS**(검사에 쓰는 옛 링크 문자열도 파일에 남지 않게 조각으로 만듦).
 - `guide-vacant-house.html`은 이미 스티비 0건(2026-12-25)이라 변경 없음. 태양광 0건·유튜브 `@good-house1` 최우선 CTA 유지.
-- 배포: GitHub 커밋 `________` → 라이브 `https://청산부동산.com` 9개 URL 200, 전 페이지 옛 스티비 링크(주소·뉴스레터 이름) 0건, 체크리스트 PDF 링크 HTTP 200 확인.
+- 배포: GitHub 커밋 `a1ed910`(브라우저 Upload files 10파일: index·template·cost-calc·land-check·rural-tax·guide-return-farm·guide-farmland-cert·verify.py·README·sitemap.xml) → 라이브 `https://청산부동산.com` HTML 7페이지 HTTP 200·로컬 SHA-256 일치, 전 페이지 옛 스티비 링크 0건, 체크리스트 PDF 링크 HTTP 200 확인(`receipts/2026-12-26-stibee-removal/`).
