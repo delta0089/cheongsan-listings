@@ -307,3 +307,29 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 - `verify.py`: 스티비 링크 허용 목록 제거, 11-7을 "스티비 링크 0건 + 무료 정보 받기 → 체크리스트 PDF" 검사로 재작성, 인피드 3블록·배너 CSS 제거 검사로 변경 → **489항목 ALL PASS**(검사에 쓰는 옛 링크 문자열도 파일에 남지 않게 조각으로 만듦).
 - `guide-vacant-house.html`은 이미 스티비 0건(2026-12-25)이라 변경 없음. 태양광 0건·유튜브 `@good-house1` 최우선 CTA 유지.
 - 배포: GitHub 커밋 `a1ed910`(브라우저 Upload files 10파일: index·template·cost-calc·land-check·rural-tax·guide-return-farm·guide-farmland-cert·verify.py·README·sitemap.xml) → 라이브 `https://청산부동산.com` HTML 7페이지 HTTP 200·로컬 SHA-256 일치, 전 페이지 옛 스티비 링크 0건, 체크리스트 PDF 링크 HTTP 200 확인(`receipts/2026-12-26-newsletter-removal/`).
+
+## 애드센스 통과 점검 P0·P1 수정 + 신뢰 페이지 3종 + 체크리스트 PDF 재생성 (2026-12-29)
+- 2026-12-28 17:27 애드센스 심사 거절(사유 `가치가 별로 없는 콘텐츠`) 뒤 읽기 전용 점검(`work/adsense-audit/audit-report.md`)에서 나온 P0 4건·P1 5건을 모두 반영했습니다. **애드센스 재심사 신청 버튼은 누르지 않았습니다.**
+- **신설 페이지 3종**(블루&화이트 톤, 가이드 페이지의 `<style>`·헤더·푸터·하단 바 공유, 생성 스크립트 `work/adsense-fix/make_policy_pages.py`):
+  - `privacy.html` 개인정보처리방침 — 수집 항목(전화·문자 상담 시 이름·연락처·상담 내용, 자동 접속 기록), 수집·이용 목적, 보유·파기 기간, 제3자 제공·처리 위탁, Google AdSense 쿠키·맞춤형 광고 안내와 거부 방법(`policies.google.com/technologies/ads`, `adssettings.google.com`), 이용자 권리(열람·정정·삭제·처리정지), 보호책임자(대표 박대용, 054-554-0089, 경북 문경시 중앙로 276), 시행일 2026-12-29.
+  - `terms.html` 이용약관 — 매물 정보·계산기·진단기·가이드의 참고용 성격과 면책, 저작권, 서비스 변경·중단, 이용자 의무, 준거법(대한민국 법)·관할.
+  - `about.html` 사무소 소개·오시는 길 — 2010년 개업, 중개업소 등록번호 126, 대표 박대용, 사업자등록번호 111-03-12845, 본점(문경시 중앙로 276)·시청점(당교3길 17), 운영시간·취급지역·상담 안내, 지도 링크 4개(본점 네이버지도 `m.place.naver.com/place/19769524/home`·카카오맵 `map.kakao.com/place/14955135`, 시청점 네이버지도 주소검색 `m.map.naver.com/search?query=문경시 당교3길 17`·카카오맵 `map.kakao.com/link/map/청산공인 시청점,36.58530,128.19012` — 네이버지도는 HTTP 200 본문 확인, 카카오맵 2개는 브라우저에서 장소·마커 표시 확인). 태양광 내용 0건. JSON-LD AboutPage + RealEstateAgent.
+  - 홈 `#about` 섹션은 요약 유지 + "사무소 소개 자세히 보기 · 오시는 길 ›" 버튼(`about.html`) 추가. 7개 기존 페이지 + 신규 3개 페이지 푸터에 `사무소 소개·오시는 길`·`개인정보처리방침`·`이용약관` 링크 추가, `guide-vacant-house.html` 푸터에 빠져 있던 `📋 무료 정보 받기 (체크리스트 PDF)` 링크 추가.
+- **배포 PDF 2종 재생성**(`work/digital-products/free.html`·`farm-shelter-free.html` → `build.py free`·`build_farm_shelter.py free` → `docs/` 원본과 사이트 사본 동기화):
+  - `checklist-return-farm.pdf`(917,990 B)·`checklist-farm-shelter.pdf`(879,863 B), 각 A4 4쪽·페이지 넘침 0. 재생성 뒤 `subset_fonts` 없이 `deflate_fonts=True`·오브젝트 스트림으로 재압축해 2.7MB→0.9MB(텍스트·링크·100dpi 렌더링 동일).
+  - 4쪽 스티비 링크·"구독하기 (스티비)"·"무료 주간 소식지" 삭제 → `청산부동산.com`·유튜브 `@good-house1`·`무료 정보 받기` 안내와 상대 체크리스트 PDF 상호 링크로 교체. 1·2·3쪽 하단 "무료 주간 소식지 구독" → "무료 정보 받기".
+  - `checklist-return-farm.pdf` 1쪽 "태양광 현장 영상" 문구와 4쪽 "태양광 수익·허가 진단기" 삭제(3쪽 문항 12 주변환경 이격 확인의 태양광은 유지).
+- **P1 수정**:
+  - 홈 상단 배지 `문경 504 · 상주 50 · 예천 26건` 하드코딩 → `__REGION_BADGE__` 자리표시 + `build.py`가 매물 집계로 생성(현재 `문경 506 · 상주 51 · 예천 27건`).
+  - 영상 탭 소개 문구 `구독자 3.12K · 영상 324편` → `구독자 3,120명 · 영상 327편`(2026-12-27 확인치).
+  - 가이드 3편 H1 = 글 제목(헤더 사이트명은 `span.brandname`).
+  - `sitemap.xml`: 12개 URL(신규 3종 + about priority 0.7·privacy/terms 0.3)로 늘리고, lastmod는 매 빌드 오늘 날짜로 덮어쓰지 않고 `data/lastmod.json`에 파일별 SHA-256을 기록해 **내용이 바뀐 페이지만** 오늘 날짜로 갱신.
+- `verify.py`: 신설 페이지·푸터 링크·동적 배지·H1·사이트맵 lastmod·PDF 재생성 검사 추가(+4회차 가이드 검사) → **719항목 ALL PASS**. 로컬 390·1280 스크린숏 `receipts/2026-12-29-adsense-p0-p1/`(가로 넘침 0, JS 오류 0).
+- 배포: GitHub 커밋 `7a674a4`(privacy·terms·about·sitemap)·`fe2b693`(index·template·build·verify)·`300122e`(도구 3종 푸터)·`067350f`(가이드 3편+4회차 가이드)·`d482cdd`(4회차 요약표 PNG·sitemap)·`7104977`(인피드 🧭 카드·build·verify)·`263bcbb`(체크리스트 1호 PDF)·`6d9b26d`(체크리스트 2호 PDF)·README(본 문서 커밋) — 브라우저 Upload files 분할 업로드(`git push`·Contents API는 403). 라이브 검증 결과는 `receipts/2026-12-29-adsense-p0-p1/live-verify.txt`.
+
+## 4회차 가이드 guide-road-access.html 라이브 배포 (2026-12-29, 대용님 "올려줘" 승인)
+- `work/content-round-4/`의 4회차 산출물을 사이트에 합쳤습니다: `guide-road-access.html`(55,994B, H1 「시골집·땅 사기 전 맹지·도로·건축물대장 이것만 보면 됩니다」, Article+FAQPage JSON-LD 6문항, 다크모드 지원) + `guide-road-access-summary.png`(1080×2182 요약표).
+- 아직 없는 `contact.html` 링크 1곳을 `about.html`로 교체(사이트 전체·사이트맵 `contact.html` 0건, 404 0건).
+- 첫 화면 인피드 가이드 카드에 🧭 「시골집·땅 사기 전 맹지·도로·건축물대장 확인법」 추가(가이드 인피드 순서: 귀농귀촌 → 체크리스트 PDF → 농지 → 빈집 → 맹지·도로 → 도구).
+- `build.py` 사이트맵에 `guide-road-access.html`(monthly 0.8, lastmod 2026-12-29) 추가 → **13개 URL**. `verify.py`에 맹지·도로 가이드 검사·배너 8개·contact.html 0건 검사 추가 → **719항목 ALL PASS**.
+- 배포: GitHub 커밋 `067350f`(guide-road-access.html)·`d482cdd`(요약표 PNG·sitemap.xml)·`7104977`(인피드 🧭 카드·build.py·verify.py) — 라이브 `guide-road-access.html`·`guide-road-access-summary.png` HTTP 200 + SHA-256 일치, Search Console 사이트맵 재제출·색인 생성 요청 결과는 `receipts/2026-12-29-adsense-p0-p1/gsc.txt`.
