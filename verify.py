@@ -1055,10 +1055,10 @@ check('홈 #about 섹션에 사무소 소개 상세 링크', ('<a href="%s/about
 # 14-4) P1: 상단 배지 동적 집계 + 유튜브 최신치
 _dm = re.search(r'문경 <b>(\d+)</b> · 상주 <b>(\d+)</b> · 예천 <b>(\d+)</b>건', SRC)
 _cnt = {k: sum(1 for d in data if k in d['r']) for k in ['문경', '상주', '예천']}
-check('첫 화면 상단 배지: 실제 매물 집계로 생성(문경 506·상주 51·예천 27)', bool(_dm) and _dm.groups() == (str(_cnt['문경']), str(_cnt['상주']), str(_cnt['예천'])),
+check('첫 화면 상단 배지: 실제 매물 집계로 생성(문경 %s·상주 %s·예천 %s)' % (_cnt['문경'], _cnt['상주'], _cnt['예천']), bool(_dm) and _dm.groups() == (str(_cnt['문경']), str(_cnt['상주']), str(_cnt['예천'])),
       str(_dm.groups() if _dm else None))
-check('첫 화면 배지 옛 하드코딩 값(504·50·26) 없음', '<b>504</b>' not in SRC and '<b>50</b>' not in SRC and '<b>26</b>' not in SRC)
 _tpl = open('template.html', encoding='utf-8').read()
+check('첫 화면 배지 옛 하드코딩 값 없음(template은 자리표시, index는 동적 집계와 일치)', '__REGION_BADGE__' in _tpl and _tpl.count('__REGION_BADGE__') == 1)
 _bpy2 = open('build.py', encoding='utf-8').read()
 check('template.html 배지 자리표시 __REGION_BADGE__ + build.py가 N_MG·N_SJ·N_YC로 치환',
       '__REGION_BADGE__' in _tpl and 'REGION_BADGE = f"문경 <b>{N_MG}</b> · 상주 <b>{N_SJ}</b> · 예천 <b>{N_YC}</b>건"' in _bpy2
