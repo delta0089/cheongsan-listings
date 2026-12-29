@@ -236,11 +236,11 @@ if os.path.exists('sitemap.xml'):
         root = ET.fromstring(open('sitemap.xml', encoding='utf-8').read())
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         locs = [u.find(ns + 'loc').text for u in root.findall(ns + 'url')]
-        check('sitemap XML 파싱 + 루트·계산기 3개·가이드 3개·신뢰 페이지 3개(소개·개인정보·약관)·무료 체크리스트 PDF 2종(12개 URL)',
+        check('sitemap XML 파싱 + 루트·계산기 3개·가이드 4개·신뢰 페이지 3개(소개·개인정보·약관)·무료 체크리스트 PDF 2종(13개 URL)',
               locs == [SITE + '/', SITE + '/cost-calc.html', SITE + '/land-check.html',
                        SITE + '/rural-tax.html',
                        SITE + '/guide-return-farm.html', SITE + '/guide-farmland-cert.html',
-                       SITE + '/guide-vacant-house.html',
+                       SITE + '/guide-vacant-house.html', SITE + '/guide-road-access.html',
                        SITE + '/about.html', SITE + '/privacy.html', SITE + '/terms.html',
                        SITE + '/checklist-return-farm.pdf', SITE + '/checklist-farm-shelter.pdf'], str(locs))
         _sm_items = {u.find(ns + 'loc').text: (u.find(ns + 'lastmod').text if u.find(ns + 'lastmod') is not None else '')
@@ -385,8 +385,8 @@ for _href, _ico, _label, _sub in [
           and ('<b>%s</b>' % _label) in body
           and ('<small>%s</small>' % _sub) in body
           and ('<span class="ico" aria-hidden="true">%s</span>' % _ico) in body)
-check('첫 화면 도구·체크리스트 배너 7개(가이드 3 + 도구 3 + 체크리스트 PDF 1, 중복 없음)',
-      body.count('<a class="calcbanner') == 7 and body.count('<a class="calcbanner"') == 3,
+check('첫 화면 도구·체크리스트 배너 8개(가이드 4 + 도구 3 + 체크리스트 PDF 1, 중복 없음)',
+      body.count('<a class="calcbanner') == 8 and body.count('<a class="calcbanner"') == 3,
       '전체 %d개 / 도구 %d개' % (body.count('<a class="calcbanner'), body.count('<a class="calcbanner"')))
 
 # 11) 부동산 매매 부대비용 1분 계산기 cost-calc.html
@@ -983,7 +983,8 @@ NEW_PAGES = ['about.html', 'privacy.html', 'terms.html']
 for _fn in NEW_PAGES:
     check(_fn + ' 존재', os.path.exists(_fn))
 ALL_HTML = ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html',
-            'guide-farmland-cert.html', 'guide-vacant-house.html', 'about.html', 'privacy.html', 'terms.html']
+            'guide-farmland-cert.html', 'guide-vacant-house.html', 'guide-road-access.html',
+            'about.html', 'privacy.html', 'terms.html']
 for _fn in ALL_HTML:
     _s = open(_fn, encoding='utf-8').read()
     check(_fn + ' 푸터 → 개인정보처리방침 링크', ('%s/privacy.html' % SITE) in _s)
@@ -1096,6 +1097,66 @@ try:
           str(_fsl))
 except Exception as e:
     check('PDF 텍스트 검사(pymupdf)', False, str(e))
+
+# 14-6) 4회차 가이드 guide-road-access.html (맹지·도로·건축물대장, 2026-12-29 배포)
+RA = open('guide-road-access.html', encoding='utf-8').read() if os.path.exists('guide-road-access.html') else ''
+RA_PNG = 'guide-road-access-summary.png'
+check('guide-road-access.html 존재', os.path.exists('guide-road-access.html'))
+check('맹지·도로 가이드 요약표 PNG 존재·크기', os.path.exists(RA_PNG) and os.path.getsize(RA_PNG) > 100000
+      and open(RA_PNG, 'rb').read(8) == b'\x89PNG\r\n\x1a\n',
+      '%d bytes' % (os.path.getsize(RA_PNG) if os.path.exists(RA_PNG) else 0))
+check('맹지·도로 가이드 title·canonical·og:url',
+      '<title>시골집·땅 사기 전 맹지·도로·건축물대장 확인법 (2026~2027) | 문경 청산공인중개사사무소</title>' in RA
+      and ('<link rel="canonical" href="%s/guide-road-access.html">' % SITE) in RA
+      and ('<meta property="og:url" content="%s/guide-road-access.html">' % SITE) in RA)
+check('맹지·도로 가이드 h1 = 글 제목', '<h1>시골집·땅 사기 전<br>맹지·도로·건축물대장<br>이것만 보면 됩니다</h1>' in RA
+      and '<span class="brandname">문경 청산공인중개사사무소</span>' in RA)
+check('맹지·도로 가이드 tel·유튜브·요약표 삽입', 'tel:054-554-0089' in RA
+      and 'https://www.youtube.com/@good-house1' in RA
+      and '<img src="guide-road-access-summary.png"' in RA
+      and ('href="%s/guide-road-access-summary.png"' % SITE) in RA)
+check('맹지·도로 가이드 → 체크리스트 PDF 미리보기·무료 도구 링크', ('%s/checklist-return-farm.pdf' % SITE) in RA
+      and ('%s/cost-calc.html' % SITE) in RA and ('%s/land-check.html' % SITE) in RA
+      and ('%s/rural-tax.html' % SITE) in RA)
+for _fn in ALL_HTML:
+    check(_fn + ' 에 아직 없는 contact.html 링크 0건', 'contact.html' not in open(_fn, encoding='utf-8').read())
+check('sitemap.xml에 contact.html 없음', 'contact.html' not in open('sitemap.xml', encoding='utf-8').read())
+_rab = re.findall(r'<script type="application/ld\+json">(.*?)</script>', RA, re.S)
+_rald = {}
+try:
+    _rald = json.loads(_rab[0]) if _rab else {}
+except Exception as e:
+    check('맹지·도로 가이드 JSON-LD 파싱', False, str(e))
+_ragraph = _rald.get('@graph') or []
+_raart = [n for n in _ragraph if n.get('@type') == 'Article']
+_rafaq = [n for n in _ragraph if n.get('@type') == 'FAQPage']
+check('맹지·도로 가이드 Article + FAQPage JSON-LD', len(_rab) == 1 and len(_raart) == 1 and len(_rafaq) == 1,
+      '%d/%d/%d' % (len(_rab), len(_raart), len(_rafaq)))
+if _raart:
+    check('맹지·도로 가이드 Article headline·날짜(2026-12-29)·작성자',
+          '맹지' in (_raart[0].get('headline') or '') and _raart[0].get('datePublished') == '2026-12-29'
+          and (_raart[0].get('author') or {}).get('name') == '박대용')
+if _rafaq:
+    _raq = _rafaq[0].get('mainEntity') or []
+    _rabody = RA.split('<body>', 1)[1].split('</body>')[0]
+    _ratext = re.sub(r'\s+', ' ', htmllib.unescape(re.sub(r'<[^>]+>', ' ', _rabody))).strip()
+    _rat = re.sub(r'\s+', '', _ratext).replace('㎡', '제곱미터')
+    _ramiss = []
+    for item in _raq:
+        if re.sub(r'\s+', '', item.get('name', '')).replace('㎡', '제곱미터') not in _rat:
+            _ramiss.append('질문:' + item.get('name', '')[:20])
+        if re.sub(r'\s+', '', (item.get('acceptedAnswer') or {}).get('text', '')).replace('㎡', '제곱미터') not in _rat:
+            _ramiss.append('답변:' + item.get('name', '')[:20])
+    check('맹지·도로 가이드 FAQ 본문 일치(6문항)', not _ramiss and len(_raq) == 6, str(_ramiss[:3]))
+    check('맹지·도로 가이드 본문 FAQ <details> 수 일치', RA.count('<details') == len(_raq), '%d개' % RA.count('<details'))
+check('첫 화면 인피드 카드: 🧭 맹지·도로·건축물대장 가이드',
+      ('<a class="calcbanner feat wide" href="%s/guide-road-access.html"' % SITE) in body
+      and '<b>시골집·땅 사기 전 맹지·도로·건축물대장 확인법</b>' in body
+      and '<span class="ico" aria-hidden="true">🧭</span>' in body)
+check('첫 화면 인피드 가이드 순서: 귀농귀촌 → 체크리스트 PDF → 농지 → 빈집 → 맹지·도로 → 도구',
+      0 <= body.find('guide-return-farm.html') < body.find('/checklist-return-farm.pdf')
+      < body.find('guide-farmland-cert.html') < body.find('guide-vacant-house.html')
+      < body.find('guide-road-access.html') < body.find('cost-calc.html'))
 
 print('\n결과:', 'ALL PASS' if ok else 'CHECK FAILED')
 sys.exit(0 if ok else 1)

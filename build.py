@@ -273,6 +273,7 @@ TODAY = datetime.datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat()
 SITEMAP_PAGES = [
     "/", "cost-calc.html", "land-check.html", "rural-tax.html",
     "guide-return-farm.html", "guide-farmland-cert.html", "guide-vacant-house.html",
+    "guide-road-access.html",
     "about.html", "privacy.html", "terms.html",
     "checklist-return-farm.pdf", "checklist-farm-shelter.pdf",
 ]
@@ -303,6 +304,7 @@ _SM_META = {
     "/": ("daily", "1.0"), "cost-calc.html": ("monthly", "0.8"), "land-check.html": ("monthly", "0.8"),
     "rural-tax.html": ("monthly", "0.8"), "guide-return-farm.html": ("monthly", "0.8"),
     "guide-farmland-cert.html": ("monthly", "0.8"), "guide-vacant-house.html": ("monthly", "0.8"),
+    "guide-road-access.html": ("monthly", "0.8"),
     "about.html": ("monthly", "0.7"), "privacy.html": ("yearly", "0.3"), "terms.html": ("yearly", "0.3"),
     "checklist-return-farm.pdf": ("monthly", "0.6"), "checklist-farm-shelter.pdf": ("monthly", "0.6"),
 }
