@@ -284,6 +284,9 @@ __JSONLD__
   .fininfo-grid{display:grid;grid-template-columns:1fr;gap:2px}
   @media(min-width:700px){ .fininfo-grid{grid-template-columns:1fr 1fr} }
   .fnote{margin-top:10px;font-size:10.5px;color:var(--muted);opacity:.85}
+  .about .about-more{margin:-4px 0 16px}
+  .about .about-more a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;
+    border-radius:99px;border:1.5px solid var(--forest);color:var(--forest);font-size:13.5px;font-weight:800}  
 
   /* ---------- bottom bar ---------- */
   .bar{
@@ -325,7 +328,7 @@ __JSONLD__
     <div class="trust">
       <span><b>2010년</b> 개업</span>
       <span>중개업소 <b>등록번호 126</b></span>
-      <span>문경 <b>504</b> · 상주 <b>50</b> · 예천 <b>26</b>건</span>
+      <span>__REGION_BADGE__</span>
       <span>당근 후기 <b>4.7</b></span>
       <span>평균 <b>3분</b> 응답</span>
     </div>
@@ -435,6 +438,7 @@ __JSONLD__
       <div class="fact"><span class="k">취급지역</span><span class="v">문경시 · 상주시 · 예천군</span></div>
       <div class="fact"><span class="k">유튜브</span><span class="v"><a href="https://www.youtube.com/@good-house1" target="_blank" rel="noopener">@good-house1 청산공인</a></span></div>
     </div>
+    <p class="about-more"><a href="__SITE__/about.html">사무소 소개 자세히 보기 · 오시는 길 ›</a></p>
     <h3 class="faq-h" id="faq-h">자주 묻는 질문</h3>
     <div class="faq">
 __FAQ_HTML__
@@ -455,6 +459,9 @@ __FAQ_HTML__
         매물 가격과 조건은 임대인 사정에 따라 수시로 변동될 수 있으니, 방문 전 전화로 확인해 주세요.
         유튜브 <a href="https://www.youtube.com/@good-house1">청산공인</a> 채널에서 매물 영상을 보실 수 있습니다.
         <a href="__SITE__/checklist-return-farm.pdf" target="_blank" rel="noopener">📋 무료 정보 받기 · 현장 체크리스트 PDF</a>
+        · <a href="__SITE__/about.html">사무소 소개·오시는 길</a>
+        · <a href="__SITE__/privacy.html">개인정보처리방침</a>
+        · <a href="__SITE__/terms.html">이용약관</a>
       </div>
     </div>
   </footer>
@@ -599,7 +606,7 @@ function render(){
     bar.innerHTML = `<div><strong>유튜브 매물영상 ${VIDS.length}편</strong></div><div class="tot">청산공인 채널</div>`;
     vsec.innerHTML = `<div class="vintro">
         <div class="play"></div>
-        <div><b>영상으로 보는 청산공인 매물</b><span>유튜브 @good-house1 · 구독자 3.12K · 영상 324편</span></div>
+        <div><b>영상으로 보는 청산공인 매물</b><span>유튜브 @good-house1 · 구독자 3,120명 · 영상 327편</span></div>
       </div>
       <div class="vlist">${VIDS.map(v=>{
         const m = (v.t||"").match(/매물번호\s*[:：]?\s*(\d{5,7})/);

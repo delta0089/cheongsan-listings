@@ -236,12 +236,26 @@ if os.path.exists('sitemap.xml'):
         root = ET.fromstring(open('sitemap.xml', encoding='utf-8').read())
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         locs = [u.find(ns + 'loc').text for u in root.findall(ns + 'url')]
-        check('sitemap XML 파싱 + 루트·계산기·진단기 3개·가이드 3개·무료 체크리스트 PDF 2종(9개 URL)',
+        check('sitemap XML 파싱 + 루트·계산기 3개·가이드 3개·신뢰 페이지 3개(소개·개인정보·약관)·무료 체크리스트 PDF 2종(12개 URL)',
               locs == [SITE + '/', SITE + '/cost-calc.html', SITE + '/land-check.html',
                        SITE + '/rural-tax.html',
                        SITE + '/guide-return-farm.html', SITE + '/guide-farmland-cert.html',
                        SITE + '/guide-vacant-house.html',
+                       SITE + '/about.html', SITE + '/privacy.html', SITE + '/terms.html',
                        SITE + '/checklist-return-farm.pdf', SITE + '/checklist-farm-shelter.pdf'], str(locs))
+        _sm_items = {u.find(ns + 'loc').text: (u.find(ns + 'lastmod').text if u.find(ns + 'lastmod') is not None else '')
+                     for u in root.findall(ns + 'url')}
+        _sm_bad = [k for k, v in _sm_items.items() if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', v)]
+        check('sitemap 모든 URL에 YYYY-MM-DD lastmod', not _sm_bad, str(_sm_bad))
+        _lm = os.path.join('data', 'lastmod.json')
+        if os.path.exists(_lm):
+            _lmj = json.load(open(_lm, encoding='utf-8'))
+            _lm_mismatch = [k.replace(SITE, '') or '/' for k, v in _sm_items.items()
+                            if (_lmj.get(((k.replace(SITE, '') or '/').lstrip('/') or '/')) or {}).get('date') != v]
+            check('sitemap lastmod = 페이지별 수정일 기록(data/lastmod.json)', not _lm_mismatch, str(_lm_mismatch))
+        _bpy = open('build.py', encoding='utf-8').read()
+        check('build.py 사이트맵 lastmod: 내용(SHA-256) 바뀜때만 오늘 날짜로 갱신(매 빌드 TODAY 덮어쓰기 아님)',
+              'sha256_file' in _bpy and 'lastmod.json' in _bpy and ('<lastmod>{TODAY}</lastmod>' not in _bpy), '')
     except Exception as e:
         check('sitemap XML 파싱', False, str(e))
 
@@ -632,7 +646,8 @@ if os.path.exists(gf_path):
     for _tool in ['land-check.html', 'rural-tax.html', 'cost-calc.html']:
         check('귀농귀촌 가이드 → %s 링크' % _tool, ('%s/%s' % (SITE, _tool)) in GF)
     check('귀농귀촌 가이드 → 매물찾기(사이트 루트) 링크', ('href="%s/"' % SITE) in GF)
-    check('귀농귀촌 가이드 h1', '<h1>문경 청산공인중개사사무소</h1>' in GF)
+    check('귀농귀촌 가이드 h1 = 글 제목(사이트명은 헤더 span.brandname)', '<h1>문경 귀농귀촌,<br>2026년 지원금 한눈에</h1>' in GF
+          and '<span class="brandname">문경 청산공인중개사사무소</span>' in GF and '<h1>문경 청산공인중개사사무소</h1>' not in GF)
     check('귀농귀촌 가이드 애드센스 자리 주석 2곳', GF.count('Google AdSense 광고 자리') == 2)
     for _t in ['귀농인 정착지원', '맞춤형', '빈집정비', '전입세대', '문경시']:
         check('귀농귀촌 가이드 문구: ' + _t, _t in GF)
@@ -697,7 +712,8 @@ if os.path.exists(fc_path):
     for _tool in ['land-check.html', 'rural-tax.html', 'cost-calc.html', 'guide-return-farm.html']:
         check('농지 가이드 → %s 링크' % _tool, ('%s/%s' % (SITE, _tool)) in FC)
     check('농지 가이드 → 매물찾기(사이트 루트) 링크', ('href="%s/"' % SITE) in FC)
-    check('농지 가이드 h1', '<h1>문경 청산공인중개사사무소</h1>' in FC)
+    check('농지 가이드 h1 = 글 제목(사이트명은 헤더 span.brandname)', '<h1>농지취득자격증명(농취증) ·<br>농지대장 완벽 가이드</h1>' in FC
+          and '<span class="brandname">문경 청산공인중개사사무소</span>' in FC and '<h1>문경 청산공인중개사사무소</h1>' not in FC)
     for _t in ['농지취득자격증명', '농지대장', '1,000㎡', '60일']:
         check('농지 가이드 문구: ' + _t, _t in FC)
     _fb = re.findall(r'<script type="application/ld\+json">(.*?)</script>', FC, re.S)
@@ -770,7 +786,8 @@ if os.path.exists(vh_path):
         check('빈집 가이드 → %s 링크' % _tool, ('%s/%s' % (SITE, _tool)) in VH)
     check('빈집 가이드 → 매물찾기(사이트 루트) 링크', ('href="%s/"' % SITE) in VH)
     check('빈집 가이드 → 체크리스트 PDF 링크', ('%s/checklist-return-farm.pdf' % SITE) in VH)
-    check('빈집 가이드 h1', '<h1>문경 청산공인중개사사무소</h1>' in VH)
+    check('빈집 가이드 h1 = 글 제목(사이트명은 헤더 span.brandname)', '<h1>문경 시골집·빈집<br>혜택만 쉽게 골라 담았어요</h1>' in VH
+          and '<span class="brandname">문경 청산공인중개사사무소</span>' in VH and '<h1>문경 청산공인중개사사무소</h1>' not in VH)
     check('빈집 가이드 요약표 이미지 본문 삽입(figure.sumfig·alt·크기)',
           '<figure class="sumfig">' in VH
           and '<img src="guide-vacant-house-summary.png"' in VH
@@ -837,9 +854,9 @@ check('첫 화면 스티비 링크·소식지 배너 0건(2026-12-26 제거)',
       '%d' % SRC.count(NEWS))
 check('첫 화면 하단 안내 무료 정보 받기 → 체크리스트 PDF 링크',
       ('<a href="%s" target="_blank" rel="noopener">📋 무료 정보 받기 · 현장 체크리스트 PDF</a>' % _PDF) in SRC)
-check('첫 화면 구독하기·소식지 구독 문구 없음(유튜브 구독자 표기는 유지)',
+check('첫 화면 구독하기·소식지 구독 문구 없음(유튜브 구독자 표기는 최신 확인치로)',
       '구독하기' not in SRC and '소식지 구독' not in SRC and '무료 소식지' not in SRC
-      and '구독자 3.12K' in SRC)
+      and '구독자 3,120명' in SRC and '영상 327편' in SRC and '3.12K' not in SRC and '324편' not in SRC)
 for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html']:
     check(_fn + ' 존재(스티비 제거 검사)', os.path.exists(_fn))
     if not os.path.exists(_fn):
@@ -960,6 +977,125 @@ check('첫 화면 기본 선택 group = "전체"(1번 칩 활성, 매물 바로 
       and 'aria-pressed="${g.key===group}"' in SRC)
 check('알 수 없는 group일 때 폴백도 전체 칩',
       'GROUPS.find(x=>x.key===group) || GROUPS.find(x=>x.key==="전체")' in SRC)
+
+# 14) 애드센스 통과 점검 P0·P1 수정 (2026-12-29)
+NEW_PAGES = ['about.html', 'privacy.html', 'terms.html']
+for _fn in NEW_PAGES:
+    check(_fn + ' 존재', os.path.exists(_fn))
+ALL_HTML = ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html',
+            'guide-farmland-cert.html', 'guide-vacant-house.html', 'about.html', 'privacy.html', 'terms.html']
+for _fn in ALL_HTML:
+    _s = open(_fn, encoding='utf-8').read()
+    check(_fn + ' 푸터 → 개인정보처리방침 링크', ('%s/privacy.html' % SITE) in _s)
+    check(_fn + ' 푸터 → 이용약관 링크', ('%s/terms.html' % SITE) in _s)
+    check(_fn + ' 푸터 → 사무소 소개·오시는 길 링크', ('%s/about.html' % SITE) in _s)
+    check(_fn + ' 무료 정보 받기(체크리스트 PDF) 링크', ('%s/checklist-return-farm.pdf' % SITE) in _s)
+    check(_fn + ' h1 정확히 1개', _s.count('<h1') == 1 and _s.count('</h1>') == 1, '%d/%d' % (_s.count('<h1'), _s.count('</h1>')))
+    check(_fn + ' 스티비 링크·스티비·구독하기 0건', _SB not in _s.lower() and '스티비' not in _s and '구독하기' not in _s)
+    check(_fn + ' 애드센스 코드 스니펫(head)', ('<script async src="%s" crossorigin="anonymous"></script>' % ADS_SCRIPT) in _s.split('</head>', 1)[0])
+    check(_fn + ' 애드센스 메타 google-adsense-account', ('<meta name="google-adsense-account" content="%s">' % ADS_CLIENT) in _s)
+    _canon = ('<link rel="canonical" href="%s/">' % SITE) if _fn == 'index.html' else ('<link rel="canonical" href="%s/%s">' % (SITE, _fn))
+    check(_fn + ' canonical', _canon in _s)
+    check(_fn + ' 스타일톤(로열블루·화이트·쿨그레이) 유지', all(x in _s for x in ['--forest:#1D4ED8', '--paper:#F3F5F8', '--card:#FFFFFF']))
+for _fn in [x for x in ALL_HTML if x != 'index.html']:
+    check(_fn + ' 태양광 문구 0건', '태양광' not in open(_fn, encoding='utf-8').read())
+check('첫 화면(사이트 틀) 태양광 문구 0건(매물 DATA 제외)', '태양광' not in _site_chrome)
+
+# 14-1) 개인정보처리방침 privacy.html
+PRV = open('privacy.html', encoding='utf-8').read() if os.path.exists('privacy.html') else ''
+check('개인정보처리방침 title·og:url', '<title>개인정보처리방침 | 문경 청산공인중개사사무소</title>' in PRV
+      and ('property="og:url" content="%s/privacy.html"' % SITE) in PRV)
+for _t in ['개인정보처리방침', '수집하는 개인정보 항목', '전화·문자 상담', '이름(또는 호칭)', '연락처(전화번호)',
+           '개인정보의 수집·이용 목적', '보유·이용 기간 및 파기', '지체 없이 파기', '제3자 제공', '처리 위탁',
+           'Google AdSense', '쿠키', '맞춤형 광고', 'policies.google.com/technologies/ads', 'adssettings.google.com',
+           '이용자의 권리', '열람·정정·삭제·처리정지', '개인정보 보호책임자', '박대용', '054-554-0089',
+           '문경시 중앙로 276', '시행일']:
+    check('개인정보처리방침 문구: ' + _t, _t in PRV)
+
+# 14-2) 이용약관 terms.html
+TRM = open('terms.html', encoding='utf-8').read() if os.path.exists('terms.html') else ''
+check('이용약관 title·og:url', '<title>이용약관 | 문경 청산공인중개사사무소</title>' in TRM
+      and ('property="og:url" content="%s/terms.html"' % SITE) in TRM)
+for _t in ['이용약관', '목적', '매물 정보', '참고용', '법적 효력', '가이드·체크리스트', '면책', '저작권',
+           '무단으로 복제', '서비스의 변경·중단', '준거법', '대한민국 법률', '관할 법원', '시행일']:
+    check('이용약관 문구: ' + _t, _t in TRM)
+
+# 14-3) 사무소 소개·오시는 길 about.html
+ABT = open('about.html', encoding='utf-8').read() if os.path.exists('about.html') else ''
+check('사무소 소개 title·og:url', '<title>사무소 소개·오시는 길 | 문경 청산공인중개사사무소</title>' in ABT
+      and ('property="og:url" content="%s/about.html"' % SITE) in ABT)
+for _t in ['2010년', '등록번호', '<td>126</td>', '111-03-12845', '박대용', '중앙로 276', '당교3길 17',
+           '054-554-0089', '010-7203-5990', '09:00~18:00', '일요일 휴무', '문경시', '상주시', '예천군',
+           '아파트', '농가주택', '토지·임야', '상가·점포', '상담 안내', '네이버지도에서 보기', '카카오맵에서 보기']:
+    check('사무소 소개 문구: ' + _t, _t in ABT)
+check('사무소 소개 지도 링크: 본점 네이버지도(플레이스 19769524)',
+      'https://m.place.naver.com/place/19769524/home' in ABT)
+check('사무소 소개 지도 링크: 본점 카카오맵(플레이스 14955135)',
+      'https://map.kakao.com/place/14955135' in ABT)
+check('사무소 소개 지도 링크: 시청점 네이버지도 주소검색',
+      'https://m.map.naver.com/search?query=%EB%AC%B8%EA%B2%BD%EC%8B%9C%20%EB%8B%B9%EA%B5%903%EA%B8%B8%2017' in ABT)
+check('사무소 소개 지도 링크: 시청점 카카오맵 좌표(?청산공인 시청점,36.58530,128.19012)',
+      'https://map.kakao.com/link/map/%EC%B2%AD%EC%82%B0%EA%B3%B5%EC%9D%B8%20%EC%8B%9C%EC%B2%AD%EC%A0%90,36.58530,128.19012' in ABT)
+check('사무소 소개 지도 링크 새 창(target=_blank rel=noopener)', ABT.count('target="_blank" rel="noopener"') >= 9)
+_ab = re.findall(r'<script type="application/ld\+json">(.*?)</script>', ABT, re.S)
+_abld = json.loads(_ab[0]) if _ab else {}
+_abgraph = _abld.get('@graph') or []
+_aborg = [n for n in _abgraph if n.get('@type') == 'RealEstateAgent']
+_abpg = [n for n in _abgraph if n.get('@type') == 'AboutPage']
+check('사무소 소개 JSON-LD AboutPage + RealEstateAgent', len(_ab) == 1 and len(_aborg) == 1 and len(_abpg) == 1)
+if _aborg:
+    _o = _aborg[0]
+    check('사무소 소개 JSON-LD: 개업 2010·등록번호 126·사업자번호·지점 2곳·좌표·영업시간',
+          _o.get('foundingDate') == '2010' and (_o.get('identifier') or {}).get('value') == '126'
+          and _o.get('vatID') == '111-03-12845' and len(_o.get('location') or []) == 2
+          and bool(_o.get('geo')) and bool(_o.get('openingHoursSpecification')))
+check('홈 #about 섹션에 사무소 소개 상세 링크', ('<a href="%s/about.html">사무소 소개 자세히 보기 · 오시는 길 ›</a>' % SITE) in SRC)
+
+# 14-4) P1: 상단 배지 동적 집계 + 유튜브 최신치
+_dm = re.search(r'문경 <b>(\d+)</b> · 상주 <b>(\d+)</b> · 예천 <b>(\d+)</b>건', SRC)
+_cnt = {k: sum(1 for d in data if k in d['r']) for k in ['문경', '상주', '예천']}
+check('첫 화면 상단 배지: 실제 매물 집계로 생성(문경 506·상주 51·예천 27)', bool(_dm) and _dm.groups() == (str(_cnt['문경']), str(_cnt['상주']), str(_cnt['예천'])),
+      str(_dm.groups() if _dm else None))
+check('첫 화면 배지 옛 하드코딩 값(504·50·26) 없음', '<b>504</b>' not in SRC and '<b>50</b>' not in SRC and '<b>26</b>' not in SRC)
+_tpl = open('template.html', encoding='utf-8').read()
+_bpy2 = open('build.py', encoding='utf-8').read()
+check('template.html 배지 자리표시 __REGION_BADGE__ + build.py가 N_MG·N_SJ·N_YC로 치환',
+      '__REGION_BADGE__' in _tpl and 'REGION_BADGE = f"문경 <b>{N_MG}</b> · 상주 <b>{N_SJ}</b> · 예천 <b>{N_YC}</b>건"' in _bpy2
+      and 'out.replace("__REGION_BADGE__", REGION_BADGE)' in _bpy2)
+check('유튜브 소개 문구 최신 확인치(구독자 3,120명·영상 327편)', '구독자 3,120명' in SRC and '영상 327편' in SRC)
+
+# 14-5) P0-4 재생성 PDF 2종: 스티비·구독·내린 태양광 항목 잔존 0건
+try:
+    import pymupdf
+    _rf = pymupdf.open('checklist-return-farm.pdf')
+    _fs = pymupdf.open('checklist-farm-shelter.pdf')
+    _rft = '\n'.join(p.get_text() for p in _rf)
+    _fst = '\n'.join(p.get_text() for p in _fs)
+    _rfl = [l.get('uri') for p in _rf for l in p.get_links() if l.get('uri')]
+    _fsl = [l.get('uri') for p in _fs for l in p.get_links() if l.get('uri')]
+    check('체크리스트 1호 PDF 4쪽', _rf.page_count == 4, '%d쪽' % _rf.page_count)
+    check('체크리스트 1호 PDF: stibee·스티비·구독·소식지 0건',
+          all(w not in _rft.lower() for w in ['stibee', '스티비', '구독', '소식지'])
+          and all('stibee' not in (u or '').lower() for u in _rfl))
+    _tg = [m.start() for m in re.finditer('태양광', _rft)]
+    _tg_ctx = all(('송전탑' in _rft[max(0, i - 60):i + 60] or '풍력' in _rft[max(0, i - 60):i + 60]) for i in _tg)
+    check('체크리스트 1호 PDF: 태양광은 3쪽 주변환경 이격 확인(문항 12)에만(현장 영상·허가 진단기 삭제)',
+          len(_tg) == 3 and _tg_ctx and '태양광 현장 영상' not in _rft and '태양광 수익' not in _rft and '허가 진단기' not in _rft,
+          '%d회' % len(_tg))
+    check('체크리스트 1호 PDF: 청산부동산.com·유튜브·무료 정보 받기 안내 + 체크리스트 2호 PDF 링크',
+          '청산부동산.com' in _rft and '무료 정보 받기' in _rft and 'https://www.youtube.com/@good-house1' in _rfl
+          and 'https://xn--2q1b16p6rcca554m.com/' in _rfl and 'https://xn--2q1b16p6rcca554m.com/checklist-farm-shelter.pdf' in _rfl,
+          str(_rfl))
+    check('체크리스트 2호 PDF 4쪽', _fs.page_count == 4, '%d쪽' % _fs.page_count)
+    check('체크리스트 2호 PDF: stibee·스티비·구독·소식지·태양광 0건',
+          all(w not in _fst.lower() for w in ['stibee', '스티비', '구독', '소식지', '태양광'])
+          and all('stibee' not in (u or '').lower() for u in _fsl))
+    check('체크리스트 2호 PDF: 청산부동산.com·유튜브·무료 정보 받기 안내 + 체크리스트 1호 PDF 링크',
+          '청산부동산.com' in _fst and '무료 정보 받기' in _fst and 'https://www.youtube.com/@good-house1' in _fsl
+          and 'https://xn--2q1b16p6rcca554m.com/' in _fsl and 'https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf' in _fsl,
+          str(_fsl))
+except Exception as e:
+    check('PDF 텍스트 검사(pymupdf)', False, str(e))
 
 print('\n결과:', 'ALL PASS' if ok else 'CHECK FAILED')
 sys.exit(0 if ok else 1)

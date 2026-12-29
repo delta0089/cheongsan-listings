@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 청산부동산 매물 미니앱 빌드: data/*.tsv + data/videos.json -> index.html (+ robots.txt, sitemap.xml)
-import json, glob, os, re, sys, html, datetime
+import json, glob, os, re, sys, html, datetime, hashlib
 from zoneinfo import ZoneInfo
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -222,6 +222,9 @@ out = out.replace("__DESC_OG__", DESC_OG).replace("__DESC__", DESC)
 out = out.replace("__SITE__", SITE)
 out = out.replace("__JSONLD__", jsonld())
 out = out.replace("__FAQ_HTML__", faq_html(FAQ))
+# 상단 배지: 매물 집계를 매 빌드마다 다시 계산해 넣음(2026-12-29 하드코딩 제거)
+REGION_BADGE = f"문경 <b>{N_MG}</b> · 상주 <b>{N_SJ}</b> · 예천 <b>{N_YC}</b>건"
+out = out.replace("__REGION_BADGE__", REGION_BADGE)
 open(os.path.join(BASE, "index.html"), "w", encoding="utf-8").write(out)
 
 # ---------------------------------------------------------------- robots.txt / sitemap.xml
@@ -265,64 +268,55 @@ Sitemap: {SITE}/sitemap.xml
 open(os.path.join(BASE, "robots.txt"), "w", encoding="utf-8").write(ROBOTS)
 
 TODAY = datetime.datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat()
-SITEMAP = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>{SITE}/</loc>
-    <lastmod>{TODAY}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>{SITE}/cost-calc.html</loc>
-    <lastmod>{TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{SITE}/land-check.html</loc>
-    <lastmod>{TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{SITE}/rural-tax.html</loc>
-    <lastmod>{TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{SITE}/guide-return-farm.html</loc>
-    <lastmod>{TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{SITE}/guide-farmland-cert.html</loc>
-    <lastmod>{TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{SITE}/guide-vacant-house.html</loc>
-    <lastmod>{TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>{SITE}/checklist-return-farm.pdf</loc>
-    <lastmod>{TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>{SITE}/checklist-farm-shelter.pdf</loc>
-    <lastmod>{TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-</urlset>
-"""
+# 사이트맵 12개 URL. lastmod는 매 빌드 오늘 날짜로 덮어쓰지 않고,
+# 페이지 파일 내용(SHA-256)이 바뀔 때만 오늘 날짜로 갱신해 data/lastmod.json에 기록한다(2026-12-29).
+SITEMAP_PAGES = [
+    "/", "cost-calc.html", "land-check.html", "rural-tax.html",
+    "guide-return-farm.html", "guide-farmland-cert.html", "guide-vacant-house.html",
+    "about.html", "privacy.html", "terms.html",
+    "checklist-return-farm.pdf", "checklist-farm-shelter.pdf",
+]
+LM_PATH = os.path.join(DATA, "lastmod.json")
+LM = json.load(open(LM_PATH, encoding="utf-8")) if os.path.exists(LM_PATH) else {}
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+_lastmod = {}
+for _path in SITEMAP_PAGES:
+    _fn = "index.html" if _path == "/" else _path.lstrip("/")
+    _fp = os.path.join(BASE, _fn)
+    if not os.path.exists(_fp):
+        print("WARN sitemap 대상 파일 없음:", _fn)
+        continue
+    _sha = sha256_file(_fp)
+    _prev = LM.get(_path) or {}
+    if _prev.get("sha") == _sha and _prev.get("date"):
+        _lastmod[_path] = _prev["date"]
+    else:
+        _lastmod[_path] = TODAY
+    LM[_path] = {"sha": _sha, "date": _lastmod[_path]}
+json.dump(LM, open(LM_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+_SM_META = {
+    "/": ("daily", "1.0"), "cost-calc.html": ("monthly", "0.8"), "land-check.html": ("monthly", "0.8"),
+    "rural-tax.html": ("monthly", "0.8"), "guide-return-farm.html": ("monthly", "0.8"),
+    "guide-farmland-cert.html": ("monthly", "0.8"), "guide-vacant-house.html": ("monthly", "0.8"),
+    "about.html": ("monthly", "0.7"), "privacy.html": ("yearly", "0.3"), "terms.html": ("yearly", "0.3"),
+    "checklist-return-farm.pdf": ("monthly", "0.6"), "checklist-farm-shelter.pdf": ("monthly", "0.6"),
+}
+_sm_urls = []
+for _path in SITEMAP_PAGES:
+    if _path not in _lastmod:
+        continue
+    _cf, _pr = _SM_META[_path]
+    _loc = SITE + ("/" if _path == "/" else "/" + _path)
+    _sm_urls.append(f"  <url>\n    <loc>{_loc}</loc>\n    <lastmod>{_lastmod[_path]}</lastmod>\n"
+                    f"    <changefreq>{_cf}</changefreq>\n    <priority>{_pr}</priority>\n  </url>")
+SITEMAP = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           + "\n".join(_sm_urls) + "\n</urlset>\n")
 open(os.path.join(BASE, "sitemap.xml"), "w", encoding="utf-8").write(SITEMAP)
 
 # ---------------------------------------------------------------- ads.txt (Google AdSense)
