@@ -236,13 +236,14 @@ if os.path.exists('sitemap.xml'):
         root = ET.fromstring(open('sitemap.xml', encoding='utf-8').read())
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         locs = [u.find(ns + 'loc').text for u in root.findall(ns + 'url')]
-        check('sitemap XML 파싱 + 루트·계산기 3개·가이드 4개·신뢰 페이지 3개(소개·개인정보·약관)·무료 체크리스트 PDF 2종(13개 URL)',
+        check('sitemap XML 파싱 + 루트·계산기 3개·가이드 4개·신뢰 페이지 3개(소개·개인정보·약관)·무료 체크리스트 PDF 3종(14개 URL)',
               locs == [SITE + '/', SITE + '/cost-calc.html', SITE + '/land-check.html',
                        SITE + '/rural-tax.html',
                        SITE + '/guide-return-farm.html', SITE + '/guide-farmland-cert.html',
                        SITE + '/guide-vacant-house.html', SITE + '/guide-road-access.html',
                        SITE + '/about.html', SITE + '/privacy.html', SITE + '/terms.html',
-                       SITE + '/checklist-return-farm.pdf', SITE + '/checklist-farm-shelter.pdf'], str(locs))
+                       SITE + '/checklist-return-farm.pdf', SITE + '/checklist-farm-shelter.pdf',
+                       SITE + '/checklist-shelter-modular.pdf'], str(locs))
         _sm_items = {u.find(ns + 'loc').text: (u.find(ns + 'lastmod').text if u.find(ns + 'lastmod') is not None else '')
                      for u in root.findall(ns + 'url')}
         _sm_bad = [k for k, v in _sm_items.items() if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', v)]
@@ -913,6 +914,20 @@ check('귀농귀촌 가이드 체크리스트 2호 카드 문구', '무료 체�
 check('사이트맵에 체크리스트 2호 PDF 포함',
       ('<loc>%s</loc>' % PDF2_URL) in open('sitemap.xml', encoding='utf-8').read())
 
+# 11-10) 무료 체크리스트 3호 — 농막·모듈러 낭패 사례 PDF 배포 (2026-12-30)
+PDF3_URL = SITE + '/checklist-shelter-modular.pdf'
+_pdf3_ok = os.path.exists('checklist-shelter-modular.pdf')
+check('무료 체크리스트 3호 PDF 파일(checklist-shelter-modular.pdf) 존재·PDF 헤더·크기',
+      _pdf3_ok and os.path.getsize('checklist-shelter-modular.pdf') > 500000
+      and open('checklist-shelter-modular.pdf', 'rb').read(5) == b'%PDF-',
+      '%d bytes' % (os.path.getsize('checklist-shelter-modular.pdf') if _pdf3_ok else 0))
+check('귀농귀촌 가이드 도구 목록에 체크리스트 3호 PDF 카드(linkcard, 2호 바로 뒤)',
+      ('<a class="linkcard" href="%s" target="_blank" rel="noopener">' % PDF3_URL) in _gf_pdf
+      and 0 < _gf_pdf.find(PDF2_URL) < _gf_pdf.find(PDF3_URL), '%d곳' % _gf_pdf.count(PDF3_URL))
+check('귀농귀촌 가이드 체크리스트 3호 카드 문구', '무료 체크리스트 3호' in _gf_pdf and '낭패 사례 TOP 6' in _gf_pdf)
+check('사이트맵에 체크리스트 3호 PDF 포함',
+      ('<loc>%s</loc>' % PDF3_URL) in open('sitemap.xml', encoding='utf-8').read())
+
 # 12) 블루 & 화이트 톤 개편 (2026-12-20): 밝은 화이트·쿨그레이 고정 + 로열 블루 포인트
 for _fn in ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html', 'guide-farmland-cert.html', 'guide-vacant-house.html']:
     _s = open(_fn, encoding='utf-8').read()
@@ -1095,6 +1110,18 @@ try:
           '청산부동산.com' in _fst and '무료 정보 받기' in _fst and 'https://www.youtube.com/@good-house1' in _fsl
           and 'https://xn--2q1b16p6rcca554m.com/' in _fsl and 'https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf' in _fsl,
           str(_fsl))
+    _fm = pymupdf.open('checklist-shelter-modular.pdf')
+    _fmt = '\n'.join(p.get_text() for p in _fm)
+    _fml = [l.get('uri') for p in _fm for l in p.get_links() if l.get('uri')]
+    check('체크리스트 3호 PDF 4쪽', _fm.page_count == 4, '%d쪽' % _fm.page_count)
+    check('체크리스트 3호 PDF: stibee·스티비·구독·소식지·태양광·발전소·한전·선로 0건',
+          all(w not in _fmt.lower() for w in ['stibee', '스티비', '구독', '소식지', '태양광', '발전소', '한전', '선로'])
+          and all('stibee' not in (u or '').lower() for u in _fml))
+    check('체크리스트 3호 PDF: 실제 보도·판례/재구성 배지·10초 예방법·예상 추가비용·현장 10초 체크표',
+          all(w in _fmt for w in ['실제 보도·판례', '재구성 사례', '10초 예방법', '예상 추가비용', '현장 10초 체크표', '무료 정보 받기']))
+    check('체크리스트 3호 PDF 링크: 유튜브·청산부동산.com·자기 PDF·054-554-0089',
+          'https://www.youtube.com/@good-house1' in _fml and 'https://xn--2q1b16p6rcca554m.com/' in _fml
+          and PDF3_URL in _fml and '054-554-0089' in _fmt, str(_fml))
 except Exception as e:
     check('PDF 텍스트 검사(pymupdf)', False, str(e))
 

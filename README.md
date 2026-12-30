@@ -307,6 +307,14 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 - GitHub 커밋 **`671fd42`**(브라우저 Upload files 6파일: checklist-farm-shelter.pdf·guide-return-farm.html·sitemap.xml·build.py·verify.py·README). 라이브 `https://xn--2q1b16p6rcca554m.com/checklist-farm-shelter.pdf` **HTTP 200 · `application/pdf` · 2,958,687바이트**(로컬 SHA-256 `7ea0d426…` 일치), `/guide-return-farm.html`·`/sitemap.xml` 200 + 로컬 해시 일치, `/` 해시 `344c314f…` 그대로.
 - 유료판 `docs/문경_농막_체류형쉼터_설치신고_실전패키지_유료판.pdf`(A4 14쪽) + 엑셀 `docs/농막_체류형쉼터_예산_및_인허가_점검표.xlsx`(시트 2개)를 함께 제작했고, 크몽 업로드 대기 패키지는 `work/kmong/2nd-farm-shelter/`(사업자 인증 PENDING으로 등록 시도 안 함).
 
+## 무료 체크리스트 3호 — 농막·모듈러 낭패 사례 PDF (2026-12-30)
+- 주간 무료·유료 체크리스트 정기 발행 3회차. 무료판 PDF `docs/문경_농막_모듈러_낭패사례_무료체크리스트_3호.pdf`(A4 4쪽, 1,002,177바이트)를 영문 파일명 **`checklist-shelter-modular.pdf`**로 사이트 루트에 복사·배포했습니다.
+- 내용(2회차 설치·신고 20선과 차별화): **「농막·체류형 쉼터·이동식·모듈러, 모르고 샀다간 수천만 원 날린다」** — 실제 보도·판례 6건(대구지법 2025.1.23. 2023구합728 / 창원지법 2023.5.10. 2022구단11980 / 농식품부 운영지침·2026.11~12 전입신고 보도 / 대한경제 2026.9.15. PC 모듈러 / 광주 북구 2025.12.9.·세계일보 2026.10.10. / 채널A 2023.4.25.·세계일보 2022.3.21.) + 배지 구분(`실제 보도·판례` vs `현장에서 자주 벌어지는 재구성 사례`) + 사례별 10초 예방법·계약 전 확인 질문·예상 추가비용 + 현장 10초 체크표 10항목 + 문경시청 질문 5개.
+- `guide-return-farm.html` 「이주 전에 무료로 해보는 진단기·계산기」 도구 목록(linkcard)에 **📋 무료 체크리스트 3호 · 농막·모듈러 낭패 사례 TOP 6** 카드를 2호 카드 바로 뒤에 추가했습니다(다른 레이아웃·인피드·첫 화면 카드는 변경 없음). 원본 사본 `mini-apps/cheongsan-return-farm/guide-return-farm.html`에도 같은 카드 추가.
+- `build.py` 사이트맵에 `checklist-shelter-modular.pdf`(priority 0.6·monthly) 추가 → **14개 URL**. `verify.py` 사이트맵 목록 14개로 갱신 + 11-10 체크리스트 3호 PDF 검사 5개·PDF 텍스트/링크 검사 4개 추가 → **727항목 ALL PASS** (`receipts/2026-12-30-shelter-modular-3rd/verify.txt`).
+- 유료판 `docs/문경_농막_모듈러_수천만원_막는_계약방어_패키지_유료판.pdf`(A4 16쪽) + 엑셀 `docs/농막_모듈러_적법성_자동판정_및_리스크_계산표.xlsx`(시트 4개: ①적법성 자동판정 ②비용·리스크 계산 ③계약 전 점검표 ④기준·출처). 크몽 업로드 대기 패키지는 `work/kmong/3rd-shelter-modular/`.
+- 홍보 복붙 문구: `downloads/shelter-modular-3rd/홍보문구_네이버_유튜브.txt`.
+
 ## 스티비 뉴스레터 링크 전수 제거 + '무료 정보 받기' 체크리스트 PDF 교체 (2026-12-26)
 - 대용님 지시("옛 뉴스레터 구독하기 링크 … 전에것도 다 빼자")로 중단한 스티비(옛 뉴스레터 구독 링크, 2026-12-25 중단)를 사이트 전체에서 전수 제거했습니다.
 - **첫 화면**(`template.html` → `index.html`): 인피드 소식지 배너(`div.infeed[data-infeed="news"]` + `.newsbanner` CSS) 삭제 → 인피드 블록 3개(guide · calc · tax). 푸터의 뉴스레터 안내 문구는 `<a href="https://xn--2q1b16p6rcca554m.com/checklist-return-farm.pdf" target="_blank" rel="noopener">📋 무료 정보 받기 · 현장 체크리스트 PDF</a>`로 교체.

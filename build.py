@@ -233,7 +233,8 @@ open(os.path.join(BASE, "index.html"), "w", encoding="utf-8").write(out)
 # guide-return-farm.html(문경 귀농귀촌 지원금 총정리 가이드)·guide-farmland-cert.html(농지취득자격증명·농지대장 완벽 가이드)·
 # guide-vacant-house.html(문경 빈집·시골집 혜택 쉬운 정리, 2026-12-25)과
 # checklist-return-farm.pdf(무료 현장 체크리스트 20선 PDF, 2026-12-21)·
-# checklist-farm-shelter.pdf(무료 체크리스트 2호 농막·체류형 쉼터 PDF, 2026-12-23)는
+# checklist-farm-shelter.pdf(무료 체크리스트 2호 농막·체류형 쉼터 PDF, 2026-12-23)·
+# checklist-shelter-modular.pdf(무료 체크리스트 3호 농막·모듈러 낭패 사례 PDF, 2026-12-30)는
 # 손으로 쓴 정적 파일입니다(build.py가 만들지 않음). 사이트맵에는 루트와 함께 그 주소를 넣습니다.
 ROBOTS = f"""User-agent: *
 Allow: /
@@ -275,7 +276,7 @@ SITEMAP_PAGES = [
     "guide-return-farm.html", "guide-farmland-cert.html", "guide-vacant-house.html",
     "guide-road-access.html",
     "about.html", "privacy.html", "terms.html",
-    "checklist-return-farm.pdf", "checklist-farm-shelter.pdf",
+    "checklist-return-farm.pdf", "checklist-farm-shelter.pdf", "checklist-shelter-modular.pdf",
 ]
 LM_PATH = os.path.join(DATA, "lastmod.json")
 LM = json.load(open(LM_PATH, encoding="utf-8")) if os.path.exists(LM_PATH) else {}
@@ -307,6 +308,7 @@ _SM_META = {
     "guide-road-access.html": ("monthly", "0.8"),
     "about.html": ("monthly", "0.7"), "privacy.html": ("yearly", "0.3"), "terms.html": ("yearly", "0.3"),
     "checklist-return-farm.pdf": ("monthly", "0.6"), "checklist-farm-shelter.pdf": ("monthly", "0.6"),
+    "checklist-shelter-modular.pdf": ("monthly", "0.6"),
 }
 _sm_urls = []
 for _path in SITEMAP_PAGES:
