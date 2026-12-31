@@ -69,8 +69,18 @@ rows = sorted(items.values(), key=lambda d: -int(d["n"]))
 # 사진이 없는 매물은 ph = "" (화면에서 종류별 아이콘으로 깔끔하게 대체 표시)
 PHOTO_PATH = os.path.join(DATA, "photos.json")
 PHOTOS = json.load(open(PHOTO_PATH, encoding="utf-8")) if os.path.exists(PHOTO_PATH) else {}
+# 2027-01-01: cjbds 목록 썸네일이 비공개(404)인 매물은 로컬 대표사진으로 대체한다.
+# data/photo_overrides.json (매물번호 -> 페이지 폴더 기준 상대경로, 예: "images/636078.jpg")
+# 같은 폴더를 쓰는 GitHub Pages(청산부동산.com)와 매물찾기 미니앱(폴더 동봉 파일) 양쪽에서 그대로 열린다.
+PHOTO_OVERRIDE_PATH = os.path.join(DATA, "photo_overrides.json")
+PHOTO_OVERRIDES = json.load(open(PHOTO_OVERRIDE_PATH, encoding="utf-8")) if os.path.exists(PHOTO_OVERRIDE_PATH) else {}
 for d in rows:
     d["ph"] = PHOTOS.get(d["n"], "")
+    d["pl"] = PHOTO_OVERRIDES.get(d["n"], "")
+for _n, _rel in PHOTO_OVERRIDES.items():
+    if not os.path.exists(os.path.join(BASE, _rel)):
+        print("WARN 대표사진 재정의 파일 없음", _n, _rel)
+        sys.exit(1)
 
 # 가격 표시용 형식 점검: 숫자(콤마 허용) 또는 "보증금/월세"만 허용. 비정상은 NaN 표시의 원인이 된다.
 def price_ok(p):
@@ -337,3 +347,4 @@ print("region", Counter(d["r"].split()[1] if len(d["r"].split()) > 1 else d["r"]
 print("videos", len(VIDS))
 print("price format OK", len(rows))
 print("photos", sum(1 for d in rows if d.get("ph")), "/", len(rows), "(data/photos.json", len(PHOTOS), "entries)")
+print("local photos", sum(1 for d in rows if d.get("pl")), "/", len(rows), "(data/photo_overrides.json", len(PHOTO_OVERRIDES), "entries)")

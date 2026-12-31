@@ -18,12 +18,14 @@
 | `checklist-farm-shelter.pdf` | **무료 체크리스트 2호 — 농막·체류형 쉼터 설치·신고 20선 PDF** (A4 4쪽, 2,958,687바이트, 2026-12-23 라이브 배포). 원본은 `docs/문경_농막_체류형쉼터_설치신고_체크리스트_무료판.pdf`(제작 소스 `work/digital-products/farm-shelter-free.html`·`build_farm_shelter.py`). 주소 `https://xn--2q1b16p6rcca554m.com/checklist-farm-shelter.pdf` |
 | `template.html` | 화면 템플릿 (`__DATA__`, `__VIDS__`, `__JSONLD__`, `__FAQ_HTML__`, `__DESC__`, `__SITE__` 자리표시자) |
 | `build.py` | `data/*.tsv` + `data/videos.json` → `index.html` + `robots.txt` + `sitemap.xml` 생성 |
-| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 3종·무료 체크리스트 PDF 2종·스티비 링크 0건 검사·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2026-12-26: 489항목) |
+| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 3종·무료 체크리스트 PDF 2종·스티비 링크 0건 검사·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2027-01-01: 733항목) |
 | `make_og.py` | 공유 미리보기·구조화 데이터용 `og-image.png`(1200×630) 생성 |
 | `robots.txt` | 전체 허용 + AI 크롤러(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended 등) 명시 허용 + sitemap 위치 |
 | `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `guide-return-farm.html` + `guide-farmland-cert.html` + `guide-vacant-house.html` + `checklist-return-farm.pdf` + `checklist-farm-shelter.pdf` **9개 URL** |
 | `data/*.tsv` | 매물 원본 수집분 (`매물번호\|제목\|유형\|지역\|전용면적\|거래\|가격\|방수`) |
 | `data/videos.json` | 유튜브 @good-house1 최근 29편 (제목·조회수·게시시점, 재생 불가 1편 제외) |
+| `data/photo_overrides.json` | 문경랜드 썸네일이 비공개(404)인 매물의 로컬 대표사진 연결표 (매물번호 → 페이지 폴더 기준 상대경로, 2027-01-01: `636078` → `images/636078.jpg`) |
+| `images/636078.jpg` | `636078` 호계면 가도리 572평 밭 대표사진 (드론 항공 `gadori52_D14` 4:3 크롭, 640×480 progressive JPEG 95,731바이트) — 청산부동산.com·매물찾기 미니앱 양쪽에서 상대경로로 표시 |
 
 ## AI 검색(GEO)·검색엔진 보강 (2026-12-17)
 - `<head>`: `description`, `canonical`, `robots`, `geo.*`, `og:*`(이미지 포함), `twitter:*`
@@ -177,6 +179,15 @@
 - `photos.json`: `635569`·`622467` 삭제 → 사진 있는 매물 273건·없는 매물 309건(582건 기준).
 - `build.py` → items 582, `verify.py` **449항목 ALL PASS**.
 - 유형별: 토지·임야 273 · 상가·점포 90 · 단독주택 61 · 전원·농가주택 47 · 아파트·주상복합 22 · 빌라·연립 19 · 상가주택 14 · 원룸건물 13 · 다가구 10 · 빌딩·건물 8 · 분양권 8 · 숙박·콘도 8 · 공장·창고 3 · 기타부동산 3 · 사무실 1 · 오피스텔 1 · 다세대 1. 지역: 문경 500 · 상주 51 · 예천 27 · 봉화 2 · 의성 1 · 안동 1. 칩별: 전체 582 · 원룸·주택 44 · 아파트 30 · 전원·촌집 119 · 토지·임야 273 · 상가·점포 116.
+
+## 636078 호계면 가도리 대표사진 수동 반영 (2027-01-01)
+- 대용님 요청(`"1"`)으로 `636078`(호계면 가도리 572평 밭) 카드의 🌾 아이콘 대신 실제 현장 사진을 표시.
+- 원인: 문경랜드 목록 썸네일이 `[hidden]_d4854314_gadori52_01.jpg`로 비공개 처리되어 cjbds 직접 주소가 404 → `photos.json`으로는 표시 불가.
+- 대표컷: 드론 항공 `work/gadori-5-2/ad_photos/gadori52_D14.jpg`(파란지붕 농막·비닐하우스·밭·진입로가 한눈에 보이는 컷, 지번·차량번호·간판 등 개인정보 없음) 가운데를 4:3(1200×900)으로 잘라 `images/636078.jpg`(640×480 JPEG progressive, 95,731바이트)로 저장. 지번 노출 없음.
+- 연결 방식: `data/photo_overrides.json`(`{"636078": "images/636078.jpg"}`) → `build.py`가 `d.pl`로 넣고, `template.html` `photoHTML()`이 `d.ph`(cjbds)보다 먼저 `<img src="${d.pl}">`로 표시(로드 실패 시 기존처럼 아이콘 폴백). 페이지(청산부동산.com·GitHub Pages)와 매물찾기 미니앱이 같은 폴더를 쓰므로 **상대경로** 하나로 양쪽에서 열림 — 미니앱은 외부 네트워크를 차단해 절대 URL은 안 되고, `mini-app update`가 페이지 폴더의 `images/636078.jpg`를 동봉(`files` 목록에 포함)함을 확인.
+- `photos.json`은 그대로 277건. 사진 표시 = 277 + 로컬 1 = **278건**, 아이콘 309건(587건 기준).
+- `verify.py` 10-4절 6항목 추가 → **733항목 ALL PASS**. 라이브 `https://xn--2q1b16p6rcca554m.com/images/636078.jpg` HTTP 200 확인.
+- 다음 밤 12시 동기화 때: `photos.json`만 갱신하면 되고 `data/photo_overrides.json`·`images/636078.jpg`는 유지(636078이 목록에서 빠지면 자동으로 표시되지 않음).
 
 ## 문경랜드 자동 동기화 (2027-01-01)
 - 매일 밤 12시 정기 점검(금요일). cjbds.com 모바일 목록 page=1에서 변동(`633993` 빠짐)을 발견해 page=30까지 전수 대조(20건×29 + 30페이지 7건 = **587건**, page=31 빈 목록 확인; 직전 589건).

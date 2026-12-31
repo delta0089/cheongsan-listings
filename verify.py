@@ -293,9 +293,9 @@ check('재생 불가 영상 bTJ5LoUFAum 제외됨',
       all(v.get('id') != 'bTJ5LoUFAum' for v in vids) and len({v['id'] for v in vids}) == len(vids),
       '%d편·중복 %d' % (len(vids), len(vids) - len({v['id'] for v in vids})))
 _img_srcs = re.findall(r'<img[^>]+src="([^"]+)"', SRC)
-_img_allowed = {'https://i.ytimg.com/vi/${v.id}/hqdefault.jpg', '${PHOTO_BASE}${d.ph}'}
+_img_allowed = {'https://i.ytimg.com/vi/${v.id}/hqdefault.jpg', '${PHOTO_BASE}${d.ph}', '${d.pl}'}
 _img_bad = [u for u in _img_srcs if u not in _img_allowed]
-check('index.html <img>의 외부 이미지는 유튜브 hqdefault·cjbds 매물사진 2종뿐', not _img_bad, str(_img_bad[:5]))
+check('index.html <img>의 이미지 출처는 유튜브 hqdefault·cjbds 매물사진·로컬 대표사진 3종뿐', not _img_bad, str(_img_bad[:5]))
 check('i.ytimg.com 썸네일 URL은 영상 목록 JS의 hqdefault 1곳뿐',
       SRC.count('i.ytimg.com') == 1 and SRC.count('i.ytimg.com/vi/${v.id}/hqdefault.jpg') == 1,
       '%d곳' % SRC.count('i.ytimg.com'))
@@ -335,6 +335,32 @@ check('카드 글씨·버튼 큼직 개편: 제목 17px·가격 22px·버튼 13.
       and 'font-size:22px;line-height:1.1;letter-spacing:0;margin-top:1px}' in SRC
       and 'font-size:13.5px;font-weight:700;' in SRC and 'padding:10px 4px;' in SRC)
 check('사진 칸 120×90(4:3)이 340px 이하 고정폭 규칙에 걸리지 않음', 120 <= 340)
+
+# 10-4) 636078 가도리 대표사진 수동 반영 (2027-01-01, 대용님 요청 — cjbds 썸네일 비공개 404 대신 현장 사진)
+_ov_path = os.path.join('data', 'photo_overrides.json')
+_ov = json.load(open(_ov_path, encoding='utf-8')) if os.path.exists(_ov_path) else {}
+check('data/photo_overrides.json 존재·636078 → images/636078.jpg', _ov.get('636078') == 'images/636078.jpg', str(_ov))
+_p636 = os.path.join('images', '636078.jpg')
+_p636_ok = os.path.exists(_p636)
+try:
+    from PIL import Image as _PILImage
+    _p636_size = _PILImage.open(_p636).size if _p636_ok else None
+except Exception as _e:
+    _p636_size = None
+check('636078 대표사진 images/636078.jpg 존재·JPEG·40~110KB·640×480',
+      _p636_ok and open(_p636, 'rb').read(3) == b'\xff\xd8\xff'
+      and 40000 <= os.path.getsize(_p636) <= 110000 and _p636_size == (640, 480),
+      '%d bytes %s' % (os.path.getsize(_p636) if _p636_ok else 0, str(_p636_size)))
+_n636 = _by_n2.get('636078', {})
+check('636078 매물: ph=""(cjbds 비공개 썸네일) + pl="images/636078.jpg"',
+      _n636.get('ph') == '' and _n636.get('pl') == 'images/636078.jpg', str((_n636.get('ph'), _n636.get('pl'))))
+check('index.html: 로컬 대표사진 img(상대경로 ${d.pl}·로드 실패 시 아이콘 폴백)',
+      '<img src="${d.pl}" alt="" loading="lazy" decoding="async" width="640" height="480" onerror="this.parentNode.classList.add(\'noimg\');this.remove()">' in SRC)
+_tpl636 = open('template.html', encoding='utf-8').read()
+check('template photoHTML: 로컬 대표사진(d.pl)을 cjbds 썸네일보다 먼저 사용',
+      0 <= _tpl636.find('if(d.pl) return') < _tpl636.find('if(!d.ph) return'))
+check('로컬 대표사진 연결 매물 1건(636078) — 사진 있는 매물 278건',
+      sum(1 for d in data if d.get('pl')) == 1 and len(_ph_ok) == 277, '%d+%d' % (len(_ph_ok), sum(1 for d in data if d.get('pl'))))
 
 # 10-1) 첫 화면: 매물 목록이 먼저 → 매물 사이사이에 가이드·계산기·진단기·소식지 인피드 배치 (2026-12-20 개편)
 check('첫 화면 매물 목록(resultbar·grid)이 도구보다 먼저',
