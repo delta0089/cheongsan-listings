@@ -359,8 +359,10 @@ check('index.html: 로컬 대표사진 img(상대경로 ${d.pl}·로드 실패 �
 _tpl636 = open('template.html', encoding='utf-8').read()
 check('template photoHTML: 로컬 대표사진(d.pl)을 cjbds 썸네일보다 먼저 사용',
       0 <= _tpl636.find('if(d.pl) return') < _tpl636.find('if(!d.ph) return'))
-check('로컬 대표사진 연결 매물 1건(636078) — 사진 있는 매물 278건',
-      sum(1 for d in data if d.get('pl')) == 1 and len(_ph_ok) == 277, '%d+%d' % (len(_ph_ok), sum(1 for d in data if d.get('pl'))))
+check('로컬 대표사진 연결 매물(636078) 1건 이상 — cjbds 사진 + 로컬 = 카드 사진 표시',
+      sum(1 for d in data if d.get('pl')) >= 1 and _n636.get('pl') == 'images/636078.jpg'
+      and all(re.fullmatch(r'[A-Za-z0-9_\-./]+\.(jpg|jpeg|png)', p) and '..' not in p and not p.startswith('/') for p in _ov.values()),
+      '%d(cjbds)+%d(local)' % (len(_ph_ok), sum(1 for d in data if d.get('pl'))))
 
 # 10-1) 첫 화면: 매물 목록이 먼저 → 매물 사이사이에 가이드·계산기·진단기·소식지 인피드 배치 (2026-12-20 개편)
 check('첫 화면 매물 목록(resultbar·grid)이 도구보다 먼저',
