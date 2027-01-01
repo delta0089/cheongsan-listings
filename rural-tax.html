@@ -767,7 +767,8 @@
     else rows.push({ k:"지역", s:"no", v:"수도권·광역시·도시지역 (인구감소지역 아님)" });
 
     if(a.loc === "rural"){
-      if(a.price === "le3" || a.price === "hanok") rows.push({ k:"기준시가", s:"check", v:"4억 원 이하 — 새 지역 한도(정부안 4억 원) 이내지만 시행령 확인 필요" });
+      if(a.price === "le3") rows.push({ k:"기준시가", s:"check", v:"3억 원 이하 — 새 지역 한도(정부안 4억 원) 이내지만 시행령 확인 필요" });
+      else if(a.price === "hanok") rows.push({ k:"기준시가", s:"check", v:"등록 한옥 4억 원 이하 — 새 지역 한도(정부안 4억 원) 이내지만 시행령 확인 필요" });
       else if(a.price === "le9") rows.push({ k:"기준시가", s:"check", v:"3억 초과~9억 원 이하 — 새 지역 한도(정부안 4억 원) 초과 우려" });
       else if(a.price === "over") rows.push({ k:"기준시가", s:"no", v:"9억 원 초과" });
       else rows.push({ k:"기준시가", s:"check", v:"기준시가 확인 필요 (매매가로 추정)" });
