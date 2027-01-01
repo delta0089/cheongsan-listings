@@ -241,7 +241,9 @@ open(os.path.join(BASE, "index.html"), "w", encoding="utf-8").write(out)
 # cost-calc.html(매매 부대비용 계산기)·land-check.html(농지 건축 가능성 진단기)·
 # rural-tax.html(농어촌주택 비과세 진단기)·
 # guide-return-farm.html(문경 귀농귀촌 지원금 총정리 가이드)·guide-farmland-cert.html(농지취득자격증명·농지대장 완벽 가이드)·
-# guide-vacant-house.html(문경 빈집·시골집 혜택 쉬운 정리, 2026-12-25)과
+# guide-vacant-house.html(문경 빈집·시골집 혜택 쉬운 정리, 2026-12-25)·
+# guide-road-access.html(맹지·도로·건축물대장 확인법, 2026-12-29)·
+# guide-2027-transfer-tax.html(2027년 시골집·귀촌 양도세, 2027-01-01)와
 # checklist-return-farm.pdf(무료 현장 체크리스트 20선 PDF, 2026-12-21)·
 # checklist-farm-shelter.pdf(무료 체크리스트 2호 농막·체류형 쉼터 PDF, 2026-12-23)·
 # checklist-shelter-modular.pdf(무료 체크리스트 3호 농막·모듈러 낭패 사례 PDF, 2026-12-30)는
@@ -279,12 +281,13 @@ Sitemap: {SITE}/sitemap.xml
 open(os.path.join(BASE, "robots.txt"), "w", encoding="utf-8").write(ROBOTS)
 
 TODAY = datetime.datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat()
-# 사이트맵 12개 URL. lastmod는 매 빌드 오늘 날짜로 덮어쓰지 않고,
+# 사이트맵 15개 URL. lastmod는 매 빌드 오늘 날짜로 덮어쓰지 않고,
 # 페이지 파일 내용(SHA-256)이 바뀔 때만 오늘 날짜로 갱신해 data/lastmod.json에 기록한다(2026-12-29).
 SITEMAP_PAGES = [
     "/", "cost-calc.html", "land-check.html", "rural-tax.html",
     "guide-return-farm.html", "guide-farmland-cert.html", "guide-vacant-house.html",
     "guide-road-access.html",
+    "guide-2027-transfer-tax.html",
     "about.html", "privacy.html", "terms.html",
     "checklist-return-farm.pdf", "checklist-farm-shelter.pdf", "checklist-shelter-modular.pdf",
 ]
@@ -316,6 +319,7 @@ _SM_META = {
     "rural-tax.html": ("monthly", "0.8"), "guide-return-farm.html": ("monthly", "0.8"),
     "guide-farmland-cert.html": ("monthly", "0.8"), "guide-vacant-house.html": ("monthly", "0.8"),
     "guide-road-access.html": ("monthly", "0.8"),
+    "guide-2027-transfer-tax.html": ("monthly", "0.8"),
     "about.html": ("monthly", "0.7"), "privacy.html": ("yearly", "0.3"), "terms.html": ("yearly", "0.3"),
     "checklist-return-farm.pdf": ("monthly", "0.6"), "checklist-farm-shelter.pdf": ("monthly", "0.6"),
     "checklist-shelter-modular.pdf": ("monthly", "0.6"),

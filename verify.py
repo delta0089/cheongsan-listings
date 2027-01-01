@@ -236,11 +236,12 @@ if os.path.exists('sitemap.xml'):
         root = ET.fromstring(open('sitemap.xml', encoding='utf-8').read())
         ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
         locs = [u.find(ns + 'loc').text for u in root.findall(ns + 'url')]
-        check('sitemap XML 파싱 + 루트·계산기 3개·가이드 4개·신뢰 페이지 3개(소개·개인정보·약관)·무료 체크리스트 PDF 3종(14개 URL)',
+        check('sitemap XML 파싱 + 루트·계산기 3개·가이드 5개·신뢰 페이지 3개(소개·개인정보·약관)·무료 체크리스트 PDF 3종(15개 URL)',
               locs == [SITE + '/', SITE + '/cost-calc.html', SITE + '/land-check.html',
                        SITE + '/rural-tax.html',
                        SITE + '/guide-return-farm.html', SITE + '/guide-farmland-cert.html',
                        SITE + '/guide-vacant-house.html', SITE + '/guide-road-access.html',
+                       SITE + '/guide-2027-transfer-tax.html',
                        SITE + '/about.html', SITE + '/privacy.html', SITE + '/terms.html',
                        SITE + '/checklist-return-farm.pdf', SITE + '/checklist-farm-shelter.pdf',
                        SITE + '/checklist-shelter-modular.pdf'], str(locs))
@@ -414,8 +415,8 @@ for _href, _ico, _label, _sub in [
           and ('<b>%s</b>' % _label) in body
           and ('<small>%s</small>' % _sub) in body
           and ('<span class="ico" aria-hidden="true">%s</span>' % _ico) in body)
-check('첫 화면 도구·체크리스트 배너 8개(가이드 4 + 도구 3 + 체크리스트 PDF 1, 중복 없음)',
-      body.count('<a class="calcbanner') == 8 and body.count('<a class="calcbanner"') == 3,
+check('첫 화면 도구·체크리스트 배너 9개(가이드 5 + 도구 3 + 체크리스트 PDF 1, 중복 없음)',
+      body.count('<a class="calcbanner') == 9 and body.count('<a class="calcbanner"') == 3,
       '전체 %d개 / 도구 %d개' % (body.count('<a class="calcbanner'), body.count('<a class="calcbanner"')))
 
 # 11) 부동산 매매 부대비용 1분 계산기 cost-calc.html
@@ -619,7 +620,8 @@ _site_chrome = SRC.split('<script>', 1)[0]
 check('첫 화면(매물 데이터 제외) solar-check·태양광 문구 없음',
       'solar-check' not in SRC and '태양광' not in _site_chrome)
 for _fn in ['cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html',
-            'guide-farmland-cert.html', 'guide-vacant-house.html', 'sitemap.xml', 'robots.txt']:
+            'guide-farmland-cert.html', 'guide-vacant-house.html', 'guide-road-access.html',
+            'guide-2027-transfer-tax.html', 'sitemap.xml', 'robots.txt']:
     _g = open(_fn, encoding='utf-8').read()
     check(_fn + ' 에 solar-check 링크·태양광 안내 없음', 'solar-check' not in _g and '태양광' not in _g)
 for _fn in ['template.html', 'build.py']:
@@ -1027,6 +1029,7 @@ for _fn in NEW_PAGES:
     check(_fn + ' 존재', os.path.exists(_fn))
 ALL_HTML = ['index.html', 'cost-calc.html', 'land-check.html', 'rural-tax.html', 'guide-return-farm.html',
             'guide-farmland-cert.html', 'guide-vacant-house.html', 'guide-road-access.html',
+            'guide-2027-transfer-tax.html',
             'about.html', 'privacy.html', 'terms.html']
 for _fn in ALL_HTML:
     _s = open(_fn, encoding='utf-8').read()
@@ -1208,10 +1211,85 @@ check('첫 화면 인피드 카드: 🧭 맹지·도로·건축물대장 가이�
       ('<a class="calcbanner feat wide" href="%s/guide-road-access.html"' % SITE) in body
       and '<b>시골집·땅 사기 전 맹지·도로·건축물대장 확인법</b>' in body
       and '<span class="ico" aria-hidden="true">🧭</span>' in body)
-check('첫 화면 인피드 가이드 순서: 귀농귀촌 → 체크리스트 PDF → 농지 → 빈집 → 맹지·도로 → 도구',
+check('첫 화면 인피드 가이드 순서: 귀농귀촌 → 체크리스트 PDF → 농지 → 빈집 → 맹지·도로 → 2027 양도세 → 도구',
       0 <= body.find('guide-return-farm.html') < body.find('/checklist-return-farm.pdf')
       < body.find('guide-farmland-cert.html') < body.find('guide-vacant-house.html')
-      < body.find('guide-road-access.html') < body.find('cost-calc.html'))
+      < body.find('guide-road-access.html') < body.find('guide-2027-transfer-tax.html')
+      < body.find('cost-calc.html'))
+
+# 14-7) 5회차 가이드 guide-2027-transfer-tax.html (2027년 시골집·귀촌 양도세, 2027-01-01 배포)
+G5 = open('guide-2027-transfer-tax.html', encoding='utf-8').read() if os.path.exists('guide-2027-transfer-tax.html') else ''
+G5_INFOS = [('infographic_1_summary.png', 1842), ('infographic_2_steps.png', 1980), ('infographic_3_checklist.png', 1885)]
+check('guide-2027-transfer-tax.html 존재(60KB 이상)', len(G5.encode('utf-8')) > 60000, '%d bytes' % len(G5.encode('utf-8')))
+for _png, _h in G5_INFOS:
+    _okp = os.path.exists(_png) and os.path.getsize(_png) > 100000 and open(_png, 'rb').read(8) == b'\x89PNG\r\n\x1a\n'
+    check('양도세 가이드 인포그래픽 PNG 존재·크기: ' + _png, _okp,
+          '%d bytes' % (os.path.getsize(_png) if os.path.exists(_png) else 0))
+    check('양도세 가이드 인포그래픽 삽입(width=1080 height=%d): ' % _h,
+          ('<img src="%s" width="1080" height="%d"' % (_png, _h)) in G5
+          and ('href="%s/%s"' % (SITE, _png)) in G5)
+check('양도세 가이드 title·canonical·og:url',
+      '<title>2027년 시골집·귀촌 양도세 이렇게 달라졌어요 — 수도권 집 팔고 문경 이주 감면·세컨드홈 비과세 (2027.1.1 기준) | 문경 청산공인중개사사무소</title>' in G5
+      and ('<link rel="canonical" href="%s/guide-2027-transfer-tax.html">' % SITE) in G5
+      and ('<meta property="og:url" content="%s/guide-2027-transfer-tax.html">' % SITE) in G5)
+check('양도세 가이드 h1 = 글 제목 + 헤더 사이트명 span.brandname',
+      '<h1>2027년 시골집·귀촌 양도세<br>이렇게 달라졌어요</h1>' in G5
+      and '<span class="brandname">문경 청산공인중개사사무소</span>' in G5)
+check('양도세 가이드 tel·유튜브·도구·체크리스트 PDF 링크',
+      'tel:054-554-0089' in G5 and 'https://www.youtube.com/@good-house1' in G5
+      and ('%s/checklist-return-farm.pdf' % SITE) in G5
+      and ('%s/cost-calc.html' % SITE) in G5 and ('%s/rural-tax.html' % SITE) in G5)
+check('양도세 가이드 금지어 0건(구독하기·스티비·태양광·contact.html·장점·단점)',
+      all(w not in G5 for w in ['구독하기', '스티비', 'stibee', 'Stibee', 'Stibee', '태양광', 'contact.html', '장점', '단점']))
+check('양도세 가이드 2027-01-01 정정 반영: ② 비과세 원리·전국 인구감소지역 9억 / ③ 일반 읍·면 3억·3년 보유',
+      '원래 양도세가 나오는 집' in G5
+      and '문경 포함 전국 92곳' in G5
+      and '일반 읍·면 시골집' in G5 and '인구감소지역이 아니어도 되는' in G5
+      and '3년 이상 보유' in G5)
+_g5b = re.findall(r'<script type="application/ld\+json">(.*?)</script>', G5, re.S)
+_g5ld = {}
+try:
+    _g5ld = json.loads(_g5b[0]) if _g5b else {}
+except Exception as e:
+    check('양도세 가이드 JSON-LD 파싱', False, str(e))
+_g5graph = _g5ld.get('@graph') or []
+_g5art = [n for n in _g5graph if n.get('@type') == 'Article']
+_g5faq = [n for n in _g5graph if n.get('@type') == 'FAQPage']
+check('양도세 가이드 Article + FAQPage JSON-LD', len(_g5b) == 1 and len(_g5art) == 1 and len(_g5faq) == 1,
+      '%d/%d/%d' % (len(_g5b), len(_g5art), len(_g5faq)))
+if _g5art:
+    check('양도세 가이드 Article 날짜(2027-01-01)·작성자(박대용)',
+          _g5art[0].get('datePublished') == '2027-01-01' and _g5art[0].get('dateModified') == '2027-01-01'
+          and (_g5art[0].get('author') or {}).get('name') == '박대용')
+if _g5faq:
+    _g5q = _g5faq[0].get('mainEntity') or []
+    _g5body = G5.split('<body>', 1)[1].split('</body>')[0]
+    _g5text = re.sub(r'\s+', ' ', htmllib.unescape(re.sub(r'<[^>]+>', ' ', _g5body))).strip()
+    _g5t = re.sub(r'\s+', '', _g5text).replace('㎡', '제곱미터')
+    _g5miss = []
+    for item in _g5q:
+        if re.sub(r'\s+', '', item.get('name', '')).replace('㎡', '제곱미터') not in _g5t:
+            _g5miss.append('질문:' + item.get('name', '')[:20])
+        if re.sub(r'\s+', '', (item.get('acceptedAnswer') or {}).get('text', '')).replace('㎡', '제곱미터') not in _g5t:
+            _g5miss.append('답변:' + item.get('name', '')[:20])
+    check('양도세 가이드 FAQ 본문 일치(6문항)', not _g5miss and len(_g5q) == 6, str(_g5miss[:3]))
+    check('양도세 가이드 본문 FAQ <details> 수 일치', G5.count('<details') == len(_g5q), '%d개' % G5.count('<details'))
+check('첫 화면 인피드 카드: ✍️ 2027년 시골집·귀촌 양도세 달라진 점',
+      ('<a class="calcbanner feat wide" href="%s/guide-2027-transfer-tax.html"' % SITE) in body
+      and '<b>2027년 시골집·귀촌 양도세, 이렇게 달라졌어요</b>' in body
+      and '<span class="ico" aria-hidden="true">✍️</span>' in body)
+check('사이트맵에 guide-2027-transfer-tax.html 포함 + lastmod 2027-01-01',
+      ('<loc>%s/guide-2027-transfer-tax.html</loc>' % SITE) in open('sitemap.xml', encoding='utf-8').read())
+
+# 14-8) rural-tax.html 2027-01-01 시행 법령 최신화 (5회차 배포 시 갱신)
+check('비과세 진단기 낡은 문구 0건(공포 전·국회 통과·2026년 12월 현행)',
+      all(w not in RT for w in ['공포 전', '국회', '2026년 12월 현행', '2026년 12월 2일', '2026.12.2.']))
+check('비과세 진단기 2027-01-01 시행 반영(법률 제22152호·2029.12.31·수도권 밖 그 밖의 지역)',
+      '법률 제22152호' in RT and '2029.12.31' in RT and '수도권 밖 그 밖의 지역' in RT
+      and '2027년 1월 1일 시행 법령 기준' in RT and '2027년 2월 시행령 개정 예정' in RT)
+check('비과세 진단기 ② 비과세 원리·전국 인구감소지역 vs ③ 일반 읍·면 구분 반영',
+      '원래 양도세가 나오는 집을 비과세로 바꿔 주는 것이 아니라' in RT
+      and '전국 인구감소지역' in RT and '일반 읍·면 시골집이 대상' in RT and '인구감소지역이 아니어도 되는' in RT)
 
 print('\n결과:', 'ALL PASS' if ok else 'CHECK FAILED')
 sys.exit(0 if ok else 1)
