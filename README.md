@@ -18,7 +18,7 @@
 | `checklist-farm-shelter.pdf` | **무료 체크리스트 2호 — 농막·체류형 쉼터 설치·신고 20선 PDF** (A4 4쪽, 2,958,687바이트, 2026-12-23 라이브 배포). 원본은 `docs/문경_농막_체류형쉼터_설치신고_체크리스트_무료판.pdf`(제작 소스 `work/digital-products/farm-shelter-free.html`·`build_farm_shelter.py`). 주소 `https://xn--2q1b16p6rcca554m.com/checklist-farm-shelter.pdf` |
 | `template.html` | 화면 템플릿 (`__DATA__`, `__VIDS__`, `__JSONLD__`, `__FAQ_HTML__`, `__DESC__`, `__SITE__` 자리표시자) |
 | `build.py` | `data/*.tsv` + `data/videos.json` → `index.html` + `robots.txt` + `sitemap.xml` 생성 |
-| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 3종·무료 체크리스트 PDF 2종·스티비 링크 0건 검사·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2027-01-02: 768항목) |
+| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 3종·무료 체크리스트 PDF 2종·스티비 링크 0건 검사·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2027-01-02: 769항목) |
 | `make_og.py` | 공유 미리보기·구조화 데이터용 `og-image.png`(1200×630) 생성 |
 | `robots.txt` | 전체 허용 + AI 크롤러(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended 등) 명시 허용 + sitemap 위치 |
 | `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `guide-return-farm.html` + `guide-farmland-cert.html` + `guide-vacant-house.html` + `checklist-return-farm.pdf` + `checklist-farm-shelter.pdf` **9개 URL** |
@@ -325,7 +325,7 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 
 ## 화면
 - 상단 고정: 단지명·지역·매물번호 실시간 검색 + 종류 칩 7종(순서 2026-12-20: 전체 → 🎬 유튜브 매물영상 → 원룸·주택 → 아파트 → 전원·촌집 → 토지·임야 → 상가·점포, 기본 선택 전체) + 거래구분 칩
-- `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드·체크리스트 카드 5개가 인피드로 들어갑니다(2026-12-20 개편, 2026-12-21 체크리스트 PDF 배너 추가, 2026-12-23 태양광 항목 분리, 2026-12-26 옛 스티비 소식지 배너 삭제). 1·2열 화면은 매물 2건마다, 3열은 3건마다: [🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) · 📋 무료 현장 체크리스트 20선 PDF(`checklist-return-farm.pdf`) · 🌾 농지취득자격증명 가이드(`guide-farmland-cert.html`) · 🏚️ 문경 빈집·시골집 혜택 쉬운 정리(`guide-vacant-house.html`)] → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`). 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시.
+- `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드·체크리스트 카드 5개가 인피드로 들어갑니다(2026-12-20 개편, 2026-12-21 체크리스트 PDF 배너 추가, 2026-12-23 태양광 항목 분리, 2026-12-26 옛 스티비 소식지 배너 삭제). 1·2열 화면은 매물 2건마다, 3열은 3건마다: [🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) · 📋 무료 현장 체크리스트 20선 PDF(`checklist-return-farm.pdf`) · 🌾 농지취득자격증명 가이드(`guide-farmland-cert.html`) · 🏚️ 문경 빈집·시골집 혜택 쉬운 정리(`guide-vacant-house.html`)] → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`). 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시. (2027-01-02 수정: 배너 9개를 묶음 블록 없이 낱개로 두고, 1·2·3열 구분 없이 매물 6건마다 배너 1개씩 전체 폭으로 배치 — 아래 「첫 화면 인피드 배너 — 매물 6건마다 1개씩 …」 절 참조)
 - 카드(2026-12-20 개편): 왼쪽에 거래 배지 · 유형 · 단지/제목(17px) · 지역·전용면적(평)·방수 · 가격(22px), 오른쪽에 `No. XXXXXX` 와 첫 번째 사진(120×90, `https://cjbds.com/data/file/land/thumb/163x121_90/<파일명>`, `referrerpolicy="no-referrer"`, `loading="lazy"`). 사진이 없거나 못 불러오면(`onerror`) 종류별 아이콘으로 깔끔하게 대체(`.pthumb.noimg`). 아래 `전화 문의` / `상세보기` (13.5px).
 - `🎬 유튜브 매물영상` 탭: 최근 30편, 큰 카드형(위에 가로 꽉 찬 16:9 썸네일 `i.ytimg.com/vi/{id}/hqdefault.jpg` + 반투명 ▶ 재생 배지, 아래 제목 16.5px·조회수/날짜), 모바일 1열·720px 이상 2열·980px 이상 3열. 영상 제목에 매물번호가 있으면 해당 매물과 연결
 - 하단 고정 바: 054-554-0089 / 010-7203-5990 (tel:)
@@ -405,3 +405,15 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 - `verify.py` 10-2-1 검사 추가(#번호 포함 매칭 + `매물 No.${hit.n} 보기` 버튼) → **769항목 ALL PASS**.
 - GitHub 커밋 **`c0814c4`**(브라우저 Upload files 3파일: `index.html`·`template.html`·`verify.py` — `git push`는 403 그대로). 라이브 `https://xn--2q1b16p6rcca554m.com/` HTTP 200 · 172,232B · SHA-256 `1d6bfb3e8bfaf24ca7af1a364c95b5e133767e8895216166d29b4d39a84baf78` 일치. 실브라우저 라이브 확인: 유튜브 매물영상 탭 첫 카드 제목 `#633997` 포함·조회 3·방금 전, **`매물 No.633997 보기 ›`** 버튼 노출(기존 6편 버튼도 그대로). 카드 제목은 2줄 말줄임이라 좁은 화면에서는 `#633997`이 시각적으로 잘려 보일 수 있음(버튼에 번호 표시).
 - 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) `mini-app update` ok/updated, pull-back SHA-256 일치. 증빙 `receipts/2027-01-02-mirheim-633997-title-number/`(`live_index.html`·`miniapp-pulled.html`·`verify.txt`·`oembed.json`·스크린숏 2장).
+
+## 첫 화면 인피드 배너 — 매물 6건마다 1개씩 전체 폭 낱개 배치 (2027-01-02, 대용님 "ㅇㅋ 항상 그렇게 배치")
+- 대용님이 PC 화면 사진(`attachments/2027-01-02/1000135879-fa4412a7e291460ba58c10981354c270.jpg`)에서 가이드·계산기 배너 5개가 한자리에 연속으로 뭉쳐 있고 오른쪽 배너가 잘려 보인다고 지적 → `template.html` 인피드 배치를 영구 수정.
+- 원인: `#promos` 안의 `<nav class="infeed">` 묶음 블록 3개(가이드 6개 · 도구 2개 · 비과세 1개)를 `promoStep()`(1·2열 2건, 3열 3건)마다 묶음째 끼워 넣어 한 번에 배너가 최대 6개까지 연속 배치됐고, `.infeed.pair`는 620px 이상에서 2열로 놓여 오른쪽 배너가 좁은 칸에 걸렸음.
+- 수정 규칙(2027-01-02~):
+  - `#promos` 안에 배너 9개를 `<a class="calcbanner ...">` 낱개로 평면 배열(묶음 `<nav>`·`data-infeed` 제거). 앞으로 새 가이드·계산기 배너는 `#promos`에 한 개만 덧붙이면 자동으로 같은 간격에 분산된다.
+  - JS `PROMOS = PROMO_BOX.querySelectorAll(".calcbanner")`, `PROMO_GAP = 6` — 매물 카드 6건마다 배너를 딱 1개씩(남은 배너가 있을 때만) 그리드 안에 전체 폭(`.grid > .calcbanner{grid-column:1 / -1}`)으로 끼워 넣는다. 6은 1·2·3열(620px·960px 경계) 모두의 배수라 어느 폭에서도 줄 경계에 맞고, 배너 사이에는 항상 매물이 6건 이상 끼어 연속 배치가 없다.
+  - 첫 화면(30건)에는 배너 5개(매물 6·12·18·24·30건 앞), `매물 더 보기`(60건)에서 나머지 4개(36·42·48·54건 앞)가 나온다. 검색·필터 중에는 이전처럼 매물만.
+  - 배너 넘침 방지 CSS: `.calcbanner{min-width:0;max-width:100%;overflow:hidden}`, `.txt`·`b`·`small`에 `overflow-wrap:anywhere`(+`.txt`에 `word-break:keep-all`). 옛 `.infeed`·`.infeed.pair` CSS 삭제.
+- `verify.py` 10-1 인피드 검사 5개를 새 구조로 갱신(전체 폭 CSS·낱개 평면 배열·6건마다 1개 JS·묶음 nav/`.infeed` 0건 등) → **769항목 ALL PASS**. 실브라우저 `work/banner_fix_check.py` **123항목 ALL PASS**(1440·1280·960·800·620·390·360 폭: 연속 배치 0 · 오른쪽/안쪽 잘림 0 · 가로 넘침 0, 더 보기 후 배너 9개, 검색·필터 시 배너 0, 유튜브 탭 30편·`매물 No.633997 보기 ›` 유지).
+- GitHub 커밋 **`2d59418`**(브라우저 Upload files 3파일: `index.html`·`template.html`·`verify.py` — `git push`·Contents API는 403 그대로). 라이브 `https://xn--2q1b16p6rcca554m.com/` HTTP 200 · 172,716B · SHA-256 `fea686489d8a6cd9449edc7ed4aab379043d86f474cdf2e992ed85a9a3c2843c` 일치. 실브라우저 라이브 확인(1440·390): `CCCCCCBCCCCCCB…`(매물 6건마다 배너 1개), 최대 연속 1, 전 배너 `grid-column 1 / -1` 전체 폭.
+- 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) `mini-app update` ok/updated, pull-back SHA-256 일치. 증빙 `receipts/2027-01-02-banner-fix/`(verify.txt·playwright_check.txt·live-playwright.json·miniapp-update.txt·miniapp-pulled.html), 스크린숏 `downloads/cheongsan-banner-fix/`(desktop_mid·desktop_wide·mobile_mid 등 11장).
