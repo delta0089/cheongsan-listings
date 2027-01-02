@@ -397,3 +397,11 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 - 금지어(`428-8`·`갈밭길`·`101동`·`402호`·`2.25`·`구독하기`·`스티비`·`최저가`) 0건. `태양광`은 기존 매물 원문 제목 3건(`data/*.tsv`, 2026-12-23 결정대로 유지)뿐이고 새 영상·사이트 틀에는 0건.
 - GitHub 커밋 **`af11b74`**(브라우저 Upload files 2파일: `index.html`·`verify.py` — `git push`·Contents API는 403). 라이브 `https://xn--2q1b16p6rcca554m.com/` HTTP 200 · 172,218B · SHA-256 `51eadbae3065569a200837660f7533f06f27d014d181859e8de5554f7044a934` 일치, 유튜브 매물영상 탭 **30편**·첫 카드 `V16CkCBfdGM` 썸네일·▶ 배지 정상 표시, `/sitemap.xml` HTTP 200 · SHA-256 일치(변경 없음).
 - 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) `mini-app update` ok/updated, pull-back SHA-256 일치. 증빙 `receipts/2027-01-02-mirheim-633997-video/`(`live_index.html`·`live_sitemap.xml`·`miniapp-pulled.html`·스크린숏 2장·`miniapp-update.txt`).
+
+## 유튜브·홈피 제목 매물번호 추가 — 흥덕동 미르하임 633997 (2027-01-02)
+- 대용님 지시(`"매물 번호 넣어."`)로 `흥덕동 미르하임 #633997` 쇼츠(`V16CkCBfdGM`) 제목에 매물번호를 넣고, 홈페이지 영상 카드에 **`매물 No.633997 보기 ›`** 버튼이 실제로 뜨게 했습니다.
+- YouTube Studio에서 제목을 `흥덕동 미르하임, 탁트인 전망과 세대당 2대 지정주차 | 문경 매매 2억 2,800만 원 #633997`(57/100자)로 수정·저장 → oembed 실제 반환 제목 일치 확인(2027-01-02 13:02). 공개 상태·설명란·썸네일·고정댓글은 그대로.
+- 사이트 영상 카드 매칭 정규식이 `매물번호\s*[:：]?\s*(\d{5,7})`만 인식해 `#633997`로는 버튼이 생기지 않으므로, `template.html`의 정규식을 `/(?:매물번호\s*[:：]?\s*|#)(\d{5,7})/`로 확장했습니다(기존 `매물번호:555285` 등 6편 + 신규 `#633997` = 7편 매칭). `data/videos.json` 첫 항목 `t`도 같은 제목으로 수정. `data/videos_src.txt`는 제목 필드가 없어 변경 없음.
+- `verify.py` 10-2-1 검사 추가(#번호 포함 매칭 + `매물 No.${hit.n} 보기` 버튼) → **769항목 ALL PASS**.
+- GitHub 커밋 **`c0814c4`**(브라우저 Upload files 3파일: `index.html`·`template.html`·`verify.py` — `git push`는 403 그대로). 라이브 `https://xn--2q1b16p6rcca554m.com/` HTTP 200 · 172,232B · SHA-256 `1d6bfb3e8bfaf24ca7af1a364c95b5e133767e8895216166d29b4d39a84baf78` 일치. 실브라우저 라이브 확인: 유튜브 매물영상 탭 첫 카드 제목 `#633997` 포함·조회 3·방금 전, **`매물 No.633997 보기 ›`** 버튼 노출(기존 6편 버튼도 그대로). 카드 제목은 2줄 말줄임이라 좁은 화면에서는 `#633997`이 시각적으로 잘려 보일 수 있음(버튼에 번호 표시).
+- 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) `mini-app update` ok/updated, pull-back SHA-256 일치. 증빙 `receipts/2027-01-02-mirheim-633997-title-number/`(`live_index.html`·`miniapp-pulled.html`·`verify.txt`·`oembed.json`·스크린숏 2장).
