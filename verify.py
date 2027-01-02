@@ -261,7 +261,7 @@ if os.path.exists('sitemap.xml'):
     except Exception as e:
         check('sitemap XML 파싱', False, str(e))
 
-# 10-2) 유튜브 매물영상 29편(재생 불가 1편 제외) 큰 카드형 썸네일 (2026-12-20 개편)
+# 10-2) 유튜브 매물영상 30편(재생 불가 1편 제외, 2027-01-02 미르하임 633997 쇼츠 추가) 큰 카드형 썸네일 (2026-12-20 개편)
 check('영상 탭 큰 카드형: 1열 모바일·2열(720)·3열(980) 그리드',
       '.vlist{display:grid;grid-template-columns:1fr;gap:14px}' in SRC
       and '@media(min-width:720px){ .vlist{grid-template-columns:1fr 1fr} }' in SRC
@@ -287,8 +287,8 @@ check('썸네일 위 반투명 ▶ 재생 배지(.has-img:after)',
 check('영상 제목 큰 글씨(16.5px)·굵게·2줄',
       '.vinfo h4{margin:0 0 5px;font-size:16.5px;line-height:1.36;font-weight:800;letter-spacing:-.02em;' in SRC)
 check('영상 카드 여백·간격(vinfo 패딩·제목 아래 여백 5px)', '.vinfo{min-width:0;padding:0 4px}' in SRC)
-check('영상 29편 모두 11자 YouTube ID',
-      len(vids) == 29 and all(re.fullmatch(r'[A-Za-z0-9_-]{11}', v.get('id', '')) for v in vids),
+check('영상 30편 모두 11자 YouTube ID',
+      len(vids) == 30 and all(re.fullmatch(r'[A-Za-z0-9_-]{11}', v.get('id', '')) for v in vids),
       '%d편' % len(vids))
 check('재생 불가 영상 bTJ5LoUFAum 제외됨',
       all(v.get('id') != 'bTJ5LoUFAum' for v in vids) and len({v['id'] for v in vids}) == len(vids),
