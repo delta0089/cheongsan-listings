@@ -18,12 +18,12 @@
 | `checklist-farm-shelter.pdf` | **무료 체크리스트 2호 — 농막·체류형 쉼터 설치·신고 20선 PDF** (A4 4쪽, 2,958,687바이트, 2026-12-23 라이브 배포). 원본은 `docs/문경_농막_체류형쉼터_설치신고_체크리스트_무료판.pdf`(제작 소스 `work/digital-products/farm-shelter-free.html`·`build_farm_shelter.py`). 주소 `https://xn--2q1b16p6rcca554m.com/checklist-farm-shelter.pdf` |
 | `template.html` | 화면 템플릿 (`__DATA__`, `__VIDS__`, `__JSONLD__`, `__FAQ_HTML__`, `__DESC__`, `__SITE__` 자리표시자) |
 | `build.py` | `data/*.tsv` + `data/videos.json` → `index.html` + `robots.txt` + `sitemap.xml` 생성 |
-| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 3종·무료 체크리스트 PDF 2종·스티비 링크 0건 검사·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2027-01-01: 733항목) |
+| `verify.py` | 구문·외부리소스·고정폭·검색 동작 + SEO 메타·JSON-LD·robots/sitemap + 도구 3종·가이드 3종·무료 체크리스트 PDF 2종·스티비 링크 0건 검사·인피드 배치·유튜브 썸네일·블루&화이트 톤·상단 필터 칩 순서·태양광 항목 분리 점검 (2027-01-02: 768항목) |
 | `make_og.py` | 공유 미리보기·구조화 데이터용 `og-image.png`(1200×630) 생성 |
 | `robots.txt` | 전체 허용 + AI 크롤러(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended 등) 명시 허용 + sitemap 위치 |
 | `sitemap.xml` | 사이트 루트 + `cost-calc.html` + `land-check.html` + `rural-tax.html` + `guide-return-farm.html` + `guide-farmland-cert.html` + `guide-vacant-house.html` + `checklist-return-farm.pdf` + `checklist-farm-shelter.pdf` **9개 URL** |
 | `data/*.tsv` | 매물 원본 수집분 (`매물번호\|제목\|유형\|지역\|전용면적\|거래\|가격\|방수`) |
-| `data/videos.json` | 유튜브 @good-house1 최근 29편 (제목·조회수·게시시점, 재생 불가 1편 제외) |
+| `data/videos.json` | 유튜브 @good-house1 최근 30편 (제목·조회수·게시시점, 재생 불가 1편 제외, 2027-01-02 미르하임 633997 쇼츠 `V16CkCBfdGM` 추가) |
 | `data/photo_overrides.json` | 문경랜드 썸네일이 비공개(404)인 매물의 로컬 대표사진 연결표 (매물번호 → 페이지 폴더 기준 상대경로, 2027-01-01: `636078` → `images/636078.jpg`) |
 | `images/636078.jpg` | `636078` 호계면 가도리 572평 밭 대표사진 (드론 항공 `gadori52_D14` 4:3 크롭, 640×480 progressive JPEG 95,731바이트) — 청산부동산.com·매물찾기 미니앱 양쪽에서 상대경로로 표시 |
 
@@ -327,7 +327,7 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 - 상단 고정: 단지명·지역·매물번호 실시간 검색 + 종류 칩 7종(순서 2026-12-20: 전체 → 🎬 유튜브 매물영상 → 원룸·주택 → 아파트 → 전원·촌집 → 토지·임야 → 상가·점포, 기본 선택 전체) + 거래구분 칩
 - `main` 맨 위: 매물 결과바(`resultbar`) + 매물 카드 목록(`grid`)이 먼저 나오고, 매물 카드 사이사이에 도구·가이드·체크리스트 카드 5개가 인피드로 들어갑니다(2026-12-20 개편, 2026-12-21 체크리스트 PDF 배너 추가, 2026-12-23 태양광 항목 분리, 2026-12-26 옛 스티비 소식지 배너 삭제). 1·2열 화면은 매물 2건마다, 3열은 3건마다: [🏡 문경 귀농귀촌 지원금 총정리(`guide-return-farm.html`) · 📋 무료 현장 체크리스트 20선 PDF(`checklist-return-farm.pdf`) · 🌾 농지취득자격증명 가이드(`guide-farmland-cert.html`) · 🏚️ 문경 빈집·시골집 혜택 쉬운 정리(`guide-vacant-house.html`)] → 🧾 매매 부대비용 계산기(`cost-calc.html`) · 🌾 농지 건축 가능성 진단기(`land-check.html`) → 💸 농어촌주택 비과세 진단기(`rural-tax.html`). 링크는 `https://xn--2q1b16p6rcca554m.com/...` 절대 URL. 검색·필터 중에는 매물만 표시.
 - 카드(2026-12-20 개편): 왼쪽에 거래 배지 · 유형 · 단지/제목(17px) · 지역·전용면적(평)·방수 · 가격(22px), 오른쪽에 `No. XXXXXX` 와 첫 번째 사진(120×90, `https://cjbds.com/data/file/land/thumb/163x121_90/<파일명>`, `referrerpolicy="no-referrer"`, `loading="lazy"`). 사진이 없거나 못 불러오면(`onerror`) 종류별 아이콘으로 깔끔하게 대체(`.pthumb.noimg`). 아래 `전화 문의` / `상세보기` (13.5px).
-- `🎬 유튜브 매물영상` 탭: 최근 29편, 큰 카드형(위에 가로 꽉 찬 16:9 썸네일 `i.ytimg.com/vi/{id}/hqdefault.jpg` + 반투명 ▶ 재생 배지, 아래 제목 16.5px·조회수/날짜), 모바일 1열·720px 이상 2열·980px 이상 3열. 영상 제목에 매물번호가 있으면 해당 매물과 연결
+- `🎬 유튜브 매물영상` 탭: 최근 30편, 큰 카드형(위에 가로 꽉 찬 16:9 썸네일 `i.ytimg.com/vi/{id}/hqdefault.jpg` + 반투명 ▶ 재생 배지, 아래 제목 16.5px·조회수/날짜), 모바일 1열·720px 이상 2열·980px 이상 3열. 영상 제목에 매물번호가 있으면 해당 매물과 연결
 - 하단 고정 바: 054-554-0089 / 010-7203-5990 (tel:)
 - **밝은 화이트 + 로열 블루 톤 고정**(2026-12-20) — 다크모드 설정에서도 같은 밝은 톤, `<html data-wide>`로 PC·태블릿 가변 레이아웃
 
@@ -388,3 +388,12 @@ python3 verify.py    # 검증 (ALL PASS 확인)
 - 첫 화면 인피드 가이드 카드에 ✍️ 「2027년 시골집·귀촌 양도세, 이렇게 달라졌어요」 추가(순서: 귀농귀촌 → 체크리스트 PDF → 농지 → 빈집 → 맹지·도로 → 2027 양도세 → 도구). 배너 9개(가이드 5 + 도구 3 + 체크리스트 PDF 1).
 - `build.py` 사이트맵에 `guide-2027-transfer-tax.html`(monthly 0.8) 추가 → **15개 URL**. `verify.py` 14-7(양도세 가이드)·14-8(rural-tax 최신화) 검사 추가 → **768항목 ALL PASS**.
 - 배포: GitHub 커밋 `1fd8845`(브라우저 Upload files 10파일 — `git push`·Contents API는 403). 라이브 `guide-2027-transfer-tax.html`(66,699B, SHA-256 `1406425881c63cee…`)·인포그래픽 3장·`rural-tax.html`·`index.html`·`sitemap.xml` HTTP 200 + 로컬 SHA-256 일치. Google Search Console(delta0089@gmail.com, `https://청산부동산.com/`): `sitemap.xml` 재제출(제출 2027-01-01, 발견 14 → 재읽기 대기) + `guide-2027-transfer-tax.html` URL 검사 → **색인 생성 요청됨**("우선순위 크롤링 대기열에 추가"). 증빙 `receipts/2027-01-01-content-round-5/`.
+
+## 유튜브 매물영상 30편 — 흥덕동 미르하임 633997 쇼츠 연결 (2027-01-02)
+- 대용님 지시(`"홈페에도 올려줘"`)로 `흥덕동 미르하임 #633997` 쇼츠를 `청산부동산.com` 유튜브 매물영상 탭 맨 앞에 추가했습니다.
+- 영상: `V16CkCBfdGM` (`https://youtube.com/shorts/V16CkCBfdGM`) · oembed HTTP 200 · 실제 제목 `흥덕동 미르하임, 탁트인 전망과 세대당 2대 지정주차 | 문경 매매 2억 2,800만 원` · 썸네일 `https://i.ytimg.com/vi/V16CkCBfdGM/hqdefault.jpg` HTTP 200(16,190B) · 조회 3 · 방금 전(2027-01-02 12:53 확인, 게시 직후 시점 값).
+- `data/videos.json` 맨 앞에 `{"id":"V16CkCBfdGM","t":"흥덕동 미르하임, 탁트인 전망과 세대당 2대 지정주차 | 문경 매매 2억 2,800만 원","v":"3","d":"방금 전"}` 추가 → **29편 → 30편**(중복 0). 제목에 매물번호가 없어 매물 카드 연결(`매물 No.`)은 표시되지 않습니다. `data/videos_src.txt` 맨 앞에도 `V16CkCBfdGM|3|방금 전` 추가.
+- `verify.py` 10-2 검사 `len(vids) == 29` → `30`, 문구 '영상 30편 모두 11자 YouTube ID'로 수정 → **768항목 ALL PASS**.
+- 금지어(`428-8`·`갈밭길`·`101동`·`402호`·`2.25`·`구독하기`·`스티비`·`최저가`) 0건. `태양광`은 기존 매물 원문 제목 3건(`data/*.tsv`, 2026-12-23 결정대로 유지)뿐이고 새 영상·사이트 틀에는 0건.
+- GitHub 커밋 **`af11b74`**(브라우저 Upload files 2파일: `index.html`·`verify.py` — `git push`·Contents API는 403). 라이브 `https://xn--2q1b16p6rcca554m.com/` HTTP 200 · 172,218B · SHA-256 `51eadbae3065569a200837660f7533f06f27d014d181859e8de5554f7044a934` 일치, 유튜브 매물영상 탭 **30편**·첫 카드 `V16CkCBfdGM` 썸네일·▶ 배지 정상 표시, `/sitemap.xml` HTTP 200 · SHA-256 일치(변경 없음).
+- 미니앱 `0979db9e-fe51-416a-bd51-b2e0980512d6`(🏠 매물찾기) `mini-app update` ok/updated, pull-back SHA-256 일치. 증빙 `receipts/2027-01-02-mirheim-633997-video/`(`live_index.html`·`live_sitemap.xml`·`miniapp-pulled.html`·스크린숏 2장·`miniapp-update.txt`).
