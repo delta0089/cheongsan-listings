@@ -126,22 +126,23 @@ __JSONLD__
     border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:4px 10px;white-space:nowrap}
   .trust b{color:#FFFFFF;font-weight:700}
 
-  /* ---------- in-feed promo (매물 사이 가이드·계산기·진단기) ---------- */
-  .infeed{grid-column:1 / -1;display:grid;grid-template-columns:1fr;gap:8px;min-width:0;margin:2px 0}
-  @media(min-width:620px){ .infeed.pair{grid-template-columns:1fr 1fr} }
-  @media(min-width:620px){ .infeed.pair .calcbanner.wide{grid-column:1 / -1} }
-  .infeed .calcbanner{margin:0}
+  /* ---------- in-feed promo (매물 사이 가이드·계산기·진단기 배너 1개씩) ----------
+     2027-01-02 대용님 지시: 가이드·계산기·체크리스트 배너는 두 개 이상 이어 붙지 않는다.
+     매물 카드 6건(PROMO_GAP)마다 전체 폭(grid-column:1 / -1) 배너 1개만 균등하게 끼워 넣는다.
+     #promos 안의 .calcbanner 를 JS(render)가 하나씩 꺼내 그리드 안으로 옮긴다. */
+  .grid > .calcbanner{grid-column:1 / -1;width:100%;max-width:100%;min-width:0;margin:2px 0}
   .calcbanner{
     display:flex;align-items:center;gap:11px;padding:11px 12px;
     background:var(--card);border:1px solid var(--line);border-left:5px solid var(--forest);
     border-radius:var(--radius);box-shadow:var(--shadow);min-height:52px;
+    min-width:0;max-width:100%;overflow:hidden;
   }
   .calcbanner.feat{background:linear-gradient(135deg,#EFF6FF 0%,#FFFFFF 70%);border-color:#BFDBFE;border-left-color:var(--forest)}
   .calcbanner:active{filter:brightness(.96);transform:scale(.995)}
   .calcbanner .ico{flex:0 0 auto;font-size:22px;line-height:1}
-  .calcbanner .txt{min-width:0;flex:1 1 auto}
-  .calcbanner b{display:block;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-.02em}
-  .calcbanner small{display:block;margin-top:2px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+  .calcbanner .txt{min-width:0;flex:1 1 auto;overflow-wrap:anywhere;word-break:keep-all}
+  .calcbanner b{display:block;font-size:14px;font-weight:800;line-height:1.35;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .calcbanner small{display:block;margin-top:2px;font-size:11.5px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
   .calcbanner .go{flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;
     font-size:14px;font-weight:800;line-height:1;border-radius:99px;background:var(--forest);color:#FFFFFF}
   /* 무료 현장 체크리스트 PDF 받기 배너 */
@@ -352,11 +353,12 @@ __JSONLD__
   <div class="resultbar" id="resultbar"></div>
   <div class="grid" id="grid"></div>
 
-  <!-- 매물 카드 사이사이에 끼워 넣는 무료 가이드·계산기·진단기.
-       화면 폭에 따라 매물 2건(1·2열) 또는 3건(3열)마다 하나씩 매물 목록 안으로 옮겨 그립니다.
+  <!-- 매물 카드 사이사이에 끼워 넣는 무료 가이드·계산기·체크리스트 배너(낱개 배열).
+       2027-01-02 대용님 지시: JS가 위에서부터 배너를 하나씩 꺼내 매물 카드 6건마다 배너 1개만
+       전체 폭(grid-column:1 / -1)으로 끼워 넣는다 — 배너 두 개가 연달아 나오지 않는다.
+       새 가이드·계산기 배너는 여기에 calcbanner 배너 한 개만 덧붙이면 자동으로 같은 간격에 분산된다.
        검색어나 종류·거래 필터를 쓴 동안에는 매물만 보이도록 이 블록을 쓰지 않습니다. -->
   <div id="promos" hidden>
-    <nav class="infeed pair" data-infeed="guide" aria-label="무료 가이드·체크리스트 바로가기">
       <a class="calcbanner feat" href="__SITE__/guide-return-farm.html" aria-label="문경 귀농귀촌 지원금 총정리 가이드 열기">
         <span class="ico" aria-hidden="true">🏡</span>
         <span class="txt">
@@ -405,8 +407,6 @@ __JSONLD__
         </span>
         <span class="go" aria-hidden="true">→</span>
       </a>
-    </nav>
-    <nav class="infeed pair" data-infeed="calc" aria-label="무료 계산기·진단기 바로가기">
       <a class="calcbanner" href="__SITE__/cost-calc.html" aria-label="매매 부대비용 계산기 열기">
         <span class="ico" aria-hidden="true">🧾</span>
         <span class="txt">
@@ -423,8 +423,6 @@ __JSONLD__
         </span>
         <span class="go" aria-hidden="true">→</span>
       </a>
-    </nav>
-    <nav class="infeed one" data-infeed="tax" aria-label="무료 진단기 바로가기">
       <a class="calcbanner" href="__SITE__/rural-tax.html" aria-label="농어촌주택 비과세 진단기 열기">
         <span class="ico" aria-hidden="true">💸</span>
         <span class="txt">
@@ -433,7 +431,6 @@ __JSONLD__
         </span>
         <span class="go" aria-hidden="true">→</span>
       </a>
-    </nav>
   </div>
 
   <section id="videos" hidden></section>
@@ -525,12 +522,13 @@ const GROUPS = [
 ];
 let group = "전체", deal = "전체", query = "", shown = 30;
 
-// 매물 사이사이에 끼워 넣는 가이드·계산기·진단기 (순서: 귀농귀촌·농취증 가이드 → 부대비용·농지 → 비과세)
+// 매물 사이사이에 끼워 넣는 가이드·계산기·체크리스트 배너 (2027-01-02: 묶음 블록 → 낱개 배치)
+// #promos 안의 .calcbanner 를 위에서부터 하나씩 꺼내 매물 6건마다 1개씩 전체 폭으로 끼워 넣는다.
+// 새 배너는 #promos 에 calcbanner 배너 한 개만 덧붙이면 맨 뒤 순서로 자동 분산된다.
 const PROMO_BOX = document.getElementById("promos");
-const PROMOS = Array.from(PROMO_BOX.querySelectorAll(":scope > .infeed"));
-const mq3 = window.matchMedia ? window.matchMedia("(min-width:960px)") : null;
+const PROMOS = Array.from(PROMO_BOX.querySelectorAll(".calcbanner"));
+const PROMO_GAP = 6; // 매물 6건마다 배너 1개(4~6건 간격). 6은 1·2·3열 모두의 배수라 어느 폭에서도 줄 경계에 맞는다
 const promoOn = () => group === "전체" && deal === "전체" && !query;
-const promoStep = () => (mq3 && mq3.matches) ? 3 : 2; // 1·2열은 매물 2건마다, 3열은 매물 3건(한 줄)마다
 
 const num = v => Number(String(v == null ? "" : v).replace(/[,\s]/g, ""));
 const won = v => {
@@ -657,12 +655,16 @@ function render(){
   }
   const frag = document.createDocumentFragment();
   const box = document.createElement("div");
-  const step = promoStep(), on = promoOn();
+  const on = promoOn();
   list.slice(0, shown).forEach((d, i)=>{
     box.innerHTML = card(d);
     frag.appendChild(box.firstElementChild);
     const n = i + 1;
-    if(on && n % step === 0 && PROMOS[n / step - 1]) frag.appendChild(PROMOS[n / step - 1]);
+    // 매물 PROMO_GAP건마다 배너를 딱 1개씩(남은 배너가 있을 때만). 배너 사이에는 항상 매물이 6건 이상 끼어 연속 배치가 없다.
+    if(on && n % PROMO_GAP === 0){
+      const promo = PROMOS[n / PROMO_GAP - 1];
+      if(promo) frag.appendChild(promo);
+    }
   });
   if(list.length > shown){
     const mb = document.createElement("button");
@@ -686,7 +688,6 @@ document.getElementById("clr").addEventListener("click", ()=>{ q.value=""; query
 
 const sbox = document.getElementById("sbox");
 addEventListener("scroll", ()=>sbox.classList.toggle("stuck", window.scrollY > 40), {passive:true});
-if(mq3 && mq3.addEventListener) mq3.addEventListener("change", ()=>{ if(promoOn()) render(); });
 
 renderChips(); render();
 </script>

@@ -390,18 +390,26 @@ check('첫 화면 매물 목록(resultbar·grid)이 도구보다 먼저',
       and 0 <= body.find('<div class="resultbar" id="resultbar"></div>')
       < body.find('<div class="grid" id="grid"></div>')
       < body.find('<div id="promos" hidden>'))
-check('인피드 블록 CSS(전체 폭 + 620px 이상 2열 쌍)',
-      '.infeed{grid-column:1 / -1;display:grid;grid-template-columns:1fr;gap:8px' in SRC
-      and '@media(min-width:620px){ .infeed.pair{grid-template-columns:1fr 1fr} }' in SRC)
-check('인피드 블록 3개(가이드 · 도구쌍1 · 도구쌍2, 2026-12-26 소식지 배너 삭제)',
-      body.count('class="infeed ') == 3 and body.count('data-infeed=') == 3,
-      '%d개' % body.count('data-infeed='))
+check('인피드 배너 CSS: 그리드 안 전체 폭(grid-column:1 / -1) + 넘침 방지(min-width:0·max-width:100%·overflow:hidden) + 옛 묶음 .infeed 제거',
+      '.grid > .calcbanner{grid-column:1 / -1;width:100%;max-width:100%;min-width:0;margin:2px 0}' in SRC
+      and 'min-width:0;max-width:100%;overflow:hidden;' in SRC
+      and '.calcbanner .txt{min-width:0;flex:1 1 auto;overflow-wrap:anywhere;word-break:keep-all}' in SRC
+      and '.infeed' not in SRC and 'data-infeed' not in SRC)
+check('인피드 배너 9개는 #promos 안에 낱개로 평면 배열(묶음 nav 없음 — 2027-01-02 연속 뭉침 방지)',
+      body.count('<a class="calcbanner') == 9 and body.count('<div id="promos" hidden>') == 1
+      and body.count('class="infeed ') == 0 and '<nav class="infeed' not in body
+      and 0 <= body.find('<div id="promos" hidden>') < body.find('<a class="calcbanner'),
+      '%d개' % body.count('<a class="calcbanner'))
 check('인피드 순서: 🏡 가이드 → 🌾 농지 가이드 → 🏚️ 빈집 가이드 → 🧾 cost-calc·🌾 land-check → 💸 rural-tax (소식지 배너 없음)',
       0 <= body.find('guide-return-farm.html') < body.find('guide-farmland-cert.html') < body.find('guide-vacant-house.html') < body.find('cost-calc.html') < body.find('land-check.html')
       < body.find('rural-tax.html') and 'newsbanner' not in body and 'data-infeed="news"' not in body)
-check('인피드 JS: 매물 2건(3열은 3건)마다 끼워 넣기',
-      'const promoStep = () => (mq3 && mq3.matches) ? 3 : 2;' in SRC
-      and 'if(on && n % step === 0 && PROMOS[n / step - 1]) frag.appendChild(PROMOS[n / step - 1]);' in SRC)
+check('인피드 JS: #promos 의 .calcbanner 를 하나씩 꺼내 매물 6건마다 배너 1개씩(연속 배치 없음, 하드코딩 묶음 출력 제거)',
+      'const PROMOS = Array.from(PROMO_BOX.querySelectorAll(".calcbanner"));' in SRC
+      and 'const PROMO_GAP = 6;' in SRC
+      and 'if(on && n % PROMO_GAP === 0){' in SRC
+      and 'const promo = PROMOS[n / PROMO_GAP - 1];' in SRC
+      and 'if(promo) frag.appendChild(promo);' in SRC
+      and 'promoStep' not in SRC and 'mq3' not in SRC)
 check('인피드 JS: 검색·필터 중에는 매물만(도구 숨김)',
       'const promoOn = () => group === "전체" && deal === "전체" && !query;' in SRC)
 check('첫 화면 도구 카드: 🏡 문경 귀농귀촌 지원금 총정리 → guide-return-farm.html',
@@ -415,7 +423,7 @@ check('첫 화면 도구 카드: 🌾 농지취득자격증명 · 농지대장 �
       and '<small>주말농장 1,000㎡ · 처리 기간 4·7·14일 · 60일 변경신고</small>' in body
       and '<span class="ico" aria-hidden="true">🌾</span>' in body)
 check('첫 화면 농지 가이드 카드 위치: 가이드 → 체크리스트 PDF → 농지 가이드 → 빈집 가이드 → 도구',
-      0 <= body.find('<nav class="infeed pair" data-infeed="guide"')
+      0 <= body.find('<div id="promos" hidden>')
       < body.find('guide-return-farm.html') < body.find('/checklist-return-farm.pdf')
       < body.find('guide-farmland-cert.html') < body.find('guide-vacant-house.html') < body.find('cost-calc.html'))
 check('첫 화면 도구 카드: 🏚️ 문경 빈집·시골집 혜택 쉬운 정리 → guide-vacant-house.html',
@@ -933,9 +941,9 @@ check('첫 화면 인피드 체크리스트 PDF 배너(href/target/rel/문구)',
       and '<b>무료 현장 체크리스트 20선 PDF 받기</b>' in SRC
       and '<span class="ico" aria-hidden="true">📋</span>' in SRC
       and '.calcbanner.pdf{' in SRC)
-check('첫 화면 체크리스트 배너는 가이드 인피드 블록 안(가이드 카드 바로 뒤)',
-      0 <= body.find('<nav class="infeed pair" data-infeed="guide"')
-      < body.find('guide-return-farm.html') < body.find(PDF_URL) < body.find('cost-calc.html'))
+check('첫 화면 체크리스트 배너는 배너 배열 두 번째(귀농귀촌 가이드 바로 뒤, 농지 가이드보다 먼저)',
+      0 <= body.find('<div id="promos" hidden>')
+      < body.find('guide-return-farm.html') < body.find(PDF_URL) < body.find('guide-farmland-cert.html') < body.find('cost-calc.html'))
 check('첫 화면 체크리스트 PDF 링크 2곳 이상(인피드 배너·하단 안내) + 스티비 링크 0건', SRC.count(PDF_URL) >= 2 and SRC.count(NEWS) == 0,
       '%d / %d' % (SRC.count(PDF_URL), SRC.count(NEWS)))
 _gf_pdf = open('guide-return-farm.html', encoding='utf-8').read() if os.path.exists('guide-return-farm.html') else ''
