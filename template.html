@@ -627,7 +627,7 @@ function render(){
         <div><b>영상으로 보는 청산공인 매물</b><span>유튜브 @good-house1 · 구독자 3,120명 · 영상 327편</span></div>
       </div>
       <div class="vlist">${VIDS.map(v=>{
-        const m = (v.t||"").match(/매물번호\s*[:：]?\s*(\d{5,7})/);
+        const m = (v.t||"").match(/(?:매물번호\s*[:：]?\s*|#)(\d{5,7})/);
         const hit = m ? DATA.find(d=>d.n===m[1]) : null;
         return `<a class="vitem" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
           <div class="vthumb"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360" onload="this.naturalWidth<320?this.remove():this.parentNode.classList.add('has-img')" onerror="this.remove()"></div>

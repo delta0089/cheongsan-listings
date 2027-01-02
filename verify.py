@@ -301,6 +301,24 @@ check('i.ytimg.com 썸네일 URL은 영상 목록 JS의 hqdefault 1곳뿐',
       SRC.count('i.ytimg.com') == 1 and SRC.count('i.ytimg.com/vi/${v.id}/hqdefault.jpg') == 1,
       '%d곳' % SRC.count('i.ytimg.com'))
 
+# 10-2-1) 영상 제목 매물번호 매칭: '매물번호:633997'과 '#633997' 모두 → '매물 No.633997 보기' 버튼 (2027-01-02)
+_mm = re.search(r'const m = \(v\.t\|\|""\)\.match\(/(.+?)/\);', SRC)
+_vpat = _mm.group(1) if _mm else ''
+_vhits = []
+if _vpat:
+    for _v in vids:
+        try:
+            _h = re.search(_vpat, _v.get('t', ''))
+        except re.error:
+            _h = None
+        if _h:
+            _vhits.append((_v['id'], _h.group(1)))
+check('영상 제목 매물번호(#번호 포함) → 매물 카드 연결(매물 No. 보기)',
+      _vpat == r'(?:매물번호\s*[:：]?\s*|#)(\d{5,7})'
+      and ('V16CkCBfdGM', '633997') in _vhits
+      and '매물 No.${hit.n} 보기' in SRC,
+      str(_vhits[:8]))
+
 # 10-3) 매물 카드 첫 번째 사진 썸네일 + 큼직한 카드 개편 (2026-12-20)
 check('매물 데이터에 ph(첫 번째 사진 파일명) 필드 존재', all('ph' in d for d in data))
 _ph_ok = [d for d in data if d.get('ph')]
